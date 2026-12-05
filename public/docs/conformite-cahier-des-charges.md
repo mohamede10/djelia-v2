@@ -81,7 +81,7 @@ prévus en phases 2 et 3, sont déjà livrés.
 
 | Exigence | État | Preuve / remarque |
 |---|---|---|
-| Chargement initial < 3 s en 3G | ⚠️ | Mesuré en production : HTML 129 ms, bundle JS 2,9 Mo (≈ 0,75 Mo compressé) → premier chargement > 3 s en 3G. Le catalogue en cache s'affiche immédiatement aux visites suivantes |
+| Chargement initial < 3 s en 3G | ⚠️ | Mesuré après optimisation : HTML 129 ms, bundle JS 2,72 Mo (667 Ko gzip / 528 Ko brotli) → premier chargement encore > 3 s sur 3G lente. Le catalogue en cache s'affiche immédiatement aux visites suivantes. Détail et limites au § 3.6 |
 | Réponse API < 500 ms (95 %) | 🟡 | Recherche locale après cache mémoire ; DjeliBot dépend de Gemini (12 s max par tentative) |
 | Démarrage audio < 2 s | ❓ | Non mesuré |
 | Scroll 60 FPS | 🟡 | `FlatList` optimisée (`initialNumToRender`, `windowSize`, `removeClippedSubviews`) |
@@ -165,29 +165,54 @@ prévus en phases 2 et 3, sont déjà livrés.
      l'audio embarqué, cache mémoire.
    - Tests du catalogue local et de l'invalidation dans `dataService.test.ts`.
 
+6. **Optimisation du chargement web** (cahier § 5.1)
+   - Imports ciblés des polices : `@expo-google-fonts/poppins/400Regular`
+     au lieu de la racine du paquet. Le build ne contient plus que les
+     6 graisses utilisées au lieu des 30 variantes Poppins / Playfair.
+   - Import direct de l'icône : `@expo/vector-icons/build/MaterialCommunityIcons`
+     au lieu de la racine, qui embarquait les 15 familles d'icônes.
+   - Résultat mesuré : **bundle JS 3,00 Mo → 2,72 Mo** (667 Ko gzip,
+     528 Ko brotli) ; **assets 61 → 19** ; **dist 25,7 Mo → 17,6 Mo**.
+   - Le gain porte sur le poids transféré et le temps de build, pas sur le
+     premier rendu : le socle React Native Web + Firebase reste au-dessus de
+     3 s sur une 3G lente. Voir § 4.1 pour les pistes restantes.
+
+7. **Outils de production**
+   - `npm run audit:audios` : compte les enregistrements réels, génère
+     `docs/audios-a-produire.csv` et peut échouer en CI (`-- --check`).
+   - `npm run check:config` : préflight des variables Firebase / OAuth /
+     Gemini, sans jamais afficher les valeurs.
+   - `docs/oauth-configuration.md`, `docs/production-audios.md`,
+     `docs/builds-mobiles.md`, `docs/design-system.md` : procédures des
+     livrables bloqués par des prérequis externes.
+
 ---
 
 ## 4. Ce qui reste à faire
 
 ### 4.1 Réalisable sans dépendance externe
 
-| Action | Effort | Impact |
+| Action | État / effort | Impact |
 |---|---|---|
-| Mesurer le chargement (3G, Chrome DevTools) et consigner les chiffres | ~~fait~~ ✅ HTML 129 ms, bundle 2,9 Mo → premier chargement > 3 s en 3G (voir § 2.4) | Prouve le critère < 3 s (non atteint au premier chargement) |
-| Audit VoiceOver / TalkBack sur 3 écrans (Lighthouse automatisé ✅ 1,0) | 0,5 j | Conformité accessibilité |
-| ~~Rédiger le protocole de test utilisateur~~ ✅ `docs/protocole-tests-utilisateurs.md` | fait | Prépare la recette |
+| Mesurer le chargement et consigner les chiffres | ✅ HTML 129 ms ; bundle 2,72 Mo (528 Ko brotli) → premier chargement > 3 s en 3G lente (voir § 2.4) | Critère < 3 s non atteint au premier chargement |
+| Réduire le bundle (polices et icônes ciblées) | ✅ 3,00 → 2,72 Mo ; assets 61 → 19 | Gain de 9 % sur le JS, 8 Mo sur le dist |
+| Poursuivre l'optimisation (code splitting, Firestore différé) | 2–3 j, risque de régression | Gain estimé 300–500 Ko brut ; ne suffira pas seul à passer sous 3 s en 3G lente |
+| Audit VoiceOver / TalkBack manuel | ⛔ appareil physique requis | Conformité accessibilité |
+| Audit automatisé multi-écrans (axe) | ✅ accueil connecté et public à 1,0 ; autres écrans à instrumenter | Complète Lighthouse |
+| ~~Rédiger le protocole de test utilisateur~~ ✅ `docs/protocole-tests-utilisateurs.md` + grille CSV | fait | Prépare la recette |
 | Filtrer les sources web de DjeliBot sur celles réellement citées | 0,5 j | Qualité des réponses |
-| Exécuter les tests utilisateurs (protocole prêt) | 2 j | Recette et note ≥ 4/5 |
+| Exécuter les tests utilisateurs (protocole prêt) | 2 j, panel requis | Recette et note ≥ 4/5 |
 
 ### 4.2 Bloqué par un prérequis externe
 
-| Action | Prérequis exact |
-|---|---|
-| OAuth Google / Facebook | Client IDs Google Cloud + Facebook Developers, domaines autorisés dans Firebase |
-| 50 audios de griots | Enregistrements + validation culturelle ; dépôt dans `assets/audio/` ou Firebase Storage |
-| APK / IPA | Compte Expo (EAS) et compte Apple Developer |
-| Maquettes Figma | Fichier source du designer |
-| Tests 10 utilisateurs | Panel de testeurs |
+| Action | Prérequis exact | Procédure prête |
+|---|---|---|
+| OAuth Google / Facebook | Client IDs Google Cloud + Facebook Developers, domaines autorisés dans Firebase | `docs/oauth-configuration.md` |
+| 50 audios de griots | Enregistrements + validation culturelle ; dépôt dans `assets/audio/` ou Firebase Storage | `docs/production-audios.md` + `docs/audios-a-produire.csv` |
+| APK / IPA | Compte Expo (EAS) et compte Apple Developer | `docs/builds-mobiles.md` |
+| Maquettes Figma | Fichier source du designer | `docs/design-system.md` (tokens et composants) |
+| Tests 10 utilisateurs | Panel de testeurs | `docs/protocole-tests-utilisateurs.md` + `docs/grille-tests-utilisateurs.csv` |
+| Test VoiceOver / TalkBack | Appareil physique iOS / Android | Audit automatisé à 1,0 sur l'accueil ; autres écrans à instrumenter |
 
 ### 4.3 Décisions à acter
 
@@ -220,6 +245,9 @@ Site : https://djelia-v2.vercel.app (branche `main`, déploiement Vercel).
 | Lighthouse 13.4.1 (axe-core 4.13.0), accueil connecté | ✅ **accessibilité 1,0 · bonnes pratiques 1,0 · SEO 1,0**, aucune règle en échec |
 | Lighthouse page d'accueil publique (déconnecté) | ✅ **1,0 · 1,0 · 1,0**, aucune règle en échec |
 | `robots.txt` et `meta description` servis en production | ✅ HTTP 200, `lang="fr"` |
+| Bundle web après imports ciblés | ✅ 2 719 004 octets (2,72 Mo) ; gzip 683 165 (667 Ko) ; brotli 540 676 (528 Ko) |
+| Assets du build web | ✅ 19 fichiers (6 polices, 1 police d'icônes, 1 audio, images de navigation) au lieu de 61 |
+| Couverture audio | ⛔ 1 / 50 enregistrements réels (2 %), 49 narrations de synthèse |
 
 Le repli sur le cache lorsque Firestore échoue est couvert par les tests
 unitaires (`dataService.offline.test.ts`) : source `cache`, `degraded: true`,

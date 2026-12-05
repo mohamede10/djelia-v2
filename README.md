@@ -390,6 +390,8 @@ storage.rules                Règles Storage
 | `npm run build` | Génère le build web statique dans `dist/` |
 | `npm run seed` | Injecte les 50 récits dans Firestore (SDK Admin) |
 | `npm run seed:dry` | Simule le seed et liste les récits manquants |
+| `npm run audit:audios` | Compte les audios réels et génère `docs/audios-a-produire.csv` |
+| `npm run check:config` | Vérifie les variables Firebase / OAuth / Gemini sans les afficher |
 | `npm run lint` | Analyse ESLint |
 | `npm test` | Exécute la suite Jest |
 | `npm run test:watch` | Tests en mode watch |
@@ -554,6 +556,18 @@ eas build --platform ios --profile production
 > Audit détaillé, exigence par exigence, dans
 > [`docs/conformite-cahier-des-charges.md`](docs/conformite-cahier-des-charges.md).
 
+### Documents de production
+
+| Document | Contenu |
+|---|---|
+| [`docs/oauth-configuration.md`](docs/oauth-configuration.md) | Procédure Google / Facebook, URI, domaines, vérification |
+| [`docs/production-audios.md`](docs/production-audios.md) | Spécifications, chaîne de production, intégration des 50 audios |
+| [`docs/audios-a-produire.csv`](docs/audios-a-produire.csv) | Feuille de route des 50 enregistrements (statut, nom de fichier) |
+| [`docs/builds-mobiles.md`](docs/builds-mobiles.md) | Prérequis EAS / Apple, commandes APK et IPA |
+| [`docs/design-system.md`](docs/design-system.md) | Tokens, typographie, composants et règles d'accessibilité |
+| [`docs/protocole-tests-utilisateurs.md`](docs/protocole-tests-utilisateurs.md) | Déroulé des 10 sessions et questionnaire |
+| [`docs/grille-tests-utilisateurs.csv`](docs/grille-tests-utilisateurs.csv) | Grille de saisie des résultats |
+
 - [x] Setup Expo / TypeScript / thème Djelia
 - [x] Splash animé, onboarding 3 écrans, persistance de l'onboarding
 - [x] Page d'accueil publique (objectif de Djelia, bouton Connexion, création de compte)
@@ -574,6 +588,7 @@ eas build --platform ios --profile production
 - [x] Livres : lecteur audio réel + ouverture des PDF
 - [x] Accessibilité de base (libellés, rôles, annonces de résultats)
 - [x] ErrorBoundary global et profils de build EAS (`eas.json`)
+- [x] Bundle web optimisé : imports ciblés des polices et icônes (2,72 Mo, 528 Ko brotli)
 - [x] Tests unitaires des services (Jest)
 - [ ] Validation réelle des parcours OAuth avec des identifiants de production
 - [ ] Enregistrements audio des 50 récits
@@ -605,6 +620,11 @@ eas build --platform ios --profile production
   d'intégration UI ni de tests end-to-end sur appareil.
 - `expo-av` est déprécié dans les SDK récents ; une migration vers `expo-audio`
   est recommandée avant la mise en production.
+- Le premier chargement web reste supérieur à 3 s sur une 3G lente : le bundle
+  React Native Web + Firebase pèse 2,72 Mo (528 Ko brotli) même après imports
+  ciblés. Le cache local rend les visites suivantes immédiates. Les pistes
+  restantes (code splitting, chargement différé de Firestore) ne permettront
+  pas, à elles seules, d'atteindre la cible sur ce type de réseau.
 
 ---
 

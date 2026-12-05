@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, StyleSheet, FlatList, TouchableOpacity, Dimensions } from 'react-native';
 import { Text } from 'react-native-paper';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 import { ScreenHeader } from '../../components/common/ScreenHeader';
 import { colors } from '../../config/colors';
 import { KoraIcon, TamTamIcon, HutIcon, BogolanPattern } from '../../components/common/AfricanPattern';

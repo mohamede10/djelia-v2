@@ -5,7 +5,7 @@ import { Text, ActivityIndicator, Chip, IconButton } from 'react-native-paper';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
 import * as Haptics from 'expo-haptics';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 import { getStoryById, Story } from '../../services/dataService';
 import { AudioPlayer } from '../../components/audio/AudioPlayer';
 import { SpeechNarration } from '../../components/audio/SpeechNarration';

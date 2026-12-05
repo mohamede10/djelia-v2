@@ -17,7 +17,7 @@ import { SearchScreen } from '../screens/search/SearchScreen';
 
 import { BookStackNavigator } from './BookStackNavigator';
 
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 
 import { colors } from '../config/colors';
 
@@ -164,14 +164,14 @@ export const MainTabNavigator = () => {
         tabBarIcon: ({ focused }) => <TabIcon icon="book-open-page-variant" label="Livres" focused={focused} />,
       }}
 />
-      <Tab.Screen
+      {/*--<Tab.Screen
         name="Boutique"
         component={MarketStackNavigator}
         options={{
           tabBarAccessibilityLabel: 'Marché artisanal',
           tabBarIcon: ({ focused }) => <TabIcon icon="storefront-outline" label="Marché" focused={focused} />,
         }}
-      />
+      />*/}
       <Tab.Screen
         name="ProfilTab"
         component={ProfileStackNavigator}

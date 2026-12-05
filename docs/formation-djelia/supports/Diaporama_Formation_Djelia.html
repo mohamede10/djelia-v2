@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation DJELIA — Support de présentation (12 semaines)</title>
+  <style>
+    :root {
+      --green: #006838;
+      --green-dark: #004d2a;
+      --gold: #F9D616;
+      --red: #CE2029;
+      --indigo: #1B263B;
+      --ivory: #FDFBF7;
+      --warm: #F7F2EB;
+      --text: #1A1A1A;
+      --mid: #5D544E;
+      --border: #E8E1D9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--indigo);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--indigo);
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold);
+      font-size: 14px;
+    }
+    header .brand { font-weight: 700; letter-spacing: 0.5px; color: var(--gold); }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1060px;
+      min-height: 540px;
+      background: var(--ivory);
+      border-radius: 10px;
+      border-left: 10px solid var(--green);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      padding: 40px 48px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      color: var(--indigo);
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+    p.lead { font-size: 18px; color: var(--mid); line-height: 1.55; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 4px;
+    }
+    .card h3 { font-size: 16px; color: var(--green); margin-bottom: 8px; }
+    .card ul, ul.clean { list-style: none; }
+    .card li, ul.clean li {
+      font-size: 14.5px;
+      line-height: 1.5;
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    .card li::before, ul.clean li::before {
+      content: "▸";
+      color: var(--green);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th { background: var(--green); color: #fff; text-align: left; padding: 9px 12px; }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--border); background: #fff; }
+    tr:nth-child(even) td { background: var(--warm); }
+    .badge {
+      display: inline-block;
+      background: var(--warm);
+      border: 1px solid var(--gold);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin-top: 14px;
+    }
+    .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; margin-right: 6px; border: 1px solid #ccc; }
+    footer {
+      background: var(--indigo);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .controls button {
+      background: var(--gold);
+      color: var(--indigo);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .controls button:disabled { opacity: 0.4; cursor: default; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">DJELIA • FORMATION TECHNIQUE 12 SEMAINES (144 H)</div>
+    <div id="slide-counter">Slide 1 / 10</div>
+  </header>
+
+  <main>
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div>
+        <div class="slide-kicker">Programme officiel • Conakry, Guinée</div>
+        <h1>DJELIA — La mémoire africaine à l'ère du numérique</h1>
+        <p class="lead">Formation pratique orientée réalisation : concevoir et livrer le MVP web et mobile (Expo / React Native + Firebase) en 3 mois.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Durée & Volume</h3>
+            <ul>
+              <li>3 mois / 12 semaines (S1–S12)</li>
+              <li>12 h/semaine (Mercredi 6 h + Vendredi 6 h)</li>
+              <li><strong>144 heures</strong> au total</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Méthodologie</h3>
+            <ul>
+              <li>3 h Cours théoriques (25 %)</li>
+              <li>3 h Démos & guidés (25 %)</li>
+              <li>5 h TP Projet (41,7 %)</li>
+              <li>1 h Évaluation (8,3 %)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Finalité</h3>
+            <ul>
+              <li>1 livrable validé chaque semaine</li>
+              <li>3 jalons mensuels (S4, S8, S12)</li>
+              <li>MVP démontrable & testé</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="badge">Équipe de formation : Mohamed Kolomba Camara • Stack : Expo SDK 54, TypeScript, Firebase</div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Cadrage MVP (Semaine 1)</div>
+        <h2>Périmètre du MVP Phase 1 vs Phases 2/3</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Inclus dans les 12 semaines (MVP)</h3>
+            <ul>
+              <li>Authentification (Email/MdP + Google/Facebook + Reset + Onboarding)</li>
+              <li>Bibliothèque Vivante : ≥ 50 contes, fables, proverbes, coutumes</li>
+              <li>Recherche & filtres (catégorie, région, ethnie, langue)</li>
+              <li>Lecteur audio (<code>expo-av</code>) + synthèse vocale de secours</li>
+              <li>Favoris persistants & Profil (photo compressée, langues)</li>
+              <li>Offline-first, accessibilité WCAG AA & tests Jest</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Reporté en Phases 2 & 3 (Hors périmètre noté)</h3>
+            <ul>
+              <li>Marketplace culturelle transactionnelle (paiements)</li>
+              <li>Module avancé d'apprentissage des langues locales</li>
+              <li>DjeliBot (IA conversationnelle entraînée sur le corpus)</li>
+              <li><em>Note : le dépôt de référence inclut des maquettes/prototypes bonus pour ouverture en fin de parcours.</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="badge">Règle d'or Agile : livrer un socle solide, fluide et démontrable avant d'élargir le périmètre.</div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Mois 1 • Semaines 1 à 4 (48 h)</div>
+        <h2>Mois 1 : Fondations, UI/UX & Socle Firebase</h2>
+        <table>
+          <thead><tr><th>Semaine</th><th>Thème</th><th>Notions clés</th><th>Livrable attendu</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S1</strong></td><td>Cadrage & environnement</td><td>Cahier des charges, MoSCoW, Node 22, Expo, Git</td><td>Projet Expo initialisé et backlog priorisé</td></tr>
+            <tr><td><strong>S2</strong></td><td>JS/TS & React</td><td>JSX, props, state, hooks, Flexbox, typage <code>Story</code></td><td>Premiers composants et écrans de démo</td></tr>
+            <tr><td><strong>S3</strong></td><td>Architecture & UI/UX</td><td>Dossiers <code>src/</code>, Navigation Tabs/Stack, Design System</td><td>Maquettes et navigation principale</td></tr>
+            <tr><td><strong>S4</strong></td><td>Firebase & Données</td><td>Firestore (<code>users</code>, <code>stories</code>, <code>favorites</code>), <code>firestore.rules</code></td><td>App connectée à Firebase & modèle de données</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="badge">Jalon Mois 1 (fin S4) : Projet Expo initialisé, structuré et connecté à Firebase.</div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Design System (Semaine 3)</div>
+        <h2>Identité visuelle & Accessibilité Djelia</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Palette officielle du logo</h3>
+            <ul>
+              <li><span class="swatch" style="background:#006838"></span><code>primary #006838</code> (Vert profond — 6,69:1 ✅)</li>
+              <li><span class="swatch" style="background:#F9D616"></span><code>gold #F9D616</code> (Or — filets/icônes sombres uniquement ❌ texte clair)</li>
+              <li><span class="swatch" style="background:#CE2029"></span><code>accentRed #CE2029</code> (Erreurs)</li>
+              <li><span class="swatch" style="background:#1B263B"></span><code>indigo #1B263B</code> (Lecteur audio, splash)</li>
+              <li><span class="swatch" style="background:#FDFBF7"></span><code>background #FDFBF7</code> (Ivoire)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Typographie & Composants</h3>
+            <ul>
+              <li><strong>Playfair Display</strong> (400, 700) : titres éditoriaux</li>
+              <li><strong>Poppins</strong> (300, 400, 400i, 700) : UI & corps</li>
+              <li>Imports ciblés des graisses pour alléger le bundle</li>
+              <li><code>StoryCard</code> (140 px, filet or 4 px), <code>ScreenHeader</code>, <code>EmptyState</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="badge">Contraste minimum WCAG AA : 4,5:1 pour tout texte courant • Zones tactiles ≥ 44 px</div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Architecture Cloud (Semaine 4)</div>
+        <h2>Modèle NoSQL Firestore & Sécurité</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Collection <code>users/{uid}</code></h3>
+            <ul>
+              <li><code>id, name, email</code></li>
+              <li><code>photoUrl</code></li>
+              <li><code>preferredLanguages[]</code></li>
+              <li><code>role, createdAt</code></li>
+              <li>Lecture : propriétaire ou admin</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Collection <code>stories/{id}</code></h3>
+            <ul>
+              <li><code>title, category, region</code></li>
+              <li><code>ethnicGroup, content</code></li>
+              <li><code>imageUrl, audioUrl</code></li>
+              <li><code>likes, views</code></li>
+              <li>Lecture publique, écriture admin</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3><code>favorites/{uid}_{storyId}</code></h3>
+            <ul>
+              <li><code>userId, storyId, createdAt</code></li>
+              <li>ID déterministe : zéro doublon</li>
+              <li>Accès strict au propriétaire</li>
+              <li>Index composite sur <code>userId + createdAt</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="badge">Filet de sécurité salle : si Firebase n'est pas configuré, le mode démo local prend le relais sans crash.</div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Mois 2 • Semaines 5 à 8 (48 h)</div>
+        <h2>Mois 2 : Authentification, Sécurité & Bibliothèque</h2>
+        <table>
+          <thead><tr><th>Semaine</th><th>Thème</th><th>Notions clés</th><th>Livrable attendu</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S5</strong></td><td>Authentification</td><td>Firebase Auth, <code>AppProvider</code>, Splash, Onboarding 3 slides</td><td>Authentification principale fonctionnelle</td></tr>
+            <tr><td><strong>S6</strong></td><td>OAuth & Sécurité</td><td><code>expo-auth-session</code>, validation mdp fort, <code>SecureStore</code></td><td>Parcours de connexion sécurisé</td></tr>
+            <tr><td><strong>S7</strong></td><td>Bibliothèque Vivante</td><td>50 récits, <code>FlatList</code> paginée (20), <code>expo-image</code>, Offline</td><td>Liste de contes, proverbes et coutumes</td></tr>
+            <tr><td><strong>S8</strong></td><td>Recherche & Filtres</td><td>Normalisation accents, debounce 500 ms, index Firestore</td><td>Recherche et filtrage fonctionnels</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="badge">Jalon Mois 2 (fin S8) : Authentification complète et Bibliothèque Vivante avec recherche/filtres.</div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Performance & Offline-first (Semaines 7–8)</div>
+        <h2>Stratégie Cache & Recherche tolérante</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>3 niveaux de données</h3>
+            <ul>
+              <li><strong>1. Cache mémoire (TTL 5 min)</strong> : recherche instantanée &lt; 50 ms</li>
+              <li><strong>2. Cache disque (<code>AsyncStorage</code>)</strong> : affichage immédiat au lancement + mode avion</li>
+              <li><strong>3. Catalogue local embarqué</strong> : 50 récits disponibles dès l'installation</li>
+              <li>Bannière « Hors ligne » pilotée par <code>useOnlineStatus</code> + timeout 8 s</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Moteur de recherche & Facettes</h3>
+            <ul>
+              <li>Normalisation Unicode NFD (<code>labe</code> trouve <code>Labé</code>)</li>
+              <li>Tolérance singulier/pluriel (<code>contes</code> ↔ <code>conte</code>)</li>
+              <li>Debounce <strong>500 ms</strong> + annulation <code>cancelled</code></li>
+              <li>Facettes dérivées dynamiquement + index composites</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="badge">Économie de quotas Firebase Spark + fluidité 60 FPS garantie sur Android d'entrée de gamme.</div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Mois 3 • Semaines 9 à 12 (48 h)</div>
+        <h2>Mois 3 : Audio, Profil, Qualité & Recette</h2>
+        <table>
+          <thead><tr><th>Semaine</th><th>Thème</th><th>Notions clés</th><th>Livrable attendu</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S9</strong></td><td>Détail & Audio</td><td><code>StoryDetail</code>, <code>expo-av</code>, SVG waveform, <code>expo-speech</code></td><td>Lecture des contenus et narration audio</td></tr>
+            <tr><td><strong>S10</strong></td><td>Favoris & Profil</td><td><code>FavoritesScreen</code>, <code>EditProfile</code>, photo &lt; 500 Ko, Storage</td><td>Profil et favoris opérationnels</td></tr>
+            <tr><td><strong>S11</strong></td><td>Tests, A11y & Perf</td><td>Jest, <code>ErrorBoundary</code>, WCAG AA / Lighthouse, 3G</td><td>Version candidate et rapport d'anomalies</td></tr>
+            <tr><td><strong>S12</strong></td><td>Recette & Builds</td><td>10 testeurs pilotes, EAS APK/IPA, Web, Soutenance</td><td>MVP de démonstration, code et doc</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="badge">Jalon Mois 3 (fin S12) : Audio, favoris, profil, tests pilotes et démonstration finale MVP.</div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Qualité & Recette (Semaines 11–12)</div>
+        <h2>Critères d'acceptation & Déploiement</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Vérifications techniques</h3>
+            <ul>
+              <li><code>npx tsc --noEmit</code> et <code>npm run lint</code> : 0 erreur</li>
+              <li><code>npm test</code> (Jest) : services Auth, Catalogue, Offline</li>
+              <li><code>ErrorBoundary</code> global anti-page blanche</li>
+              <li>Accessibilité : rôles, états <code>selected</code>, pas de boutons imbriqués</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Recette & Builds</h3>
+            <ul>
+              <li>Protocole 10 testeurs externes (8 tâches T1–T8)</li>
+              <li>Cible : <strong>0 bug bloquant</strong> & satisfaction <strong>≥ 4 / 5</strong></li>
+              <li>Web : <code>npm run build</code> → <code>dist/</code> (Vercel/Firebase)</li>
+              <li>Mobile : <code>eas build --platform android --profile preview</code> (APK)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="badge">Règle de sécurité finale : aucune clé secrète (Gemini, serviceAccount, App Secret) dans les variables EXPO_PUBLIC_*.</div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide">
+      <div>
+        <div class="slide-kicker">Soutenance Finale (Semaine 12)</div>
+        <h2>Scénario de démonstration MVP (7 minutes)</h2>
+        <table>
+          <thead><tr><th>Temps</th><th>Étape de la démo</th><th>Points à mettre en valeur</th></tr></thead>
+          <tbody>
+            <tr><td>0:00 – 1:00</td><td>Vision & Problème</td><td>Préservation de la mémoire orale guinéenne, périmètre MVP Phase 1</td></tr>
+            <tr><td>1:00 – 2:00</td><td>Entrée & Auth</td><td>Splash, Onboarding, connexion & persistance de session</td></tr>
+            <tr><td>2:00 – 3:30</td><td>Bibliothèque & Recherche</td><td>50 récits, recherche sans accents, filtres région/ethnie, pagination</td></tr>
+            <tr><td>3:30 – 4:45</td><td>Détail & Audio</td><td>Soundiata Keïta (MP3, waveform, ±10 s, 1.5x) + synthèse vocale de secours</td></tr>
+            <tr><td>4:45 – 5:45</td><td>Favoris, Profil & Offline</td><td>Favoris persistants, édition profil/photo, coupure réseau + bannière cache</td></tr>
+            <tr><td>5:45 – 7:00</td><td>Bilan & Perspectives</td><td>Tests Jest/pilotes, builds EAS, puis Phase 2/3 (50 audios, Marketplace, DjeliBot)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="badge">« La culture est la mémoire du peuple, la conscience collective de la continuité historique. »</div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Utiliser les flèches <strong>←</strong> / <strong>→</strong> du clavier ou les boutons ci-contre</div>
+    <div class="controls">
+      <button id="prevBtn" onclick="move(-1)">← Précédent</button>
+      <button id="nextBtn" onclick="move(1)">Suivant →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let index = 0;
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      document.getElementById('slide-counter').textContent = `Slide ${index + 1} / ${slides.length}`;
+      document.getElementById('prevBtn').disabled = index === 0;
+      document.getElementById('nextBtn').disabled = index === slides.length - 1;
+    }
+    function move(delta) {
+      index = Math.max(0, Math.min(slides.length - 1, index + delta));
+      render();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') move(1);
+      if (e.key === 'ArrowLeft') move(-1);
+    });
+    render();
+  </script>
+</body>
+</html>

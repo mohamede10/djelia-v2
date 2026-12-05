@@ -3,7 +3,7 @@ import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Text } from 'react-native-paper';
 import { Audio } from 'expo-av';
 import Svg, { Rect } from 'react-native-svg';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 import { colors } from '../../config/colors';
 
 type Props = { audioUrl?: any };

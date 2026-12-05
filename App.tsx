@@ -1,10 +1,14 @@
 import React from 'react';
 import { PaperProvider } from 'react-native-paper';
-import { useFonts, Poppins_300Light, Poppins_400Regular, Poppins_400Regular_Italic, Poppins_700Bold } from '@expo-google-fonts/poppins';
-import { 
-  PlayfairDisplay_400Regular, 
-  PlayfairDisplay_700Bold 
-} from '@expo-google-fonts/playfair-display';
+import { useFonts } from 'expo-font';
+// Imports ciblés : importer la racine d'un paquet @expo-google-fonts embarque
+// les 18 variantes de la famille, alors que seules quelques graisses sont utilisées.
+import { Poppins_300Light } from '@expo-google-fonts/poppins/300Light';
+import { Poppins_400Regular } from '@expo-google-fonts/poppins/400Regular';
+import { Poppins_400Regular_Italic } from '@expo-google-fonts/poppins/400Regular_Italic';
+import { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';
+import { PlayfairDisplay_400Regular } from '@expo-google-fonts/playfair-display/400Regular';
+import { PlayfairDisplay_700Bold } from '@expo-google-fonts/playfair-display/700Bold';
 
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppProvider } from './src/store/AppProvider';

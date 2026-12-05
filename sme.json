@@ -1,0 +1,2813 @@
+﻿{
+  "results": [
+    {
+      "bundleName": "dist-analyze/_expo/static/js/web/AppEntry-6b31c7c3e241373b89007f411e8337ac.js",
+      "totalBytes": 3003842,
+      "mappedBytes": 2245347,
+      "unmappedBytes": 751834,
+      "eolBytes": 6571,
+      "sourceMapCommentBytes": 90,
+      "files": {
+        "/node_modules/expo/node_modules/@expo/cli/build/metro-require/require.js": {
+          "size": 2429
+        },
+        "[no source]": {
+          "size": 57746
+        },
+        "../external-require": {
+          "size": 189
+        },
+        "/node_modules/@react-native/js-polyfills/console.js": {
+          "size": 6254
+        },
+        "/node_modules/@react-native/js-polyfills/error-guard.js": {
+          "size": 776
+        },
+        "/node_modules/expo/AppEntry.js": {
+          "size": 57
+        },
+        "/node_modules/expo/src/launch/registerRootComponent.tsx": {
+          "size": 340
+        },
+        "/node_modules/expo/src/Expo.fx.web.tsx": {
+          "size": 26
+        },
+        "/node_modules/expo/src/winter/index.ts": {
+          "size": 10
+        },
+        "/node_modules/expo/src/winter/runtime.ts": {
+          "size": 132
+        },
+        "/node_modules/expo/src/winter/ImportMetaRegistry.ts": {
+          "size": 151
+        },
+        "/node_modules/expo/src/utils/getBundleUrl.web.ts": {
+          "size": 206
+        },
+        "/node_modules/expo/src/async-require/index.ts": {
+          "size": 97
+        },
+        "/node_modules/expo/src/async-require/buildAsyncRequire.ts": {
+          "size": 203
+        },
+        "/node_modules/expo/src/async-require/loadBundle.ts": {
+          "size": 132
+        },
+        "/node_modules/expo/src/async-require/buildUrlForBundle.ts": {
+          "size": 183
+        },
+        "/node_modules/expo/src/async-require/getDevServer.ts": {
+          "size": 435
+        },
+        "/node_modules/expo/src/async-require/fetchThenEval.web.ts": {
+          "size": 887
+        },
+        "/node_modules/expo/src/async-require/fetchThenEvalJs.ts": {
+          "size": 489
+        },
+        "/node_modules/expo/src/async-require/errors.ts": {
+          "size": 241
+        },
+        "/node_modules/expo/src/async-require/fetchAsync.ts": {
+          "size": 166
+        },
+        "/node_modules/react-native-web/dist/exports/AppRegistry/index.js": {
+          "size": 1466
+        },
+        "/node_modules/@babel/runtime/helpers/esm/objectSpread2.js": {
+          "size": 683
+        },
+        "/node_modules/@babel/runtime/helpers/esm/defineProperty.js": {
+          "size": 239
+        },
+        "/node_modules/@babel/runtime/helpers/esm/toPropertyKey.js": {
+          "size": 196
+        },
+        "/node_modules/@babel/runtime/helpers/esm/typeof.js": {
+          "size": 308
+        },
+        "/node_modules/@babel/runtime/helpers/esm/toPrimitive.js": {
+          "size": 378
+        },
+        "/node_modules/fbjs/lib/invariant.js": {
+          "size": 421
+        },
+        "/node_modules/react-native-web/dist/exports/unmountComponentAtNode/index.js": {
+          "size": 114
+        },
+        "/node_modules/react-native-web/dist/exports/AppRegistry/renderApplication.js": {
+          "size": 745
+        },
+        "/node_modules/@babel/runtime/helpers/esm/extends.js": {
+          "size": 295
+        },
+        "../react-native-web/dist/exports/AppRegistry/AppContainer.js": {
+          "size": 117
+        },
+        "/node_modules/react-native-web/dist/exports/render/index.js": {
+          "size": 324
+        },
+        "/node_modules/react-dom/client.js": {
+          "size": 240
+        },
+        "/node_modules/react-dom/cjs/react-dom-client.production.js": {
+          "size": 168035
+        },
+        "/node_modules/scheduler/index.js": {
+          "size": 33
+        },
+        "/node_modules/scheduler/cjs/scheduler.production.js": {
+          "size": 3477
+        },
+        "/node_modules/react/index.js": {
+          "size": 33
+        },
+        "/node_modules/react/cjs/react.production.js": {
+          "size": 7394
+        },
+        "/node_modules/react-dom/index.js": {
+          "size": 240
+        },
+        "/node_modules/react-dom/cjs/react-dom.production.js": {
+          "size": 3263
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/dom/index.js": {
+          "size": 1021
+        },
+        "/node_modules/react-native-web/dist/modules/canUseDom/index.js": {
+          "size": 164
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/dom/createCSSStyleSheet.js": {
+          "size": 447
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/dom/createOrderedCSSStyleSheet.js": {
+          "size": 1259
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/index.js": {
+          "size": 1632
+        },
+        "/node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js": {
+          "size": 220
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/compiler/index.js": {
+          "size": 5102
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/compiler/createReactDOMStyle.js": {
+          "size": 3099
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/compiler/normalizeValueWithProperty.js": {
+          "size": 412
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/compiler/unitlessNumbers.js": {
+          "size": 889
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/compiler/normalizeColor.js": {
+          "size": 334
+        },
+        "/node_modules/react-native-web/dist/modules/isWebColor/index.js": {
+          "size": 164
+        },
+        "/node_modules/react-native-web/dist/exports/processColor/index.js": {
+          "size": 192
+        },
+        "/node_modules/react-native-web/node_modules/@react-native/normalize-colors/index.js": {
+          "size": 7346
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/compiler/hash.js": {
+          "size": 719
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/compiler/hyphenateStyleName.js": {
+          "size": 239
+        },
+        "/node_modules/react-native-web/dist/modules/prefixStyles/index.js": {
+          "size": 136
+        },
+        "/node_modules/inline-style-prefixer/lib/createPrefixer.js": {
+          "size": 528
+        },
+        "/node_modules/inline-style-prefixer/lib/utils/prefixProperty.js": {
+          "size": 267
+        },
+        "/node_modules/inline-style-prefixer/lib/utils/capitalizeString.js": {
+          "size": 131
+        },
+        "/node_modules/inline-style-prefixer/lib/utils/prefixValue.js": {
+          "size": 162
+        },
+        "/node_modules/inline-style-prefixer/lib/utils/addNewValuesOnly.js": {
+          "size": 207
+        },
+        "/node_modules/inline-style-prefixer/lib/utils/isObject.js": {
+          "size": 133
+        },
+        "/node_modules/react-native-web/dist/modules/prefixStyles/static.js": {
+          "size": 1102
+        },
+        "/node_modules/inline-style-prefixer/lib/plugins/crossFade.js": {
+          "size": 282
+        },
+        "/node_modules/css-in-js-utils/es/index.js": {
+          "size": 1288
+        },
+        "/node_modules/css-in-js-utils/es/assignStyle.js": {
+          "size": 1472
+        },
+        "/node_modules/css-in-js-utils/es/camelCaseProperty.js": {
+          "size": 253
+        },
+        "/node_modules/css-in-js-utils/es/cssifyDeclaration.js": {
+          "size": 146
+        },
+        "/node_modules/css-in-js-utils/es/hyphenateProperty.js": {
+          "size": 138
+        },
+        "/node_modules/hyphenate-style-name/index.js": {
+          "size": 252
+        },
+        "/node_modules/css-in-js-utils/es/cssifyObject.js": {
+          "size": 236
+        },
+        "/node_modules/css-in-js-utils/es/isPrefixedProperty.js": {
+          "size": 137
+        },
+        "/node_modules/css-in-js-utils/es/isPrefixedValue.js": {
+          "size": 157
+        },
+        "/node_modules/css-in-js-utils/es/isUnitlessProperty.js": {
+          "size": 924
+        },
+        "/node_modules/css-in-js-utils/es/normalizeProperty.js": {
+          "size": 162
+        },
+        "/node_modules/css-in-js-utils/es/unprefixProperty.js": {
+          "size": 186
+        },
+        "/node_modules/css-in-js-utils/es/resolveArrayValue.js": {
+          "size": 157
+        },
+        "/node_modules/css-in-js-utils/es/unprefixValue.js": {
+          "size": 171
+        },
+        "/node_modules/inline-style-prefixer/lib/plugins/imageSet.js": {
+          "size": 307
+        },
+        "/node_modules/css-in-js-utils/lib/isPrefixedValue.js": {
+          "size": 151
+        },
+        "/node_modules/inline-style-prefixer/lib/plugins/logical.js": {
+          "size": 1462
+        },
+        "/node_modules/inline-style-prefixer/lib/plugins/position.js": {
+          "size": 155
+        },
+        "/node_modules/inline-style-prefixer/lib/plugins/sizing.js": {
+          "size": 384
+        },
+        "/node_modules/inline-style-prefixer/lib/plugins/transition.js": {
+          "size": 1078
+        },
+        "/node_modules/css-in-js-utils/lib/hyphenateProperty.js": {
+          "size": 162
+        },
+        "/node_modules/styleq/transform-localize-style.js": {
+          "size": 20
+        },
+        "/node_modules/styleq/dist/transform-localize-style.js": {
+          "size": 417
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/preprocess.js": {
+          "size": 3798
+        },
+        "/node_modules/react-native-web/dist/modules/warnOnce/index.js": {
+          "size": 29
+        },
+        "/node_modules/styleq/dist/styleq.js": {
+          "size": 1166
+        },
+        "/node_modules/react-native-web/dist/exports/StyleSheet/validate.js": {
+          "size": 1130
+        },
+        "/node_modules/postcss-value-parser/lib/index.js": {
+          "size": 302
+        },
+        "/node_modules/postcss-value-parser/lib/parse.js": {
+          "size": 3012
+        },
+        "/node_modules/postcss-value-parser/lib/walk.js": {
+          "size": 174
+        },
+        "/node_modules/postcss-value-parser/lib/stringify.js": {
+          "size": 473
+        },
+        "/node_modules/postcss-value-parser/lib/unit.js": {
+          "size": 812
+        },
+        "/node_modules/react-native-web/dist/exports/Platform/index.js": {
+          "size": 186
+        },
+        "/App.tsx": {
+          "size": 1187
+        },
+        "/node_modules/react/compiler-runtime.js": {
+          "size": 33
+        },
+        "/node_modules/react/cjs/react-compiler-runtime.production.js": {
+          "size": 137
+        },
+        "/node_modules/react-native-paper/lib/module/index.js": {
+          "size": 5589
+        },
+        "/node_modules/react-native-paper/lib/module/styles/themes/v3/tokens.js": {
+          "size": 4712
+        },
+        "/node_modules/react-native-paper/lib/module/core/theming.js": {
+          "size": 2420
+        },
+        "/node_modules/@callstack/react-theme-provider/lib/index.js": {
+          "size": 105
+        },
+        "/node_modules/@callstack/react-theme-provider/lib/createTheming.js": {
+          "size": 692
+        },
+        "/node_modules/@callstack/react-theme-provider/node_modules/deepmerge/dist/umd.js": {
+          "size": 1468
+        },
+        "/node_modules/@callstack/react-theme-provider/lib/createThemeProvider.js": {
+          "size": 838
+        },
+        "/node_modules/@callstack/react-theme-provider/lib/createWithTheme.js": {
+          "size": 1986
+        },
+        "/node_modules/hoist-non-react-statics/dist/hoist-non-react-statics.cjs.js": {
+          "size": 957
+        },
+        "/node_modules/hoist-non-react-statics/node_modules/react-is/index.js": {
+          "size": 33
+        },
+        "/node_modules/hoist-non-react-statics/node_modules/react-is/cjs/react-is.production.min.js": {
+          "size": 2153
+        },
+        "/node_modules/react-native-paper/node_modules/color/index.js": {
+          "size": 6032
+        },
+        "/node_modules/color-string/index.js": {
+          "size": 3164
+        },
+        "/node_modules/color-name/index.js": {
+          "size": 3421
+        },
+        "/node_modules/simple-swizzle/index.js": {
+          "size": 259
+        },
+        "/node_modules/is-arrayish/index.js": {
+          "size": 220
+        },
+        "/node_modules/react-native-paper/node_modules/color-convert/index.js": {
+          "size": 732
+        },
+        "/node_modules/react-native-paper/node_modules/color-convert/conversions.js": {
+          "size": 8743
+        },
+        "/node_modules/react-native-paper/node_modules/color-name/index.js": {
+          "size": 3421
+        },
+        "/node_modules/react-native-paper/node_modules/color-convert/route.js": {
+          "size": 708
+        },
+        "/node_modules/react-native-paper/lib/module/styles/themes/index.js": {
+          "size": 426
+        },
+        "/node_modules/react-native-paper/lib/module/styles/themes/v3/LightTheme.js": {
+          "size": 1421
+        },
+        "/node_modules/react-native-paper/lib/module/styles/fonts.js": {
+          "size": 1422
+        },
+        "/node_modules/react-native-paper/lib/module/styles/themes/v3/DarkTheme.js": {
+          "size": 1398
+        },
+        "/node_modules/react-native-paper/lib/module/styles/themes/v2/LightTheme.js": {
+          "size": 584
+        },
+        "/node_modules/react-native-paper/lib/module/styles/themes/v2/colors.js": {
+          "size": 23602
+        },
+        "/node_modules/react-native-paper/lib/module/styles/themes/v2/DarkTheme.js": {
+          "size": 657
+        },
+        "/node_modules/react-native-paper/lib/module/core/PaperProvider.js": {
+          "size": 1476
+        },
+        "/node_modules/react-native-web/dist/exports/AccessibilityInfo/index.js": {
+          "size": 999
+        },
+        "/node_modules/react-native-web/dist/exports/Appearance/index.js": {
+          "size": 564
+        },
+        "/node_modules/react-native-paper/lib/module/core/SafeAreaProviderCompat.js": {
+          "size": 575
+        },
+        "/node_modules/react-native-web/dist/exports/Dimensions/index.js": {
+          "size": 1368
+        },
+        "/node_modules/react-native-web/dist/exports/View/index.js": {
+          "size": 3198
+        },
+        "/node_modules/react-native-web/dist/exports/createElement/index.js": {
+          "size": 504
+        },
+        "/node_modules/react-native-web/dist/modules/AccessibilityUtil/index.js": {
+          "size": 213
+        },
+        "/node_modules/react-native-web/dist/modules/AccessibilityUtil/isDisabled.js": {
+          "size": 182
+        },
+        "/node_modules/react-native-web/dist/modules/AccessibilityUtil/propsToAccessibilityComponent.js": {
+          "size": 631
+        },
+        "/node_modules/react-native-web/dist/modules/AccessibilityUtil/propsToAriaRole.js": {
+          "size": 358
+        },
+        "/node_modules/react-native-web/dist/modules/createDOMProps/index.js": {
+          "size": 8449
+        },
+        "/node_modules/react-native-web/dist/modules/useLocale/index.js": {
+          "size": 401
+        },
+        "/node_modules/react-native-web/dist/modules/useLocale/isLocaleRTL.js": {
+          "size": 475
+        },
+        "/node_modules/react-native-web/dist/modules/forwardedProps/index.js": {
+          "size": 3424
+        },
+        "/node_modules/react-native-web/dist/modules/pick/index.js": {
+          "size": 171
+        },
+        "/node_modules/react-native-web/dist/modules/useElementLayout/index.js": {
+          "size": 783
+        },
+        "/node_modules/react-native-web/dist/modules/useLayoutEffect/index.js": {
+          "size": 149
+        },
+        "/node_modules/react-native-web/dist/exports/UIManager/index.js": {
+          "size": 1343
+        },
+        "/node_modules/react-native-web/dist/modules/getBoundingClientRect/index.js": {
+          "size": 195
+        },
+        "/node_modules/react-native-web/dist/modules/setValueForStyles/index.js": {
+          "size": 283
+        },
+        "/node_modules/react-native-web/dist/modules/setValueForStyles/dangerousStyleValue.js": {
+          "size": 263
+        },
+        "/node_modules/react-native-web/dist/modules/unitlessNumbers/index.js": {
+          "size": 889
+        },
+        "/node_modules/react-native-web/dist/modules/useMergeRefs/index.js": {
+          "size": 250
+        },
+        "/node_modules/react-native-web/dist/modules/mergeRefs/index.js": {
+          "size": 380
+        },
+        "/node_modules/react-native-web/dist/modules/usePlatformMethods/index.js": {
+          "size": 335
+        },
+        "/node_modules/react-native-web/dist/modules/useStable/index.js": {
+          "size": 260
+        },
+        "/node_modules/react-native-web/dist/modules/useResponderEvents/index.js": {
+          "size": 884
+        },
+        "/node_modules/react-native-web/dist/modules/useResponderEvents/ResponderSystem.js": {
+          "size": 4386
+        },
+        "/node_modules/react-native-web/dist/modules/useResponderEvents/createResponderEvent.js": {
+          "size": 1612
+        },
+        "/node_modules/react-native-web/dist/modules/useResponderEvents/ResponderEventTypes.js": {
+          "size": 1581
+        },
+        "/node_modules/react-native-web/dist/modules/useResponderEvents/utils.js": {
+          "size": 1272
+        },
+        "/node_modules/react-native-web/dist/modules/isSelectionValid/index.js": {
+          "size": 274
+        },
+        "/node_modules/react-native-web/dist/modules/useResponderEvents/ResponderTouchHistoryStore.js": {
+          "size": 2505
+        },
+        "/node_modules/react-native-web/dist/exports/Text/TextAncestorContext.js": {
+          "size": 176
+        },
+        "/node_modules/react-native-safe-area-context/lib/module/index.js": {
+          "size": 784
+        },
+        "/node_modules/react-native-safe-area-context/lib/module/SafeAreaContext.js": {
+          "size": 2209
+        },
+        "/node_modules/@babel/runtime/helpers/objectWithoutPropertiesLoose.js": {
+          "size": 204
+        },
+        "/node_modules/react-native-safe-area-context/lib/module/NativeSafeAreaProvider.web.js": {
+          "size": 1626
+        },
+        "/node_modules/react-native-safe-area-context/lib/module/SafeAreaView.web.js": {
+          "size": 1492
+        },
+        "/node_modules/react-native-safe-area-context/lib/module/InitialWindow.js": {
+          "size": 207
+        },
+        "/node_modules/react-native-paper/lib/module/core/settings.js": {
+          "size": 370
+        },
+        "/node_modules/react-native-paper/lib/module/components/MaterialCommunityIcon.js": {
+          "size": 1686
+        },
+        "/node_modules/react-native-web/dist/exports/Text/index.js": {
+          "size": 4055
+        },
+        "/node_modules/@expo/vector-icons/MaterialCommunityIcons.js": {
+          "size": 109
+        },
+        "/node_modules/@expo/vector-icons/build/MaterialCommunityIcons.js": {
+          "size": 294
+        },
+        "/node_modules/@expo/vector-icons/build/createIconSet.js": {
+          "size": 1530
+        },
+        "/node_modules/expo-font/build/index.js": {
+          "size": 462
+        },
+        "/node_modules/expo-font/build/Font.js": {
+          "size": 2559
+        },
+        "/node_modules/expo-modules-core/src/index.ts": {
+          "size": 2672
+        },
+        "/node_modules/expo-modules-core/src/polyfill/index.web.ts": {
+          "size": 41
+        },
+        "/node_modules/expo-modules-core/src/polyfill/dangerous-internal.ts": {
+          "size": 678
+        },
+        "/node_modules/expo-modules-core/src/polyfill/CoreModule.ts": {
+          "size": 1118
+        },
+        "/node_modules/expo-modules-core/src/uuid/index.web.ts": {
+          "size": 458
+        },
+        "/node_modules/expo-modules-core/src/uuid/lib/sha1.ts": {
+          "size": 1493
+        },
+        "/node_modules/expo-modules-core/src/uuid/lib/v35.ts": {
+          "size": 869
+        },
+        "/node_modules/expo-modules-core/src/uuid/lib/bytesToUuid.ts": {
+          "size": 382
+        },
+        "/node_modules/expo-modules-core/src/uuid/uuid.types.ts": {
+          "size": 301
+        },
+        "/node_modules/expo-modules-core/src/ts-declarations/global.ts": {
+          "size": 34
+        },
+        "/node_modules/expo-modules-core/src/EventEmitter.ts": {
+          "size": 228
+        },
+        "/node_modules/expo-modules-core/src/ensureNativeModulesAreInstalled.ts": {
+          "size": 57
+        },
+        "/node_modules/expo-modules-core/src/NativeModule.ts": {
+          "size": 228
+        },
+        "/node_modules/expo-modules-core/src/SharedObject.ts": {
+          "size": 228
+        },
+        "/node_modules/expo-modules-core/src/SharedRef.ts": {
+          "size": 222
+        },
+        "/node_modules/expo-modules-core/src/Platform.ts": {
+          "size": 417
+        },
+        "/node_modules/expo-modules-core/src/environment/browser.web.ts": {
+          "size": 491
+        },
+        "/node_modules/expo-modules-core/src/NativeViewManagerAdapter.tsx": {
+          "size": 138
+        },
+        "/node_modules/expo-modules-core/src/errors/UnavailabilityError.ts": {
+          "size": 310
+        },
+        "/node_modules/expo-modules-core/src/errors/CodedError.ts": {
+          "size": 143
+        },
+        "/node_modules/expo-modules-core/src/requireNativeModule.web.ts": {
+          "size": 330
+        },
+        "/node_modules/expo-modules-core/src/registerWebModule.ts": {
+          "size": 480
+        },
+        "/node_modules/expo-modules-core/src/PermissionsInterface.ts": {
+          "size": 189
+        },
+        "/node_modules/expo-modules-core/src/PermissionsHook.ts": {
+          "size": 773
+        },
+        "/node_modules/expo-modules-core/src/Refs.ts": {
+          "size": 80
+        },
+        "/node_modules/expo-modules-core/src/hooks/useReleasingSharedObject.ts": {
+          "size": 536
+        },
+        "/node_modules/expo-modules-core/src/reload.ts": {
+          "size": 104
+        },
+        "/node_modules/expo-modules-core/src/LegacyEventEmitter.ts": {
+          "size": 1185
+        },
+        "/node_modules/invariant/browser.js": {
+          "size": 359
+        },
+        "/node_modules/react-native-web/dist/exports/NativeEventEmitter/index.js": {
+          "size": 109
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/EventEmitter/NativeEventEmitter.js": {
+          "size": 969
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/EventEmitter/RCTDeviceEventEmitter.js": {
+          "size": 112
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/vendor/emitter/EventEmitter.js": {
+          "size": 638
+        },
+        "/node_modules/expo-modules-core/src/NativeModulesProxy.ts": {
+          "size": 87
+        },
+        "/node_modules/expo-font/build/ExpoFontLoader.web.js": {
+          "size": 2992
+        },
+        "/node_modules/fontfaceobserver/fontfaceobserver.standalone.js": {
+          "size": 4360
+        },
+        "/node_modules/expo-font/build/Font.types.js": {
+          "size": 202
+        },
+        "/node_modules/expo-font/build/FontLoader.web.js": {
+          "size": 814
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/index.js": {
+          "size": 370
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/Asset.fx.js": {
+          "size": 443
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/Asset.js": {
+          "size": 2674
+        },
+        "../assets-registry": {
+          "size": 75
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/AssetSources.js": {
+          "size": 1052
+        },
+        "/node_modules/react-native-web/dist/exports/PixelRatio/index.js": {
+          "size": 366
+        },
+        "/node_modules/react-native-web/dist/exports/NativeModules/index.js": {
+          "size": 121
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/AssetSourceResolver.js": {
+          "size": 951
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/PlatformUtils.web.js": {
+          "size": 277
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/AssetUris.js": {
+          "size": 535
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/ExpoAsset.web.js": {
+          "size": 50
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/ImageAssets.js": {
+          "size": 384
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/LocalAssets.web.js": {
+          "size": 48
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/resolveAssetSource.js": {
+          "size": 521
+        },
+        "/node_modules/expo/node_modules/expo-asset/build/AssetHooks.js": {
+          "size": 178
+        },
+        "/node_modules/expo-font/build/memory.js": {
+          "size": 431
+        },
+        "/node_modules/expo-font/build/server.js": {
+          "size": 668
+        },
+        "/node_modules/expo-font/build/FontUtils.js": {
+          "size": 291
+        },
+        "/node_modules/expo-font/build/ExpoFontUtils.web.js": {
+          "size": 269
+        },
+        "/node_modules/expo-font/build/FontHooks.js": {
+          "size": 482
+        },
+        "/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/lib/create-icon-set.js": {
+          "size": 1926
+        },
+        "/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/lib/ensure-native-module-available.js": {
+          "size": 347
+        },
+        "/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/lib/create-icon-source-cache.js": {
+          "size": 325
+        },
+        "/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/lib/icon-button.js": {
+          "size": 1777
+        },
+        "/node_modules/react-native-web/dist/exports/TouchableHighlight/index.js": {
+          "size": 2229
+        },
+        "/node_modules/react-native-web/dist/modules/usePressEvents/index.js": {
+          "size": 443
+        },
+        "/node_modules/react-native-web/dist/modules/usePressEvents/PressResponder.js": {
+          "size": 5961
+        },
+        "/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/lib/object-utils.js": {
+          "size": 256
+        },
+        "/node_modules/react/jsx-runtime.js": {
+          "size": 33
+        },
+        "/node_modules/react/cjs/react-jsx-runtime.production.js": {
+          "size": 338
+        },
+        "/node_modules/react-native-paper/lib/module/components/Portal/PortalHost.js": {
+          "size": 1346
+        },
+        "/node_modules/react-native-paper/lib/module/components/Portal/PortalManager.js": {
+          "size": 604
+        },
+        "/node_modules/react-native-paper/lib/module/utils/addEventListener.js": {
+          "size": 366
+        },
+        "/node_modules/react-native-paper/lib/module/styles/shadow.js": {
+          "size": 1223
+        },
+        "/node_modules/react-native-web/dist/exports/Animated/index.js": {
+          "size": 204
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/Animated.js": {
+          "size": 384
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/components/AnimatedFlatList.js": {
+          "size": 260
+        },
+        "/node_modules/react-native-web/dist/exports/FlatList/index.js": {
+          "size": 204
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/FlatList/index.js": {
+          "size": 5125
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/deepDiffer/index.js": {
+          "size": 627
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/index.js": {
+          "size": 26819
+        },
+        "/node_modules/@babel/runtime/helpers/esm/createForOfIteratorHelperLoose.js": {
+          "size": 547
+        },
+        "/node_modules/@babel/runtime/helpers/esm/unsupportedIterableToArray.js": {
+          "size": 397
+        },
+        "/node_modules/@babel/runtime/helpers/esm/arrayLikeToArray.js": {
+          "size": 181
+        },
+        "/node_modules/react-native-web/dist/exports/RefreshControl/index.js": {
+          "size": 476
+        },
+        "/node_modules/react-native-web/dist/exports/ScrollView/index.js": {
+          "size": 9371
+        },
+        "/node_modules/react-native-web/dist/modules/dismissKeyboard/index.js": {
+          "size": 167
+        },
+        "/node_modules/react-native-web/dist/modules/TextInputState/index.js": {
+          "size": 492
+        },
+        "/node_modules/react-native-web/dist/exports/ScrollView/ScrollViewBase.js": {
+          "size": 1757
+        },
+        "/node_modules/fbjs/lib/warning.js": {
+          "size": 41
+        },
+        "/node_modules/fbjs/lib/emptyFunction.js": {
+          "size": 265
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Batchinator/index.js": {
+          "size": 598
+        },
+        "/node_modules/react-native-web/dist/exports/InteractionManager/index.js": {
+          "size": 1129
+        },
+        "/node_modules/react-native-web/dist/exports/InteractionManager/TaskQueue.js": {
+          "size": 1377
+        },
+        "/node_modules/react-native-web/dist/modules/requestIdleCallback/index.js": {
+          "size": 454
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Utilities/clamp.js": {
+          "size": 184
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/infoLog/index.js": {
+          "size": 191
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/CellRenderMask.js": {
+          "size": 1442
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/ChildListCollection.js": {
+          "size": 1239
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/FillRateHelper/index.js": {
+          "size": 2672
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/StateSafePureComponent.js": {
+          "size": 801
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/ViewabilityHelper/index.js": {
+          "size": 2409
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/VirtualizedListCellRenderer.js": {
+          "size": 2360
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/VirtualizedList/VirtualizedListContext.js": {
+          "size": 992
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/VirtualizeUtils/index.js": {
+          "size": 1608
+        },
+        "/node_modules/nullthrows/nullthrows.js": {
+          "size": 214
+        },
+        "/node_modules/react-native-web/node_modules/memoize-one/dist/memoize-one.esm.js": {
+          "size": 585
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/createAnimatedComponent.js": {
+          "size": 460
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/useAnimatedProps.js": {
+          "size": 1312
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedProps.js": {
+          "size": 2254
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/AnimatedEvent.js": {
+          "size": 2025
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedValue.js": {
+          "size": 2614
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedInterpolation.js": {
+          "size": 2805
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedWithChildren.js": {
+          "size": 1298
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedNode.js": {
+          "size": 2704
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/NativeAnimatedHelper.js": {
+          "size": 7671
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/NativeAnimatedModule.js": {
+          "size": 125
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/TurboModule/TurboModuleRegistry.js": {
+          "size": 363
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/NativeAnimatedTurboModule.js": {
+          "size": 130
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Utilities/Platform.js": {
+          "size": 109
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/ReactNative/ReactNativeFeatureFlags.js": {
+          "size": 340
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedStyle.js": {
+          "size": 1726
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedTransform.js": {
+          "size": 1312
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Utilities/useRefEffect.js": {
+          "size": 236
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Utilities/useMergeRefs.js": {
+          "size": 308
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/components/AnimatedImage.js": {
+          "size": 140
+        },
+        "/node_modules/react-native-web/dist/exports/Image/index.js": {
+          "size": 5273
+        },
+        "/node_modules/react-native-web/dist/modules/ImageLoader/index.js": {
+          "size": 1437
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/components/AnimatedScrollView.js": {
+          "size": 260
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/components/AnimatedSectionList.js": {
+          "size": 260
+        },
+        "/node_modules/react-native-web/dist/exports/SectionList/index.js": {
+          "size": 204
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/SectionList/index.js": {
+          "size": 1435
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/VirtualizedSectionList/index.js": {
+          "size": 6009
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/components/AnimatedText.js": {
+          "size": 140
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/components/AnimatedView.js": {
+          "size": 140
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/AnimatedMock.js": {
+          "size": 1637
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/AnimatedImplementation.js": {
+          "size": 5128
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedAddition.js": {
+          "size": 827
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedDiffClamp.js": {
+          "size": 833
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedDivision.js": {
+          "size": 1185
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedModulo.js": {
+          "size": 687
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedMultiplication.js": {
+          "size": 833
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedSubtraction.js": {
+          "size": 830
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedTracking.js": {
+          "size": 1270
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedValueXY.js": {
+          "size": 1573
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/animations/DecayAnimation.js": {
+          "size": 1397
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/animations/Animation.js": {
+          "size": 861
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/animations/SpringAnimation.js": {
+          "size": 4650
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/SpringConfig.js": {
+          "size": 807
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/nodes/AnimatedColor.js": {
+          "size": 3583
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/animations/TimingAnimation.js": {
+          "size": 2063
+        },
+        "/node_modules/react-native-web/dist/exports/Easing/index.js": {
+          "size": 109
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/Easing.js": {
+          "size": 1176
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/Animated/bezier.js": {
+          "size": 1050
+        },
+        "/node_modules/react-native-paper/lib/module/styles/overlay.js": {
+          "size": 739
+        },
+        "/node_modules/react-native-paper/lib/module/components/Avatar/Avatar.js": {
+          "size": 292
+        },
+        "/node_modules/react-native-paper/lib/module/components/Avatar/AvatarIcon.js": {
+          "size": 1002
+        },
+        "/node_modules/react-native-paper/lib/module/utils/getContrastingColor.js": {
+          "size": 176
+        },
+        "/node_modules/react-native-paper/lib/module/components/Icon.js": {
+          "size": 1745
+        },
+        "/node_modules/react-native-web/dist/exports/I18nManager/index.js": {
+          "size": 142
+        },
+        "/node_modules/react-native-paper/lib/module/components/Avatar/AvatarImage.js": {
+          "size": 1050
+        },
+        "/node_modules/react-native-paper/lib/module/components/Avatar/AvatarText.js": {
+          "size": 1210
+        },
+        "/node_modules/react-native-web/dist/exports/useWindowDimensions/index.js": {
+          "size": 480
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/Text.js": {
+          "size": 1656
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/AnimatedText.js": {
+          "size": 1222
+        },
+        "/node_modules/react-native-paper/lib/module/utils/forwardRef.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/v2/StyledText.js": {
+          "size": 888
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/v2/Text.js": {
+          "size": 921
+        },
+        "/node_modules/react-native-paper/lib/module/components/Drawer/Drawer.js": {
+          "size": 303
+        },
+        "/node_modules/react-native-paper/lib/module/components/Drawer/DrawerItem.js": {
+          "size": 1871
+        },
+        "/node_modules/react-native-paper/lib/module/components/TouchableRipple/TouchableRipple.js": {
+          "size": 3130
+        },
+        "/node_modules/react-native-paper/lib/module/components/TouchableRipple/Pressable.js": {
+          "size": 117
+        },
+        "/node_modules/react-native-web/dist/exports/Pressable/index.js": {
+          "size": 2429
+        },
+        "/node_modules/react-native-web/dist/modules/useHover/index.js": {
+          "size": 1388
+        },
+        "/node_modules/react-native-web/dist/modules/modality/index.js": {
+          "size": 1891
+        },
+        "/node_modules/react-native-web/dist/modules/addEventListener/index.js": {
+          "size": 719
+        },
+        "/node_modules/react-native-web/dist/modules/useEvent/index.js": {
+          "size": 384
+        },
+        "/node_modules/react-native-paper/lib/module/components/TouchableRipple/utils.js": {
+          "size": 676
+        },
+        "/node_modules/react-native-paper/lib/module/utils/hasTouchHandler.js": {
+          "size": 184
+        },
+        "/node_modules/react-native-paper/lib/module/components/Drawer/DrawerCollapsedItem.js": {
+          "size": 2422
+        },
+        "/node_modules/react-native-paper/lib/module/components/Badge.js": {
+          "size": 1405
+        },
+        "/node_modules/react-native-paper/lib/module/components/Drawer/DrawerSection.js": {
+          "size": 1379
+        },
+        "/node_modules/react-native-paper/lib/module/components/Divider.js": {
+          "size": 955
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/List.js": {
+          "size": 695
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/ListAccordion.js": {
+          "size": 3017
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/ListAccordionGroup.js": {
+          "size": 459
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/utils.js": {
+          "size": 1282
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/ListIcon.js": {
+          "size": 574
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/ListItem.js": {
+          "size": 2398
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/ListSection.js": {
+          "size": 757
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/ListSubheader.js": {
+          "size": 906
+        },
+        "/node_modules/react-native-paper/lib/module/components/List/ListImage.js": {
+          "size": 560
+        },
+        "/node_modules/react-native-paper/lib/module/components/FAB/AnimatedFAB.js": {
+          "size": 5415
+        },
+        "/node_modules/react-native-paper/lib/module/components/FAB/utils.js": {
+          "size": 4903
+        },
+        "/node_modules/react-native-paper/lib/module/components/Surface.js": {
+          "size": 2940
+        },
+        "/node_modules/react-native-paper/lib/module/utils/splitStyles.js": {
+          "size": 225
+        },
+        "/node_modules/react-native-paper/lib/module/components/ActivityIndicator.js": {
+          "size": 2577
+        },
+        "/node_modules/react-native-paper/lib/module/components/Banner.js": {
+          "size": 2652
+        },
+        "/node_modules/use-latest-callback/esm.mjs": {
+          "size": 109
+        },
+        "/node_modules/use-latest-callback/lib/src/index.js": {
+          "size": 354
+        },
+        "/node_modules/react-native-paper/lib/module/components/Button/Button.js": {
+          "size": 4645
+        },
+        "/node_modules/react-native-paper/lib/module/components/Button/utils.js": {
+          "size": 2286
+        },
+        "/node_modules/react-native-paper/lib/module/components/BottomNavigation/BottomNavigation.js": {
+          "size": 3867
+        },
+        "/node_modules/react-native-paper/lib/module/components/BottomNavigation/BottomNavigationBar.js": {
+          "size": 8225
+        },
+        "/node_modules/react-native-paper/lib/module/components/BottomNavigation/utils.js": {
+          "size": 659
+        },
+        "/node_modules/react-native-paper/lib/module/utils/useAnimatedValue.js": {
+          "size": 192
+        },
+        "/node_modules/react-native-paper/lib/module/utils/useLazyRef.js": {
+          "size": 182
+        },
+        "/node_modules/react-native-paper/lib/module/utils/useAnimatedValueArray.js": {
+          "size": 264
+        },
+        "/node_modules/react-native-paper/lib/module/utils/useIsKeyboardShown.js": {
+          "size": 484
+        },
+        "/node_modules/react-native-web/dist/exports/Keyboard/index.js": {
+          "size": 224
+        },
+        "/node_modules/react-native-paper/lib/module/utils/useLayout.js": {
+          "size": 324
+        },
+        "/node_modules/react-native-paper/lib/module/components/BottomNavigation/BottomNavigationRouteScreen.js": {
+          "size": 663
+        },
+        "/node_modules/react-native-paper/lib/module/components/Card/Card.js": {
+          "size": 2869
+        },
+        "/node_modules/react-native-paper/lib/module/components/Card/CardActions.js": {
+          "size": 1002
+        },
+        "/node_modules/react-native-paper/lib/module/components/Card/CardContent.js": {
+          "size": 981
+        },
+        "/node_modules/react-native-paper/lib/module/components/Card/CardCover.js": {
+          "size": 1132
+        },
+        "/node_modules/react-native-paper/lib/module/components/Card/utils.js": {
+          "size": 885
+        },
+        "/node_modules/react-native-paper/lib/module/components/Card/CardTitle.js": {
+          "size": 1492
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/v2/Caption.js": {
+          "size": 535
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/v2/Title.js": {
+          "size": 535
+        },
+        "/node_modules/react-native-paper/lib/module/components/Checkbox/index.js": {
+          "size": 215
+        },
+        "/node_modules/react-native-paper/lib/module/components/Checkbox/Checkbox.js": {
+          "size": 616
+        },
+        "/node_modules/react-native-paper/lib/module/components/Checkbox/CheckboxAndroid.js": {
+          "size": 2069
+        },
+        "/node_modules/react-native-paper/lib/module/components/Checkbox/utils.js": {
+          "size": 1631
+        },
+        "/node_modules/react-native-paper/lib/module/components/Checkbox/CheckboxIOS.js": {
+          "size": 1262
+        },
+        "/node_modules/react-native-paper/lib/module/components/Checkbox/CheckboxItem.js": {
+          "size": 1667
+        },
+        "/node_modules/react-native-paper/lib/module/components/Chip/Chip.js": {
+          "size": 4677
+        },
+        "/node_modules/react-native-paper/lib/module/components/Chip/helpers.js": {
+          "size": 3156
+        },
+        "/node_modules/react-native-paper/lib/module/components/DataTable/DataTable.js": {
+          "size": 716
+        },
+        "/node_modules/react-native-paper/lib/module/components/DataTable/DataTableCell.js": {
+          "size": 996
+        },
+        "/node_modules/react-native-paper/lib/module/components/DataTable/DataTableHeader.js": {
+          "size": 932
+        },
+        "/node_modules/react-native-paper/lib/module/components/DataTable/DataTablePagination.js": {
+          "size": 4179
+        },
+        "/node_modules/react-native-paper/lib/module/components/IconButton/IconButton.js": {
+          "size": 1959
+        },
+        "/node_modules/react-native-paper/lib/module/components/IconButton/utils.js": {
+          "size": 1530
+        },
+        "/node_modules/react-native-paper/lib/module/components/CrossFadeIcon.js": {
+          "size": 1345
+        },
+        "/node_modules/react-native-paper/lib/module/components/Menu/Menu.js": {
+          "size": 6472
+        },
+        "/node_modules/react-native-paper/lib/module/components/Menu/MenuItem.js": {
+          "size": 2054
+        },
+        "/node_modules/react-native-paper/lib/module/components/Menu/utils.js": {
+          "size": 1112
+        },
+        "/node_modules/react-native-paper/lib/module/types.js": {
+          "size": 796
+        },
+        "/node_modules/react-native-paper/lib/module/utils/BackHandler/BackHandler.js": {
+          "size": 172
+        },
+        "/node_modules/react-native-paper/lib/module/components/Portal/Portal.js": {
+          "size": 496
+        },
+        "/node_modules/react-native-paper/lib/module/components/Portal/PortalConsumer.js": {
+          "size": 753
+        },
+        "/node_modules/react-native-paper/lib/module/components/DataTable/DataTableRow.js": {
+          "size": 1092
+        },
+        "/node_modules/react-native-paper/lib/module/components/DataTable/DataTableTitle.js": {
+          "size": 2050
+        },
+        "/node_modules/react-native-paper/lib/module/components/Dialog/Dialog.js": {
+          "size": 1311
+        },
+        "/node_modules/react-native-paper/lib/module/components/Dialog/DialogActions.js": {
+          "size": 978
+        },
+        "/node_modules/react-native-paper/lib/module/components/Dialog/DialogContent.js": {
+          "size": 548
+        },
+        "/node_modules/react-native-paper/lib/module/components/Dialog/DialogIcon.js": {
+          "size": 602
+        },
+        "/node_modules/react-native-paper/lib/module/components/Dialog/DialogScrollArea.js": {
+          "size": 840
+        },
+        "/node_modules/react-native-paper/lib/module/components/Dialog/DialogTitle.js": {
+          "size": 979
+        },
+        "/node_modules/react-native-paper/lib/module/components/Modal.js": {
+          "size": 2091
+        },
+        "/node_modules/react-native-paper/lib/module/components/FAB/index.js": {
+          "size": 158
+        },
+        "/node_modules/react-native-paper/lib/module/components/FAB/FAB.js": {
+          "size": 2897
+        },
+        "/node_modules/react-native-paper/lib/module/components/FAB/FABGroup.js": {
+          "size": 4666
+        },
+        "/node_modules/react-native-paper/lib/module/components/HelperText/HelperText.js": {
+          "size": 1312
+        },
+        "/node_modules/react-native-paper/lib/module/components/HelperText/utils.js": {
+          "size": 334
+        },
+        "/node_modules/react-native-paper/lib/module/components/ProgressBar.js": {
+          "size": 2566
+        },
+        "/node_modules/react-native-paper/lib/module/components/RadioButton/index.js": {
+          "size": 244
+        },
+        "/node_modules/react-native-paper/lib/module/components/RadioButton/RadioButton.js": {
+          "size": 521
+        },
+        "/node_modules/react-native-paper/lib/module/components/RadioButton/RadioButtonAndroid.js": {
+          "size": 2184
+        },
+        "/node_modules/react-native-paper/lib/module/components/RadioButton/RadioButtonGroup.js": {
+          "size": 527
+        },
+        "/node_modules/react-native-paper/lib/module/components/RadioButton/utils.js": {
+          "size": 426
+        },
+        "/node_modules/react-native-paper/lib/module/components/RadioButton/RadioButtonIOS.js": {
+          "size": 1491
+        },
+        "/node_modules/react-native-paper/lib/module/components/RadioButton/RadioButtonItem.js": {
+          "size": 1865
+        },
+        "/node_modules/react-native-paper/lib/module/components/Searchbar.js": {
+          "size": 4628
+        },
+        "/node_modules/react-native-web/dist/exports/TextInput/index.js": {
+          "size": 5936
+        },
+        "/node_modules/react-native-paper/lib/module/components/Snackbar.js": {
+          "size": 3607
+        },
+        "/node_modules/react-native-paper/lib/module/components/Switch/Switch.js": {
+          "size": 921
+        },
+        "/node_modules/react-native-web/dist/exports/Switch/index.js": {
+          "size": 2886
+        },
+        "/node_modules/react-native-web/dist/modules/multiplyStyleLengthValue/index.js": {
+          "size": 257
+        },
+        "/node_modules/react-native-paper/lib/module/components/Switch/utils.js": {
+          "size": 817
+        },
+        "/node_modules/react-native-paper/lib/module/components/Appbar/index.js": {
+          "size": 254
+        },
+        "/node_modules/react-native-paper/lib/module/components/Appbar/Appbar.js": {
+          "size": 3129
+        },
+        "/node_modules/react-native-paper/lib/module/components/Appbar/AppbarContent.js": {
+          "size": 2124
+        },
+        "/node_modules/react-native-paper/lib/module/components/Appbar/utils.js": {
+          "size": 2275
+        },
+        "/node_modules/react-native-paper/lib/module/components/Appbar/AppbarAction.js": {
+          "size": 964
+        },
+        "/node_modules/react-native-paper/lib/module/components/Appbar/AppbarBackAction.js": {
+          "size": 684
+        },
+        "/node_modules/react-native-paper/lib/module/components/Appbar/AppbarBackIcon.js": {
+          "size": 515
+        },
+        "/node_modules/react-native-paper/lib/module/components/Appbar/AppbarHeader.js": {
+          "size": 1374
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/TextInput.js": {
+          "size": 4553
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Adornment/TextInputAffix.js": {
+          "size": 1689
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Adornment/enums.js": {
+          "size": 434
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Adornment/utils.js": {
+          "size": 490
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/helpers.js": {
+          "size": 5857
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/constants.js": {
+          "size": 2935
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Adornment/TextInputIcon.js": {
+          "size": 1677
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/TextInputFlat.js": {
+          "size": 6403
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Addons/Underline.js": {
+          "size": 653
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Adornment/TextInputAdornment.js": {
+          "size": 2093
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Label/InputLabel.js": {
+          "size": 2351
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/TextInputOutlined.js": {
+          "size": 6328
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Addons/Outline.js": {
+          "size": 550
+        },
+        "/node_modules/react-native-paper/lib/module/components/TextInput/Label/LabelBackground.js": {
+          "size": 1177
+        },
+        "/node_modules/react-native-paper/lib/module/utils/roundLayoutSize.js": {
+          "size": 119
+        },
+        "/node_modules/react-native-paper/lib/module/components/ToggleButton/index.js": {
+          "size": 185
+        },
+        "/node_modules/react-native-paper/lib/module/components/ToggleButton/ToggleButton.js": {
+          "size": 1337
+        },
+        "/node_modules/react-native-paper/lib/module/components/ToggleButton/ToggleButtonGroup.js": {
+          "size": 457
+        },
+        "/node_modules/react-native-paper/lib/module/components/ToggleButton/utils.js": {
+          "size": 330
+        },
+        "/node_modules/react-native-paper/lib/module/components/ToggleButton/ToggleButtonRow.js": {
+          "size": 878
+        },
+        "/node_modules/react-native-paper/lib/module/components/SegmentedButtons/SegmentedButtons.js": {
+          "size": 1168
+        },
+        "/node_modules/react-native-paper/lib/module/components/SegmentedButtons/SegmentedButtonItem.js": {
+          "size": 2509
+        },
+        "/node_modules/react-native-paper/lib/module/components/SegmentedButtons/utils.js": {
+          "size": 1810
+        },
+        "/node_modules/react-native-paper/lib/module/components/Tooltip/Tooltip.js": {
+          "size": 2931
+        },
+        "/node_modules/react-native-paper/lib/module/components/Tooltip/utils.js": {
+          "size": 839
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/v2/index.js": {
+          "size": 500
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/v2/Headline.js": {
+          "size": 534
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/v2/Paragraph.js": {
+          "size": 536
+        },
+        "/node_modules/react-native-paper/lib/module/components/Typography/v2/Subheading.js": {
+          "size": 535
+        },
+        "/node_modules/@expo-google-fonts/poppins/index.js": {
+          "size": 2128
+        },
+        "/node_modules/@expo-google-fonts/poppins/useFonts.js": {
+          "size": 189
+        },
+        "/node_modules/@expo-google-fonts/playfair-display/index.js": {
+          "size": 1613
+        },
+        "/node_modules/@expo-google-fonts/playfair-display/useFonts.js": {
+          "size": 189
+        },
+        "/src/store/AppProvider.tsx": {
+          "size": 2690
+        },
+        "/node_modules/firebase/auth/dist/esm/index.esm.js": {
+          "size": 182
+        },
+        "/node_modules/@firebase/auth/dist/esm2017/index.js": {
+          "size": 7628
+        },
+        "/node_modules/@firebase/auth/dist/esm2017/index-35c79a8a.js": {
+          "size": 138771
+        },
+        "/node_modules/@firebase/app/dist/esm/index.esm2017.js": {
+          "size": 14526
+        },
+        "/node_modules/@firebase/component/dist/esm/index.esm2017.js": {
+          "size": 4573
+        },
+        "/node_modules/@firebase/util/dist/index.esm2017.js": {
+          "size": 25998
+        },
+        "/node_modules/@firebase/util/dist/postinstall.mjs": {
+          "size": 112
+        },
+        "/node_modules/@firebase/logger/dist/esm/index.esm2017.js": {
+          "size": 2528
+        },
+        "/node_modules/idb/build/index.js": {
+          "size": 1548
+        },
+        "/node_modules/idb/build/wrap-idb-value.js": {
+          "size": 2260
+        },
+        "/node_modules/tslib/tslib.es6.mjs": {
+          "size": 11255
+        },
+        "/src/config/firebase.ts": {
+          "size": 1073
+        },
+        "/node_modules/firebase/app/dist/esm/index.esm.js": {
+          "size": 231
+        },
+        "/node_modules/firebase/firestore/dist/esm/index.esm.js": {
+          "size": 182
+        },
+        "/node_modules/@firebase/firestore/dist/index.esm2017.js": {
+          "size": 311561
+        },
+        "/node_modules/@firebase/webchannel-wrapper/dist/bloom-blob/esm/bloom_blob_es2018.js": {
+          "size": 11146
+        },
+        "/node_modules/@firebase/webchannel-wrapper/dist/webchannel-blob/esm/webchannel_blob_es2018.js": {
+          "size": 42066
+        },
+        "/node_modules/firebase/storage/dist/esm/index.esm.js": {
+          "size": 182
+        },
+        "/node_modules/@firebase/storage/dist/index.esm2017.js": {
+          "size": 36964
+        },
+        "/node_modules/expo-constants/build/Constants.js": {
+          "size": 2347
+        },
+        "/node_modules/expo-constants/build/Constants.types.js": {
+          "size": 525
+        },
+        "/node_modules/expo-constants/build/ExponentConstants.web.js": {
+          "size": 2279
+        },
+        "/src/services/authService.ts": {
+          "size": 6676
+        },
+        "/src/services/dataService.ts": {
+          "size": 5369
+        },
+        "/src/services/storageService.ts": {
+          "size": 3131
+        },
+        "/node_modules/expo-secure-store/build/SecureStore.js": {
+          "size": 2359
+        },
+        "/node_modules/expo-secure-store/build/ExpoSecureStore.web.js": {
+          "size": 87
+        },
+        "/node_modules/expo-secure-store/build/byteCounter.js": {
+          "size": 374
+        },
+        "/node_modules/@react-native-async-storage/async-storage/lib/module/index.js": {
+          "size": 317
+        },
+        "/node_modules/@react-native-async-storage/async-storage/lib/module/AsyncStorage.js": {
+          "size": 1359
+        },
+        "/node_modules/merge-options/index.mjs": {
+          "size": 109
+        },
+        "/node_modules/merge-options/index.js": {
+          "size": 1338
+        },
+        "/node_modules/is-plain-obj/index.js": {
+          "size": 167
+        },
+        "/node_modules/@react-native-async-storage/async-storage/lib/module/hooks.js": {
+          "size": 335
+        },
+        "/src/data/stories.ts": {
+          "size": 53400
+        },
+        "/src/navigation/AppNavigator.tsx": {
+          "size": 702
+        },
+        "/node_modules/@react-navigation/native/lib/module/index.js": {
+          "size": 2048
+        },
+        "/node_modules/@react-navigation/native/lib/module/createStaticNavigation.js": {
+          "size": 1472
+        },
+        "/node_modules/@react-navigation/core/lib/module/index.js": {
+          "size": 4631
+        },
+        "/node_modules/@react-navigation/core/lib/module/BaseNavigationContainer.js": {
+          "size": 4487
+        },
+        "/node_modules/@react-navigation/routers/lib/module/index.js": {
+          "size": 1273
+        },
+        "/node_modules/@react-navigation/routers/lib/module/CommonActions.js": {
+          "size": 1334
+        },
+        "/node_modules/@react-navigation/routers/lib/module/BaseRouter.js": {
+          "size": 937
+        },
+        "/node_modules/nanoid/non-secure/index.js": {
+          "size": 386
+        },
+        "/node_modules/@react-navigation/routers/lib/module/DrawerRouter.js": {
+          "size": 1840
+        },
+        "/node_modules/@react-navigation/routers/lib/module/TabRouter.js": {
+          "size": 4867
+        },
+        "/node_modules/@react-navigation/routers/lib/module/createParamsFromAction.js": {
+          "size": 209
+        },
+        "/node_modules/@react-navigation/routers/lib/module/StackRouter.js": {
+          "size": 7346
+        },
+        "/node_modules/@react-navigation/routers/lib/module/createRouteFromAction.js": {
+          "size": 284
+        },
+        "/node_modules/@react-navigation/routers/lib/module/types.js": {
+          "size": 3
+        },
+        "/node_modules/@react-navigation/core/lib/module/checkDuplicateRouteNames.js": {
+          "size": 302
+        },
+        "/node_modules/@react-navigation/core/lib/module/checkSerializable.js": {
+          "size": 702
+        },
+        "/node_modules/@react-navigation/core/lib/module/createNavigationContainerRef.js": {
+          "size": 1161
+        },
+        "/node_modules/@react-navigation/core/lib/module/DeprecatedNavigationInChildContext.js": {
+          "size": 440
+        },
+        "/node_modules/@react-navigation/core/lib/module/EnsureSingleNavigator.js": {
+          "size": 1031
+        },
+        "/node_modules/@react-navigation/core/lib/module/findFocusedRoute.js": {
+          "size": 213
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationBuilderContext.js": {
+          "size": 648
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationContainerRefContext.js": {
+          "size": 439
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationIndependentTreeContext.js": {
+          "size": 438
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationStateContext.js": {
+          "size": 794
+        },
+        "/node_modules/@react-navigation/core/lib/module/theming/ThemeProvider.js": {
+          "size": 206
+        },
+        "/node_modules/@react-navigation/core/lib/module/theming/ThemeContext.js": {
+          "size": 451
+        },
+        "/node_modules/@react-navigation/core/lib/module/UnhandledActionContext.js": {
+          "size": 432
+        },
+        "/node_modules/@react-navigation/core/lib/module/useChildListeners.js": {
+          "size": 553
+        },
+        "/node_modules/@react-navigation/core/lib/module/useEventEmitter.js": {
+          "size": 1344
+        },
+        "/node_modules/@react-navigation/core/lib/module/useKeyedChildListeners.js": {
+          "size": 553
+        },
+        "/node_modules/@react-navigation/core/lib/module/useNavigationIndependentTree.js": {
+          "size": 427
+        },
+        "/node_modules/@react-navigation/core/lib/module/useOptionsGetters.js": {
+          "size": 1134
+        },
+        "/node_modules/@react-navigation/core/lib/module/useSyncState.js": {
+          "size": 1077
+        },
+        "/node_modules/@react-navigation/core/lib/module/deepFreeze.js": {
+          "size": 317
+        },
+        "/node_modules/@react-navigation/core/lib/module/createNavigatorFactory.js": {
+          "size": 770
+        },
+        "/node_modules/@react-navigation/core/lib/module/Group.js": {
+          "size": 97
+        },
+        "/node_modules/@react-navigation/core/lib/module/Screen.js": {
+          "size": 98
+        },
+        "/node_modules/@react-navigation/core/lib/module/StaticNavigation.js": {
+          "size": 4183
+        },
+        "/node_modules/react-is/index.js": {
+          "size": 33
+        },
+        "/node_modules/react-is/cjs/react-is.production.js": {
+          "size": 1737
+        },
+        "/node_modules/@react-navigation/core/lib/module/useRoute.js": {
+          "size": 520
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationProvider.js": {
+          "size": 940
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationContext.js": {
+          "size": 427
+        },
+        "/node_modules/@react-navigation/core/lib/module/useIsFocused.js": {
+          "size": 841
+        },
+        "/node_modules/@react-navigation/core/lib/module/useNavigation.js": {
+          "size": 595
+        },
+        "/node_modules/@react-navigation/core/lib/module/CurrentRenderContext.js": {
+          "size": 430
+        },
+        "/node_modules/@react-navigation/core/lib/module/getActionFromState.js": {
+          "size": 1426
+        },
+        "/node_modules/@react-navigation/core/lib/module/getFocusedRouteNameFromRoute.js": {
+          "size": 307
+        },
+        "/node_modules/@react-navigation/core/lib/module/useRouteCache.js": {
+          "size": 849
+        },
+        "/node_modules/@react-navigation/core/lib/module/isRecordEqual.js": {
+          "size": 225
+        },
+        "/node_modules/@react-navigation/core/lib/module/getPathFromState.js": {
+          "size": 2760
+        },
+        "/node_modules/query-string/index.js": {
+          "size": 5194
+        },
+        "/node_modules/strict-uri-encode/index.js": {
+          "size": 122
+        },
+        "/node_modules/decode-uri-component/index.js": {
+          "size": 942
+        },
+        "/node_modules/split-on-first/index.js": {
+          "size": 238
+        },
+        "/node_modules/filter-obj/index.js": {
+          "size": 177
+        },
+        "/node_modules/@react-navigation/core/lib/module/getPatternParts.js": {
+          "size": 1238
+        },
+        "/node_modules/@react-navigation/core/lib/module/validatePathConfig.js": {
+          "size": 1436
+        },
+        "/node_modules/@react-navigation/core/lib/module/getStateFromPath.js": {
+          "size": 6186
+        },
+        "/node_modules/escape-string-regexp/index.js": {
+          "size": 162
+        },
+        "/node_modules/@react-navigation/core/lib/module/arrayStartsWith.js": {
+          "size": 159
+        },
+        "/node_modules/@react-navigation/core/lib/module/isArrayEqual.js": {
+          "size": 185
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationHelpersContext.js": {
+          "size": 434
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationIndependentTree.js": {
+          "size": 457
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationMetaContext.js": {
+          "size": 431
+        },
+        "/node_modules/@react-navigation/core/lib/module/PreventRemoveContext.js": {
+          "size": 430
+        },
+        "/node_modules/@react-navigation/core/lib/module/PreventRemoveProvider.js": {
+          "size": 1441
+        },
+        "/node_modules/@react-navigation/core/lib/module/theming/useTheme.js": {
+          "size": 520
+        },
+        "/node_modules/@react-navigation/core/lib/module/types.js": {
+          "size": 160
+        },
+        "/node_modules/@react-navigation/core/lib/module/useFocusEffect.js": {
+          "size": 1063
+        },
+        "/node_modules/@react-navigation/core/lib/module/useNavigationBuilder.js": {
+          "size": 9963
+        },
+        "/node_modules/fast-deep-equal/index.js": {
+          "size": 714
+        },
+        "/node_modules/@react-navigation/core/lib/module/ConsumedParamsContext.js": {
+          "size": 431
+        },
+        "/node_modules/@react-navigation/core/lib/module/useClientLayoutEffect.js": {
+          "size": 540
+        },
+        "/node_modules/@react-navigation/core/lib/module/useComponent.js": {
+          "size": 671
+        },
+        "/node_modules/@react-navigation/core/lib/module/useCurrentRender.js": {
+          "size": 503
+        },
+        "/node_modules/@react-navigation/core/lib/module/useDescriptors.js": {
+          "size": 2556
+        },
+        "/node_modules/@react-navigation/core/lib/module/SceneView.js": {
+          "size": 2168
+        },
+        "/node_modules/@react-navigation/core/lib/module/NavigationFocusedRouteStateContext.js": {
+          "size": 444
+        },
+        "/node_modules/@react-navigation/core/lib/module/StaticContainer.js": {
+          "size": 587
+        },
+        "/node_modules/@react-navigation/core/lib/module/useNavigationCache.js": {
+          "size": 1799
+        },
+        "/node_modules/@react-navigation/core/lib/module/useFocusedListenersChildrenAdapter.js": {
+          "size": 699
+        },
+        "/node_modules/@react-navigation/core/lib/module/useFocusEvents.js": {
+          "size": 869
+        },
+        "/node_modules/@react-navigation/core/lib/module/useLazyValue.js": {
+          "size": 423
+        },
+        "/node_modules/@react-navigation/core/lib/module/useNavigationHelpers.js": {
+          "size": 1162
+        },
+        "/node_modules/@react-navigation/core/lib/module/useNavigationState.js": {
+          "size": 1051
+        },
+        "/node_modules/use-sync-external-store/with-selector.js": {
+          "size": 33
+        },
+        "/node_modules/use-sync-external-store/cjs/use-sync-external-store-with-selector.production.js": {
+          "size": 766
+        },
+        "/node_modules/@react-navigation/core/lib/module/useOnAction.js": {
+          "size": 1384
+        },
+        "/node_modules/@react-navigation/core/lib/module/useOnPreventRemove.js": {
+          "size": 1112
+        },
+        "/node_modules/@react-navigation/core/lib/module/useOnGetState.js": {
+          "size": 784
+        },
+        "/node_modules/@react-navigation/core/lib/module/useOnRouteFocus.js": {
+          "size": 582
+        },
+        "/node_modules/@react-navigation/core/lib/module/useRegisterNavigator.js": {
+          "size": 759
+        },
+        "/node_modules/@react-navigation/core/lib/module/useScheduleUpdate.js": {
+          "size": 488
+        },
+        "/node_modules/@react-navigation/core/lib/module/useNavigationContainerRef.js": {
+          "size": 474
+        },
+        "/node_modules/@react-navigation/core/lib/module/usePreventRemove.js": {
+          "size": 765
+        },
+        "/node_modules/@react-navigation/core/lib/module/usePreventRemoveContext.js": {
+          "size": 536
+        },
+        "/node_modules/@react-navigation/core/lib/module/useStateForPath.js": {
+          "size": 416
+        },
+        "/node_modules/@react-navigation/native/lib/module/NavigationContainer.js": {
+          "size": 2396
+        },
+        "/node_modules/@react-navigation/native/lib/module/LinkingContext.js": {
+          "size": 532
+        },
+        "/node_modules/@react-navigation/native/lib/module/LocaleDirContext.js": {
+          "size": 458
+        },
+        "/node_modules/@react-navigation/native/lib/module/theming/DefaultTheme.js": {
+          "size": 360
+        },
+        "/node_modules/@react-navigation/native/lib/module/theming/fonts.js": {
+          "size": 432
+        },
+        "/node_modules/@react-navigation/native/lib/module/UnhandledLinkingContext.js": {
+          "size": 621
+        },
+        "/node_modules/@react-navigation/native/lib/module/useBackButton.js": {
+          "size": 94
+        },
+        "/node_modules/@react-navigation/native/lib/module/useDocumentTitle.js": {
+          "size": 632
+        },
+        "/node_modules/@react-navigation/native/lib/module/useLinking.js": {
+          "size": 3519
+        },
+        "/node_modules/@react-navigation/native/lib/module/createMemoryHistory.js": {
+          "size": 1566
+        },
+        "/node_modules/@react-navigation/native/lib/module/ServerContext.js": {
+          "size": 423
+        },
+        "/node_modules/@react-navigation/native/lib/module/useThenable.js": {
+          "size": 559
+        },
+        "/node_modules/@react-navigation/native/lib/module/Link.js": {
+          "size": 846
+        },
+        "/node_modules/@react-navigation/native/lib/module/useLinkProps.js": {
+          "size": 1357
+        },
+        "/node_modules/@react-navigation/native/lib/module/ServerContainer.js": {
+          "size": 850
+        },
+        "/node_modules/@react-navigation/native/lib/module/theming/DarkTheme.js": {
+          "size": 349
+        },
+        "/node_modules/@react-navigation/native/lib/module/types.js": {
+          "size": 3
+        },
+        "/node_modules/@react-navigation/native/lib/module/useLinkBuilder.js": {
+          "size": 1531
+        },
+        "/node_modules/@react-navigation/native/lib/module/useLinkTo.js": {
+          "size": 616
+        },
+        "/node_modules/@react-navigation/native/lib/module/useLocale.js": {
+          "size": 531
+        },
+        "/node_modules/@react-navigation/native/lib/module/useRoutePath.js": {
+          "size": 714
+        },
+        "/node_modules/@react-navigation/native/lib/module/useScrollToTop.js": {
+          "size": 1399
+        },
+        "/node_modules/react-native-web/dist/exports/ActivityIndicator/index.js": {
+          "size": 1762
+        },
+        "/src/navigation/AuthNavigator.tsx": {
+          "size": 1433
+        },
+        "/node_modules/@react-navigation/native-stack/lib/module/index.js": {
+          "size": 436
+        },
+        "/node_modules/@react-navigation/native-stack/lib/module/navigators/createNativeStackNavigator.js": {
+          "size": 1543
+        },
+        "/node_modules/@react-navigation/native-stack/lib/module/views/NativeStackView.js": {
+          "size": 2828
+        },
+        "/node_modules/@react-navigation/elements/lib/module/index.js": {
+          "size": 3177
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Background.js": {
+          "size": 394
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Badge.js": {
+          "size": 1523
+        },
+        "/node_modules/color/index.js": {
+          "size": 5860
+        },
+        "/node_modules/color-convert/index.js": {
+          "size": 672
+        },
+        "/node_modules/color-convert/conversions.js": {
+          "size": 8760
+        },
+        "/node_modules/color-convert/route.js": {
+          "size": 743
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Button.js": {
+          "size": 1485
+        },
+        "/node_modules/@react-navigation/elements/lib/module/PlatformPressable.js": {
+          "size": 2227
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Text.js": {
+          "size": 366
+        },
+        "/node_modules/@react-navigation/elements/lib/module/getDefaultSidebarWidth.js": {
+          "size": 195
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/getDefaultHeaderHeight.js": {
+          "size": 231
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/getHeaderTitle.js": {
+          "size": 174
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/Header.js": {
+          "size": 6657
+        },
+        "/node_modules/@react-navigation/elements/lib/module/useFrameSize.js": {
+          "size": 2000
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderBackButton.js": {
+          "size": 2522
+        },
+        "/node_modules/@react-navigation/elements/lib/module/MaskedView.js": {
+          "size": 110
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderButton.js": {
+          "size": 1111
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderIcon.js": {
+          "size": 758
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderBackground.js": {
+          "size": 579
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderSearchBar.js": {
+          "size": 3680
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderShownContext.js": {
+          "size": 212
+        },
+        "/node_modules/@react-navigation/elements/lib/module/getNamedContext.js": {
+          "size": 545
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderTitle.js": {
+          "size": 542
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderBackContext.js": {
+          "size": 214
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/HeaderHeightContext.js": {
+          "size": 218
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Header/useHeaderHeight.js": {
+          "size": 531
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Label/getLabel.js": {
+          "size": 149
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Label/Label.js": {
+          "size": 449
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Lazy.js": {
+          "size": 578
+        },
+        "/node_modules/@react-navigation/elements/lib/module/MissingIcon.js": {
+          "size": 335
+        },
+        "/node_modules/@react-navigation/elements/lib/module/ResourceSavingView.js": {
+          "size": 576
+        },
+        "/node_modules/@react-navigation/elements/lib/module/SafeAreaProviderCompat.js": {
+          "size": 999
+        },
+        "/node_modules/@react-navigation/elements/lib/module/Screen.js": {
+          "size": 1578
+        },
+        "/node_modules/@react-navigation/elements/lib/module/types.js": {
+          "size": 3
+        },
+        "/node_modules/@react-navigation/native-stack/lib/module/utils/useAnimatedHeaderHeight.js": {
+          "size": 636
+        },
+        "/src/screens/auth/SplashScreen.tsx": {
+          "size": 4394
+        },
+        "/node_modules/react-native-svg/lib/module/index.js": {
+          "size": 374
+        },
+        "/node_modules/react-native-svg/lib/module/ReactNativeSVG.web.js": {
+          "size": 1931
+        },
+        "/node_modules/react-native-svg/lib/module/xml.js": {
+          "size": 5094
+        },
+        "/node_modules/react-native-svg/lib/module/utils/fetchData.js": {
+          "size": 491
+        },
+        "/node_modules/buffer/index.js": {
+          "size": 20888
+        },
+        "/node_modules/base64-js/index.js": {
+          "size": 1401
+        },
+        "/node_modules/ieee754/index.js": {
+          "size": 871
+        },
+        "/node_modules/react-native-svg/lib/module/xmlTags.js": {
+          "size": 1095
+        },
+        "/node_modules/react-native-svg/lib/module/elements.web.js": {
+          "size": 7026
+        },
+        "/node_modules/react-native-svg/lib/module/web/utils/index.js": {
+          "size": 955
+        },
+        "/node_modules/react-native-svg/lib/module/web/WebShape.js": {
+          "size": 1276
+        },
+        "/node_modules/react-native-svg/lib/module/web/utils/prepare.js": {
+          "size": 1438
+        },
+        "/node_modules/react-native-svg/lib/module/web/utils/hasProperty.js": {
+          "size": 100
+        },
+        "/node_modules/react-native-svg/lib/module/web/utils/parseTransform.js": {
+          "size": 767
+        },
+        "/node_modules/react-native-svg/lib/module/lib/extract/extractTransform.js": {
+          "size": 2252
+        },
+        "/node_modules/react-native-svg/lib/module/lib/Matrix2D.js": {
+          "size": 859
+        },
+        "/node_modules/react-native-svg/lib/module/lib/extract/transform.js": {
+          "size": 10139
+        },
+        "/node_modules/react-native-svg/lib/module/lib/extract/transformToRn.js": {
+          "size": 8939
+        },
+        "/node_modules/react-native-svg/lib/module/lib/resolve.js": {
+          "size": 143
+        },
+        "/node_modules/react-native-svg/lib/module/lib/resolveAssetUri.js": {
+          "size": 821
+        },
+        "/node_modules/react-native-svg/lib/module/web/utils/convertInt32Color.js": {
+          "size": 143
+        },
+        "/node_modules/react-native-svg/lib/module/lib/SvgTouchableMixin.js": {
+          "size": 1900
+        },
+        "/node_modules/react-native-web/dist/exports/Touchable/index.js": {
+          "size": 9992
+        },
+        "/node_modules/react-native-web/dist/exports/Touchable/BoundingDimensions.js": {
+          "size": 362
+        },
+        "/node_modules/react-native-web/dist/vendor/react-native/PooledClass/index.js": {
+          "size": 458
+        },
+        "/node_modules/react-native-web/dist/exports/Touchable/Position.js": {
+          "size": 269
+        },
+        "/node_modules/react-native-svg/lib/module/deprecated.js": {
+          "size": 664
+        },
+        "/node_modules/expo-haptics/src/Haptics.ts": {
+          "size": 969
+        },
+        "/node_modules/expo-haptics/src/ExpoHaptics.web.ts": {
+          "size": 711
+        },
+        "/node_modules/expo-haptics/src/Haptics.types.ts": {
+          "size": 1070
+        },
+        "/src/config/colors.ts": {
+          "size": 405
+        },
+        "/src/screens/auth/OnboardingScreen.tsx": {
+          "size": 5203
+        },
+        "/node_modules/react-native-web/dist/exports/TouchableOpacity/index.js": {
+          "size": 2017
+        },
+        "/src/components/common/AfricanPattern.tsx": {
+          "size": 5529
+        },
+        "/src/screens/auth/WelcomeScreen.tsx": {
+          "size": 11646
+        },
+        "/node_modules/@expo/vector-icons/build/Icons.js": {
+          "size": 2099
+        },
+        "/node_modules/@expo/vector-icons/build/AntDesign.js": {
+          "size": 283
+        },
+        "/node_modules/@expo/vector-icons/build/Entypo.js": {
+          "size": 282
+        },
+        "/node_modules/@expo/vector-icons/build/EvilIcons.js": {
+          "size": 285
+        },
+        "/node_modules/@expo/vector-icons/build/Feather.js": {
+          "size": 283
+        },
+        "/node_modules/@expo/vector-icons/build/Fontisto.js": {
+          "size": 288
+        },
+        "/node_modules/@expo/vector-icons/build/FontAwesome.js": {
+          "size": 287
+        },
+        "/node_modules/@expo/vector-icons/build/FontAwesome5.js": {
+          "size": 498
+        },
+        "/node_modules/@expo/vector-icons/build/createIconSetFromFontAwesome5.js": {
+          "size": 758
+        },
+        "/node_modules/@expo/vector-icons/build/createMultiStyleIconSet.js": {
+          "size": 1612
+        },
+        "/node_modules/@expo/vector-icons/build/FontAwesome6.js": {
+          "size": 682
+        },
+        "/node_modules/@expo/vector-icons/build/createIconSetFromFontAwesome6.js": {
+          "size": 1301
+        },
+        "/node_modules/@expo/vector-icons/build/Foundation.js": {
+          "size": 286
+        },
+        "/node_modules/@expo/vector-icons/build/Ionicons.js": {
+          "size": 284
+        },
+        "/node_modules/@expo/vector-icons/build/MaterialIcons.js": {
+          "size": 284
+        },
+        "/node_modules/@expo/vector-icons/build/Octicons.js": {
+          "size": 284
+        },
+        "/node_modules/@expo/vector-icons/build/SimpleLineIcons.js": {
+          "size": 293
+        },
+        "/node_modules/@expo/vector-icons/build/Zocial.js": {
+          "size": 282
+        },
+        "/node_modules/@expo/vector-icons/build/createIconSetFromFontello.js": {
+          "size": 146
+        },
+        "/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/lib/create-icon-set-from-fontello.js": {
+          "size": 238
+        },
+        "/node_modules/@expo/vector-icons/build/createIconSetFromIcoMoon.js": {
+          "size": 564
+        },
+        "/src/screens/auth/LoginScreen.tsx": {
+          "size": 6918
+        },
+        "/node_modules/react-native-web/dist/exports/KeyboardAvoidingView/index.js": {
+          "size": 1045
+        },
+        "/src/components/auth/SocialAuthButtons.tsx": {
+          "size": 4730
+        },
+        "/node_modules/expo-auth-session/providers/google.js": {
+          "size": 182
+        },
+        "/node_modules/expo-auth-session/build/providers/Google.js": {
+          "size": 3311
+        },
+        "/node_modules/expo-auth-session/node_modules/expo-application/build/Application.js": {
+          "size": 2202
+        },
+        "/node_modules/expo-auth-session/node_modules/expo-application/build/Application.types.js": {
+          "size": 295
+        },
+        "/node_modules/expo-auth-session/node_modules/expo-application/build/ExpoApplication.web.js": {
+          "size": 299
+        },
+        "/node_modules/expo-auth-session/build/providers/ProviderUtils.js": {
+          "size": 223
+        },
+        "/node_modules/expo-auth-session/build/AuthRequest.js": {
+          "size": 3198
+        },
+        "/node_modules/expo-web-browser/build/WebBrowser.js": {
+          "size": 2156
+        },
+        "/node_modules/react-native-web/dist/exports/AppState/index.js": {
+          "size": 935
+        },
+        "/node_modules/react-native-web/dist/exports/Linking/index.js": {
+          "size": 1407
+        },
+        "/node_modules/expo-web-browser/build/ExpoWebBrowser.web.js": {
+          "size": 5219
+        },
+        "/node_modules/expo-web-browser/build/WebBrowser.types.js": {
+          "size": 557
+        },
+        "/node_modules/expo-auth-session/build/AuthRequest.types.js": {
+          "size": 498
+        },
+        "/node_modules/expo-auth-session/build/Errors.js": {
+          "size": 4907
+        },
+        "/node_modules/expo-auth-session/build/PKCE.js": {
+          "size": 872
+        },
+        "/node_modules/expo-crypto/build/Crypto.js": {
+          "size": 2566
+        },
+        "/node_modules/expo-crypto/build/Crypto.types.js": {
+          "size": 373
+        },
+        "/node_modules/expo-crypto/build/ExpoCrypto.web.js": {
+          "size": 1075
+        },
+        "/node_modules/expo-auth-session/build/QueryParams.js": {
+          "size": 294
+        },
+        "/node_modules/expo-auth-session/build/TokenRequest.js": {
+          "size": 6418
+        },
+        "/node_modules/expo-auth-session/build/Base64.js": {
+          "size": 356
+        },
+        "/node_modules/expo-auth-session/build/Fetch.js": {
+          "size": 633
+        },
+        "/node_modules/expo-auth-session/build/TokenRequest.types.js": {
+          "size": 417
+        },
+        "/node_modules/expo-auth-session/build/AuthRequestHooks.js": {
+          "size": 1242
+        },
+        "/node_modules/expo-auth-session/build/Discovery.js": {
+          "size": 709
+        },
+        "/node_modules/expo-auth-session/build/AuthSession.js": {
+          "size": 926
+        },
+        "/node_modules/expo-linking/build/Linking.js": {
+          "size": 1748
+        },
+        "/node_modules/expo-linking/build/ExpoLinking.web.js": {
+          "size": 483
+        },
+        "/node_modules/expo-linking/build/RNLinking.web.js": {
+          "size": 1025
+        },
+        "/node_modules/expo-linking/build/createURL.web.js": {
+          "size": 732
+        },
+        "/node_modules/expo-linking/build/validateURL.js": {
+          "size": 177
+        },
+        "/node_modules/expo-linking/build/Schemes.web.js": {
+          "size": 173
+        },
+        "/node_modules/expo-auth-session/build/SessionUrlProvider.js": {
+          "size": 1874
+        },
+        "/node_modules/expo-auth-session/providers/facebook.js": {
+          "size": 182
+        },
+        "/node_modules/expo-auth-session/build/providers/Facebook.js": {
+          "size": 1807
+        },
+        "/node_modules/expo-auth-session/build/index.js": {
+          "size": 1983
+        },
+        "/src/config/oauth.ts": {
+          "size": 595
+        },
+        "/src/components/auth/BackToHomeLink.tsx": {
+          "size": 1003
+        },
+        "/src/screens/auth/SignupScreen.tsx": {
+          "size": 10058
+        },
+        "/src/screens/auth/ResetPasswordScreen.tsx": {
+          "size": 4449
+        },
+        "/src/navigation/MainTabNavigator.tsx": {
+          "size": 5839
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/index.js": {
+          "size": 1358
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/TransitionConfigs/SceneStyleInterpolators.js": {
+          "size": 415
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/TransitionConfigs/TransitionPresets.js": {
+          "size": 389
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/TransitionConfigs/TransitionSpecs.js": {
+          "size": 447
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/navigators/createBottomTabNavigator.js": {
+          "size": 986
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/views/BottomTabView.js": {
+          "size": 3929
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/utils/BottomTabBarHeightCallbackContext.js": {
+          "size": 443
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/utils/BottomTabBarHeightContext.js": {
+          "size": 435
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/utils/useAnimatedHashMap.js": {
+          "size": 644
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/views/BottomTabBar.js": {
+          "size": 5882
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/utils/useIsKeyboardShown.js": {
+          "size": 629
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/views/BottomTabItem.js": {
+          "size": 3549
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/views/TabBarIcon.js": {
+          "size": 1146
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/views/ScreenFallback.js": {
+          "size": 751
+        },
+        "/node_modules/react-native-screens/lib/module/index.js": {
+          "size": 3860
+        },
+        "/node_modules/react-native-screens/lib/module/fabric/NativeScreensModule.web.js": {
+          "size": 87
+        },
+        "/node_modules/react-native-screens/lib/module/types.js": {
+          "size": 722
+        },
+        "/node_modules/react-native-screens/lib/module/core.js": {
+          "size": 398
+        },
+        "/node_modules/react-native-screens/lib/module/components/Screen.web.js": {
+          "size": 1214
+        },
+        "/node_modules/react-native-screens/lib/module/components/ScreenStackHeaderConfig.web.js": {
+          "size": 1291
+        },
+        "/node_modules/react-native-screens/lib/module/components/SearchBar.web.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-screens/lib/module/components/ScreenContainer.web.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-screens/lib/module/components/ScreenStack.web.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-screens/lib/module/components/ScreenStackItem.js": {
+          "size": 2138
+        },
+        "/node_modules/warn-once/index.js": {
+          "size": 39
+        },
+        "/node_modules/react-native-screens/lib/module/components/DebugContainer.web.js": {
+          "size": 166
+        },
+        "/node_modules/react-native-screens/lib/module/components/ScreenContentWrapper.web.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-screens/lib/module/contexts.js": {
+          "size": 320
+        },
+        "/node_modules/react-native-screens/lib/module/components/ScreenFooter.web.js": {
+          "size": 223
+        },
+        "/node_modules/react-native-screens/lib/module/components/FullWindowOverlay.web.js": {
+          "size": 109
+        },
+        "/node_modules/react-native-screens/lib/module/utils.js": {
+          "size": 249
+        },
+        "../react-native-web/dist/exports/BackHandler/index.js": {
+          "size": 166
+        },
+        "/node_modules/react-native-screens/lib/module/flags.js": {
+          "size": 754
+        },
+        "/node_modules/react-native-screens/lib/module/useTransitionProgress.js": {
+          "size": 290
+        },
+        "/node_modules/react-native-screens/lib/module/TransitionProgressContext.js": {
+          "size": 415
+        },
+        "/node_modules/react-native-screens/lib/module/components/bottom-tabs/BottomTabs.web.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-screens/lib/module/components/bottom-tabs/BottomTabsScreen.web.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-screens/lib/module/components/gamma/ScreenStackHost.web.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-screens/lib/module/components/gamma/StackScreen.web.js": {
+          "size": 253
+        },
+        "/node_modules/react-native-screens/lib/module/components/gamma/SplitViewHost.web.js": {
+          "size": 113
+        },
+        "/node_modules/react-native-screens/lib/module/components/gamma/SplitViewScreen.web.js": {
+          "size": 145
+        },
+        "/node_modules/@react-navigation/bottom-tabs/lib/module/utils/useBottomTabBarHeight.js": {
+          "size": 546
+        },
+        "/src/screens/ai/DjeliBotScreen.tsx": {
+          "size": 8296
+        },
+        "/src/components/common/ScreenHeader.tsx": {
+          "size": 1974
+        },
+        "/src/services/aiService.ts": {
+          "size": 1790
+        },
+        "/src/services/djeliBotLocal.ts": {
+          "size": 3476
+        },
+        "/src/screens/home/HomeScreen.tsx": {
+          "size": 10048
+        },
+        "/node_modules/expo-image/src/index.ts": {
+          "size": 482
+        },
+        "/node_modules/expo-image/src/Image.tsx": {
+          "size": 2746
+        },
+        "/node_modules/expo-image/src/ExpoImage.web.tsx": {
+          "size": 2311
+        },
+        "/node_modules/expo-image/src/web/AnimationManager.tsx": {
+          "size": 2498
+        },
+        "/node_modules/expo-image/src/web/ImageWrapper.tsx": {
+          "size": 1153
+        },
+        "/node_modules/expo-image/src/web/ColorTintFilter.tsx": {
+          "size": 535
+        },
+        "/node_modules/expo-image/src/web/getImageWrapperEventHandler.ts": {
+          "size": 366
+        },
+        "/node_modules/expo-image/src/utils/resolveSources.tsx": {
+          "size": 793
+        },
+        "/node_modules/expo-image/src/utils/resolveAssetSource.web.ts": {
+          "size": 508
+        },
+        "/node_modules/expo-image/src/utils/AssetSourceResolver.web.ts": {
+          "size": 951
+        },
+        "/node_modules/expo-image/src/utils/resolveHashString.web.tsx": {
+          "size": 264
+        },
+        "/node_modules/expo-image/src/utils.ts": {
+          "size": 1514
+        },
+        "/node_modules/expo/src/Expo.ts": {
+          "size": 1615
+        },
+        "/node_modules/expo/src/errors/ExpoErrorManager.ts": {
+          "size": 92
+        },
+        "/node_modules/expo/src/environment/ExpoGo.web.ts": {
+          "size": 92
+        },
+        "/node_modules/expo/src/hooks/useEvent.ts": {
+          "size": 279
+        },
+        "/node_modules/expo-image/src/web/hooks.ts": {
+          "size": 982
+        },
+        "/node_modules/expo-image/src/utils/blurhash/useBlurhash.tsx": {
+          "size": 1027
+        },
+        "/node_modules/expo-image/src/utils/blurhash/decode.ts": {
+          "size": 1530
+        },
+        "/node_modules/expo-image/src/utils/blurhash/base83.ts": {
+          "size": 696
+        },
+        "/node_modules/expo-image/src/utils/blurhash/error.ts": {
+          "size": 177
+        },
+        "/node_modules/expo-image/src/utils/blurhash/utils.ts": {
+          "size": 595
+        },
+        "/node_modules/expo-image/src/utils/thumbhash/thumbhash.ts": {
+          "size": 3884
+        },
+        "/node_modules/expo-image/src/web/positioning.ts": {
+          "size": 552
+        },
+        "/node_modules/expo-image/src/web/imageStyles.tsx": {
+          "size": 4004
+        },
+        "/node_modules/expo-image/src/web/useSourceSelection.ts": {
+          "size": 1885
+        },
+        "/node_modules/expo-image/src/ImageModule.web.ts": {
+          "size": 1001
+        },
+        "/node_modules/expo-image/src/web/ImageRef.ts": {
+          "size": 320
+        },
+        "/node_modules/expo-image/src/ImageBackground.tsx": {
+          "size": 450
+        },
+        "/node_modules/expo-image/src/useImage.ts": {
+          "size": 563
+        },
+        "/src/components/common/StoryCard.tsx": {
+          "size": 5178
+        },
+        "/src/components/common/Skeleton.tsx": {
+          "size": 2261
+        },
+        "/src/hooks/useOnlineStatus.ts": {
+          "size": 689
+        },
+        "/src/screens/home/StoryDetailScreen.tsx": {
+          "size": 5413
+        },
+        "/src/components/audio/AudioPlayer.tsx": {
+          "size": 5947
+        },
+        "/node_modules/expo-av/build/index.js": {
+          "size": 932
+        },
+        "/node_modules/expo-av/build/Audio.js": {
+          "size": 1740
+        },
+        "/node_modules/expo-av/build/Audio.types.js": {
+          "size": 395
+        },
+        "/node_modules/expo-av/build/ExponentAV.web.js": {
+          "size": 4815
+        },
+        "/node_modules/react-native-web/dist/exports/DeviceEventEmitter/index.js": {
+          "size": 109
+        },
+        "/node_modules/expo-av/build/Audio/RecordingConstants.js": {
+          "size": 2768
+        },
+        "/node_modules/expo-av/build/Audio/Recording.js": {
+          "size": 5571
+        },
+        "/node_modules/expo-av/build/Audio/AudioAvailability.js": {
+          "size": 271
+        },
+        "/node_modules/expo-av/build/Audio/Sound.js": {
+          "size": 4551
+        },
+        "/node_modules/expo-av/build/AV.js": {
+          "size": 3297
+        },
+        "/node_modules/expo-av/build/AV.types.js": {
+          "size": 367
+        },
+        "/node_modules/expo-av/build/Video.js": {
+          "size": 4659
+        },
+        "/node_modules/react-native-web/dist/exports/findNodeHandle/index.js": {
+          "size": 195
+        },
+        "/node_modules/expo-av/build/ExpoVideoManager.web.js": {
+          "size": 373
+        },
+        "/node_modules/expo-av/build/FullscreenUtils.web.js": {
+          "size": 1176
+        },
+        "/node_modules/expo-av/build/ExponentVideo.web.js": {
+          "size": 2093
+        },
+        "/node_modules/expo-av/build/Video.types.js": {
+          "size": 479
+        },
+        "/src/components/audio/SpeechNarration.tsx": {
+          "size": 3589
+        },
+        "/node_modules/expo-speech/build/Speech.js": {
+          "size": 1828
+        },
+        "/node_modules/expo-speech/build/ExponentSpeech.web.js": {
+          "size": 1920
+        },
+        "/node_modules/expo-speech/build/Speech.types.js": {
+          "size": 157
+        },
+        "/src/screens/learn/LearnDetailScreen.tsx": {
+          "size": 5944
+        },
+        "/src/screens/learn/LearnScreen.tsx": {
+          "size": 3745
+        },
+        "/src/screens/marketplace/MarketplaceScreen.tsx": {
+          "size": 3556
+        },
+        "/src/screens/marketplace/ProductDetailScreen.tsx": {
+          "size": 3478
+        },
+        "/src/screens/profile/EditProfileScreen.tsx": {
+          "size": 5868
+        },
+        "/src/services/avatarService.ts": {
+          "size": 1815
+        },
+        "/node_modules/expo-file-system/legacy.ts": {
+          "size": 182
+        },
+        "/node_modules/expo-file-system/src/legacy/index.ts": {
+          "size": 362
+        },
+        "/node_modules/expo-file-system/src/legacy/FileSystem.ts": {
+          "size": 7675
+        },
+        "/node_modules/expo-file-system/src/legacy/ExponentFileSystem.web.ts": {
+          "size": 109
+        },
+        "/node_modules/expo-file-system/src/legacy/ExponentFileSystemShim.ts": {
+          "size": 188
+        },
+        "/node_modules/expo-file-system/src/legacy/FileSystem.types.ts": {
+          "size": 518
+        },
+        "/node_modules/expo-image-picker/build/ImagePicker.js": {
+          "size": 2476
+        },
+        "/node_modules/expo-image-picker/build/ExponentImagePicker.web.js": {
+          "size": 3300
+        },
+        "/node_modules/expo-image-picker/build/ImagePicker.types.js": {
+          "size": 1694
+        },
+        "/node_modules/expo-image-picker/build/utils.js": {
+          "size": 536
+        },
+        "/node_modules/expo-image-manipulator/src/index.ts": {
+          "size": 512
+        },
+        "/node_modules/expo-image-manipulator/src/ImageManipulator.ts": {
+          "size": 712
+        },
+        "/node_modules/expo-image-manipulator/src/ImageManipulator.types.ts": {
+          "size": 310
+        },
+        "/node_modules/expo-image-manipulator/src/NativeImageManipulatorModule.web.ts": {
+          "size": 488
+        },
+        "/node_modules/expo-image-manipulator/src/web/ImageManipulatorContext.web.ts": {
+          "size": 1063
+        },
+        "/node_modules/expo-image-manipulator/src/web/ImageManipulatorImageRef.web.ts": {
+          "size": 632
+        },
+        "/node_modules/expo-image-manipulator/src/web/utils.web.ts": {
+          "size": 729
+        },
+        "/node_modules/expo-image-manipulator/src/web/actions/index.web.ts": {
+          "size": 487
+        },
+        "/node_modules/expo-image-manipulator/src/web/actions/CropAction.web.ts": {
+          "size": 575
+        },
+        "/node_modules/expo-image-manipulator/src/web/actions/ExtentAction.web.ts": {
+          "size": 644
+        },
+        "/node_modules/expo-image-manipulator/src/web/actions/FlipAction.web.ts": {
+          "size": 405
+        },
+        "/node_modules/expo-image-manipulator/src/web/actions/ResizeAction.web.ts": {
+          "size": 1108
+        },
+        "/node_modules/expo-image-manipulator/src/web/actions/RotateAction.web.ts": {
+          "size": 503
+        },
+        "/node_modules/expo-image-manipulator/src/validators.ts": {
+          "size": 2610
+        },
+        "/src/screens/profile/FavoritesScreen.tsx": {
+          "size": 2109
+        },
+        "/src/components/common/EmptyState.tsx": {
+          "size": 2204
+        },
+        "/src/screens/profile/ProfileScreen.tsx": {
+          "size": 10509
+        },
+        "/src/screens/search/SearchScreen.tsx": {
+          "size": 6922
+        },
+        "/src/navigation/BookStackNavigator.tsx": {
+          "size": 694
+        },
+        "/src/screens/books/BookDetailScreen.tsx": {
+          "size": 15778
+        },
+        "/src/screens/books/BooksScreen.tsx": {
+          "size": 16265
+        },
+        "/node_modules/react-native-web/dist/exports/StatusBar/index.js": {
+          "size": 235
+        },
+        "/src/components/common/ErrorBoundary.tsx": {
+          "size": 2139
+        },
+        "/src/config/theme.ts": {
+          "size": 662
+        },
+        "[sourceMappingURL]": {
+          "size": 90
+        },
+        "[unmapped]": {
+          "size": 751834
+        },
+        "[EOLs]": {
+          "size": 6571
+        }
+      }
+    }
+  ]
+}
