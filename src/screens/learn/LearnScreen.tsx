@@ -1,18 +1,20 @@
-import React from 'react';
-import { View, StyleSheet, FlatList, TouchableOpacity, Dimensions } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, StyleSheet, FlatList, TouchableOpacity, ImageBackground, useWindowDimensions } from 'react-native';
 import { Text } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 import { ScreenHeader } from '../../components/common/ScreenHeader';
 import { colors } from '../../config/colors';
 import { KoraIcon, TamTamIcon, HutIcon, BogolanPattern } from '../../components/common/AfricanPattern';
 
-const { height } = Dimensions.get('window');
+const HEADER_BG = {
+  uri: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=1600&auto=format&fit=crop',
+};
 
 const LANGUAGES = [
   {
     id: '1',
     name: 'Mandingue (Malinké)',
-    description: 'La langue de l’Empire du Mali, riche et mélodieuse. Le souffle du Manden.',
+    description: "La langue de l'Empire du Mali, riche et mélodieuse. Le souffle du Manden.",
     icon: KoraIcon,
     color: colors.primary,
   },
@@ -26,60 +28,101 @@ const LANGUAGES = [
   {
     id: '3',
     name: 'Soussou',
-    description: 'Le rythme de la côte, direct et vibrant. L’âme de la Basse Guinée.',
+    description: "Le rythme de la côte, direct et vibrant. L'âme de la Basse Guinée.",
     icon: HutIcon,
-    color: colors.gold,
-  }
+    color: '#D97706',
+  },
 ];
 
 export const LearnScreen = ({ navigation }: any) => {
+  const { width } = useWindowDimensions();
+  const carouselRef = useRef<FlatList<any>>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const cardWidth = Math.min(width - 56, 340);
+  const snapInterval = cardWidth + 16;
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % LANGUAGES.length;
+        carouselRef.current?.scrollToOffset({ offset: next * snapInterval, animated: true });
+        return next;
+      });
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [snapInterval]);
+
   return (
     <View style={styles.container}>
       <BogolanPattern opacity={0.03} />
-      
-      <ScreenHeader 
+
+      <ScreenHeader
         title="Langues"
         subtitle="Académie de la Parole"
+        backgroundImage={HEADER_BG}
       />
 
-      {/* WATERMARK VERTICAL */}
-      <View style={styles.verticalTitleWrapper} pointerEvents="none">
-        <Text style={styles.verticalLetter}>L</Text>
-        <Text style={styles.verticalLetter}>A</Text>
-        <Text style={styles.verticalLetter}>N</Text>
-        <Text style={styles.verticalLetter}>G</Text>
-        <Text style={styles.verticalLetter}>U</Text>
-        <Text style={styles.verticalLetter}>E</Text>
-        <Text style={styles.verticalLetter}>S</Text>
+      <View style={styles.heroNote}>
+        <Text style={styles.heroKicker}>QUÊTE LINGUISTIQUE</Text>
+        <Text style={styles.heroText}>
+          Choisis une langue et commence ton voyage au cœur des traditions orales.
+        </Text>
       </View>
-      
+
       <FlatList
+        ref={carouselRef}
         data={LANGUAGES}
-        keyExtractor={item => item.id}
+        keyExtractor={(item) => item.id}
+        horizontal
+        showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.list}
+        snapToInterval={snapInterval}
+        decelerationRate="fast"
+        onMomentumScrollEnd={(e) => {
+          const idx = Math.round(e.nativeEvent.contentOffset.x / snapInterval);
+          setActiveIndex(Math.max(0, Math.min(idx, LANGUAGES.length - 1)));
+        }}
         renderItem={({ item }) => (
-          <TouchableOpacity 
-            style={styles.card} 
+          <TouchableOpacity
+            style={[styles.card, { width: cardWidth }]}
             activeOpacity={0.9}
             onPress={() => navigation.navigate('LearnDetail', { language: item.name })}
           >
-            <View style={[styles.tabletLine, { backgroundColor: item.color }]} />
-            <View style={styles.cardContent}>
-              <View style={styles.headerRow}>
-                <View style={[styles.iconBox, { backgroundColor: item.color + '10' }]}>
-                  <item.icon size={24} color={item.color} />
+            <ImageBackground
+              source={HEADER_BG}
+              style={styles.cardBg}
+              imageStyle={styles.cardBgImage}
+            >
+              <View style={styles.cardOverlay}>
+                <View style={styles.headerRow}>
+                  <View style={[styles.iconBox, { borderColor: item.color + '55', backgroundColor: item.color + '12' }]}>
+                    <item.icon size={24} color={item.color} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.langName}>{item.name}</Text>
+                    <Text style={styles.langMeta}>Dialecte & culture</Text>
+                  </View>
+                  <View style={[styles.dot, { backgroundColor: item.color }]} />
                 </View>
-                <Text style={styles.langName}>{item.name}</Text>
+                <Text style={styles.langDesc}>{item.description}</Text>
+                <View style={styles.footerRow}>
+                  <Text style={[styles.actionText, { color: item.color }]}>S'INITIER</Text>
+                  <View style={[styles.arrowPill, { backgroundColor: item.color + '18' }]}>
+                    <MaterialCommunityIcons name="arrow-right" size={16} color={item.color} />
+                  </View>
+                </View>
               </View>
-              <Text style={styles.langDesc}>{item.description}</Text>
-              <View style={styles.footerRow}>
-                <Text style={[styles.actionText, { color: item.color }]}>S’INITIER AU DIALECTE</Text>
-                <MaterialCommunityIcons name="arrow-right" size={16} color={item.color} />
-              </View>
-            </View>
+            </ImageBackground>
           </TouchableOpacity>
         )}
       />
+
+      <View style={styles.dotsRow}>
+        {LANGUAGES.map((_, i) => (
+          <View key={i} style={[styles.pagerDot, i === activeIndex && styles.pagerDotActive]} />
+        ))}
+      </View>
     </View>
   );
 };
@@ -89,81 +132,124 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  verticalTitleWrapper: {
-    position: 'absolute',
-    right: 15,
-    top: 0,
-    height: height,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 0,
-  },
-  verticalLetter: {
-    fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 50,
-    color: colors.text,
-    opacity: 0.04,
-    lineHeight: 60,
-  },
   list: {
-    padding: 25,
+    paddingHorizontal: 20,
+    paddingBottom: 16,
+  },
+  heroNote: {
+    margin: 20,
+    marginBottom: 16,
+    padding: 18,
+    backgroundColor: colors.white,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  heroKicker: {
+    fontFamily: 'Poppins_700Bold',
+    fontSize: 10,
+    letterSpacing: 1.6,
+    color: colors.primary,
+    marginBottom: 6,
+  },
+  heroText: {
+    fontFamily: 'Poppins_400Regular',
+    fontSize: 14,
+    lineHeight: 22,
+    color: colors.textMid,
   },
   card: {
-    flexDirection: 'row',
-    backgroundColor: colors.white,
-    marginBottom: 25,
-    shadowColor: colors.primary,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.05,
-    shadowRadius: 15,
-    elevation: 4,
-    borderRadius: 0,
+    marginRight: 16,
+    borderRadius: 24,
     overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.08,
+    shadowRadius: 18,
+    elevation: 4,
   },
-  tabletLine: {
-    width: 6,
-    height: '100%',
+  cardBg: {
+    minHeight: 280,
   },
-  cardContent: {
-    flex: 1,
+  cardBgImage: {
+    borderRadius: 24,
+  },
+  cardOverlay: {
+    minHeight: 280,
     padding: 20,
+    backgroundColor: 'rgba(255,251,245,0.93)',
+    justifyContent: 'space-between',
   },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 15,
+    marginBottom: 14,
   },
   iconBox: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 15,
-    borderRadius: 0,
+    marginRight: 14,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.05)',
   },
   langName: {
     fontFamily: 'PlayfairDisplay_700Bold',
     fontSize: 22,
     color: colors.text,
   },
+  langMeta: {
+    fontFamily: 'Poppins_400Regular',
+    fontSize: 11,
+    color: colors.textLight,
+    marginTop: 2,
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
   langDesc: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 14,
     color: colors.textMid,
     lineHeight: 22,
-    marginBottom: 20,
+    marginBottom: 18,
   },
   footerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
   },
   actionText: {
     fontFamily: 'Poppins_700Bold',
-    fontSize: 10,
-    letterSpacing: 1,
-    marginRight: 8,
+    fontSize: 11,
+    letterSpacing: 1.2,
+  },
+  arrowPill: {
+    width: 36,
+    height: 36,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dotsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 8,
+    marginBottom: 24,
+  },
+  pagerDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: colors.borderDark,
+  },
+  pagerDotActive: {
+    width: 22,
+    backgroundColor: colors.primary,
   },
 });

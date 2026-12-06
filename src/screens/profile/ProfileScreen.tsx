@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity, ImageBackground } from 'react-native';
 import { Avatar, Text } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 import { colors } from '../../config/colors';
-import { BogolanPattern } from '../../components/common/AfricanPattern';
 import { useAppContext } from '../../store/AppProvider';
 import { getStories } from '../../services/dataService';
 
-const { height } = Dimensions.get('window');
+const HEADER_BG = {
+  uri: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop',
+};
 
 export const ProfileScreen = ({ navigation }: any) => {
   const { user, favorites, logout } = useAppContext();
@@ -20,308 +21,299 @@ export const ProfileScreen = ({ navigation }: any) => {
   }, []);
 
   const languagesCount = user?.preferredLanguages?.length || 0;
+  const initials = user?.name?.substring(0, 2).toUpperCase() || 'DJ';
 
   return (
     <View style={styles.container}>
-      {/* WATERMARK VERTICAL */}
-      <View style={styles.verticalTitleWrapper} pointerEvents="none">
-        <Text style={styles.verticalLetter}>P</Text>
-        <Text style={styles.verticalLetter}>R</Text>
-        <Text style={styles.verticalLetter}>O</Text>
-        <Text style={styles.verticalLetter}>F</Text>
-        <Text style={styles.verticalLetter}>I</Text>
-        <Text style={styles.verticalLetter}>L</Text>
-      </View>
-
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.header}>
-          <BogolanPattern opacity={0.05} />
-          <View
-            style={styles.avatarWrapper}
-            accessible
-            accessibilityLabel={
-              user?.name ? `Photo de profil de ${user.name}` : 'Photo de profil par défaut'
-            }
-          >
-            <View style={styles.goldRing} />
-            {user?.photoUrl ? (
-              <Avatar.Image size={100} source={{ uri: user.photoUrl }} style={styles.avatar} />
-            ) : (
-              <Avatar.Text
-                size={100}
-                label={user?.name?.substring(0, 2).toUpperCase() || 'DJ'}
-                style={styles.avatar}
-                labelStyle={styles.avatarLabel}
-              />
-            )}
-          </View>
-          <Text style={styles.name} accessibilityRole="header">
-            {user?.name || 'Gardien Djelia'}
-          </Text>
-          {user?.email ? <Text style={styles.email}>{user.email}</Text> : null}
-          <View style={styles.rankBadge}>
-            <Text style={styles.rankText}>GARDIEN DU SAVOIR</Text>
-          </View>
-        </View>
+        <ImageBackground source={HEADER_BG} style={styles.hero} imageStyle={styles.heroImage}>
+          <View style={styles.heroOverlay}>
+            <View style={styles.heroTopRow}>
+              <Text style={styles.brand}>DJELIA</Text>
+              <TouchableOpacity
+                style={styles.editTopBtn}
+                onPress={() => navigation.navigate('EditProfile')}
+                accessibilityRole="button"
+                accessibilityLabel="Modifier le profil"
+              >
+                <MaterialCommunityIcons name="pencil-outline" size={18} color={colors.white} />
+              </TouchableOpacity>
+            </View>
 
-        <View style={styles.statsRow}>
-          <View
-            style={styles.statItem}
-            accessible
-            accessibilityLabel={`${favorites.length} récit${favorites.length > 1 ? 's' : ''} favori${favorites.length > 1 ? 's' : ''}`}
-          >
-            <Text style={styles.statValue}>{favorites.length}</Text>
-            <Text style={styles.statLabel}>FAVORIS</Text>
+            <View style={styles.profileCard}>
+              <View style={styles.avatarWrap}>
+                {user?.photoUrl ? (
+                  <Avatar.Image size={84} source={{ uri: user.photoUrl }} style={styles.avatar} />
+                ) : (
+                  <Avatar.Text size={84} label={initials} style={styles.avatar} labelStyle={styles.avatarLabel} />
+                )}
+                <View style={styles.onlineDot} />
+              </View>
+              <View style={styles.profileInfo}>
+                <Text style={styles.name} numberOfLines={1}>{user?.name || 'Gardien Djelia'}</Text>
+                <Text style={styles.email} numberOfLines={1}>{user?.email || 'Membre de la communauté'}</Text>
+                <View style={styles.rankBadge}>
+                  <MaterialCommunityIcons name="shield-star-outline" size={13} color={colors.primary} />
+                  <Text style={styles.rankText}>Gardien du savoir</Text>
+                </View>
+              </View>
+            </View>
           </View>
-          <View style={styles.statDivider} />
-          <View
-            style={styles.statItem}
-            accessible
-            accessibilityLabel={`${languagesCount} langue${languagesCount > 1 ? 's' : ''} de prédilection`}
-          >
-            <Text style={styles.statValue}>{languagesCount}</Text>
-            <Text style={styles.statLabel}>LANGUES</Text>
-          </View>
-          <View style={styles.statDivider} />
-          <View
-            style={styles.statItem}
-            accessible
-            accessibilityLabel={`${storyCount} récits dans la bibliothèque`}
-          >
-            <Text style={styles.statValue}>{storyCount}</Text>
-            <Text style={styles.statLabel}>RÉCITS</Text>
-          </View>
-        </View>
+        </ImageBackground>
 
-        <View style={styles.menu}>
-          <Text style={styles.sectionTitle}>MON HÉRITAGE</Text>
-          <TouchableOpacity
-            style={styles.menuItem}
-            onPress={() => navigation.navigate('Favorites')}
-            accessibilityRole="button"
-            accessibilityLabel="Mes récits favoris"
-            accessibilityHint="Ouvre la liste des récits sauvegardés"
-          >
-            <MaterialCommunityIcons name="heart-multiple-outline" size={22} color={colors.primary} />
-            <Text style={styles.menuText}>Mes récits favoris</Text>
-            <MaterialCommunityIcons name="chevron-right" size={20} color={colors.borderDark} />
-          </TouchableOpacity>
-          <View
-            style={styles.menuItem}
-            accessible
-            accessibilityState={{ disabled: true }}
-            accessibilityLabel="Mes badges et titres, bientôt disponible"
-          >
-            <MaterialCommunityIcons name="shield-check-outline" size={22} color={colors.textLight} />
-            <Text style={[styles.menuText, styles.menuTextMuted]}>Mes badges & titres</Text>
-            <Text style={styles.soonTag}>BIENTÔT</Text>
-          </View>
-          
-          <Text style={styles.sectionTitle}>PARAMÈTRES</Text>
-          <TouchableOpacity
-            style={styles.menuItem}
-            onPress={() => navigation.navigate('EditProfile')}
-            accessibilityRole="button"
-            accessibilityLabel="Modifier mon identité"
-            accessibilityHint="Permet de changer votre nom, votre photo et vos langues préférées"
-          >
-            <MaterialCommunityIcons name="account-edit-outline" size={22} color={colors.textMid} />
-            <Text style={styles.menuText}>Modifier mon identité</Text>
-            <MaterialCommunityIcons name="chevron-right" size={20} color={colors.borderDark} />
-          </TouchableOpacity>
-          <View
-            style={styles.menuItem}
-            accessible
-            accessibilityState={{ disabled: true }}
-            accessibilityLabel="Notifications, bientôt disponible"
-          >
-            <MaterialCommunityIcons name="bell-outline" size={22} color={colors.textLight} />
-            <Text style={[styles.menuText, styles.menuTextMuted]}>Notifications</Text>
-            <Text style={styles.soonTag}>BIENTÔT</Text>
+        <View style={styles.body}>
+          <View style={styles.statsRow}>
+            <StatCard icon="heart-outline" value={String(favorites.length)} label="Favoris" accent="#E85D75" />
+            <StatCard icon="translate" value={String(languagesCount)} label="Langues" accent={colors.primary} />
+            <StatCard icon="book-open-page-variant-outline" value={String(storyCount)} label="Récits" accent={colors.indigo} />
           </View>
 
-          <TouchableOpacity
-            style={styles.logoutBtn}
-            onPress={logout}
-            accessibilityRole="button"
-            accessibilityLabel="Se déconnecter"
-            accessibilityHint="Ferme votre session Djelia"
-          >
-            <View style={styles.logoutLine} />
-            <Text style={styles.logoutText}>QUITTER LA COUR ROYALE</Text>
-            <View style={styles.logoutLine} />
+          <Text style={styles.sectionTitle}>Mon espace</Text>
+          <View style={styles.menuCard}>
+            <MenuItem
+              icon="heart-multiple-outline"
+              iconBg="#FDECEF"
+              iconColor="#E85D75"
+              title="Mes récits favoris"
+              subtitle="Retrouvez vos contenus sauvegardés"
+              onPress={() => navigation.navigate('Favorites')}
+            />
+            <MenuItem
+              icon="account-edit-outline"
+              iconBg={colors.primary + '12'}
+              iconColor={colors.primary}
+              title="Modifier mon identité"
+              subtitle="Nom, photo et langues préférées"
+              onPress={() => navigation.navigate('EditProfile')}
+            />
+          </View>
+
+          <Text style={styles.sectionTitle}>Paramètres</Text>
+          <View style={styles.menuCard}>
+            <MenuItem
+              icon="shield-check-outline"
+              iconBg="#F3F4F6"
+              iconColor={colors.textLight}
+              title="Mes badges & titres"
+              subtitle="Bientôt disponible"
+              muted
+              trailing="Bientôt"
+            />
+            <MenuItem
+              icon="bell-outline"
+              iconBg="#F3F4F6"
+              iconColor={colors.textLight}
+              title="Notifications"
+              subtitle="Bientôt disponible"
+              muted
+              trailing="Bientôt"
+              last
+            />
+          </View>
+
+          <TouchableOpacity style={styles.logoutBtn} onPress={logout} accessibilityRole="button" accessibilityLabel="Se déconnecter">
+            <MaterialCommunityIcons name="logout" size={18} color="#DC2626" />
+            <Text style={styles.logoutText}>Se déconnecter</Text>
           </TouchableOpacity>
+
+          <Text style={styles.versionText}>Djelia • Culture & transmission</Text>
         </View>
       </ScrollView>
     </View>
   );
 };
 
+const StatCard = ({ icon, value, label, accent }: { icon: any; value: string; label: string; accent: string }) => (
+  <View style={styles.statCard}>
+    <View style={[styles.statIconWrap, { backgroundColor: accent + '14' }]}>
+      <MaterialCommunityIcons name={icon} size={18} color={accent} />
+    </View>
+    <Text style={styles.statValue}>{value}</Text>
+    <Text style={styles.statLabel}>{label}</Text>
+  </View>
+);
+
+const MenuItem = ({
+  icon,
+  iconBg,
+  iconColor,
+  title,
+  subtitle,
+  onPress,
+  muted,
+  trailing,
+  last,
+}: {
+  icon: any;
+  iconBg: string;
+  iconColor: string;
+  title: string;
+  subtitle: string;
+  onPress?: () => void;
+  muted?: boolean;
+  trailing?: string;
+  last?: boolean;
+}) => {
+  const content = (
+    <View style={[styles.menuItem, last && styles.menuItemLast]}>
+      <View style={[styles.menuIconWrap, { backgroundColor: iconBg }]}>
+        <MaterialCommunityIcons name={icon} size={20} color={iconColor} />
+      </View>
+      <View style={styles.menuTextWrap}>
+        <Text style={[styles.menuTitle, muted && styles.menuTitleMuted]}>{title}</Text>
+        <Text style={styles.menuSubtitle}>{subtitle}</Text>
+      </View>
+      {trailing ? (
+        <View style={styles.trailingBadge}>
+          <Text style={styles.trailingBadgeText}>{trailing}</Text>
+        </View>
+      ) : (
+        <MaterialCommunityIcons name="chevron-right" size={20} color={colors.textLight} />
+      )}
+    </View>
+  );
+
+  if (!onPress) return content;
+  return (
+    <TouchableOpacity onPress={onPress} activeOpacity={0.75} accessibilityRole="button" accessibilityLabel={title}>
+      {content}
+    </TouchableOpacity>
+  );
+};
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
+  container: { flex: 1, backgroundColor: '#F6F7F8' },
+  scrollContent: { paddingBottom: 36 },
+  hero: { minHeight: 280 },
+  heroImage: {},
+  heroOverlay: {
+    minHeight: 280,
+    paddingTop: 56,
+    paddingHorizontal: 20,
+    paddingBottom: 24,
+    backgroundColor: 'rgba(10, 30, 22, 0.58)',
+    justifyContent: 'space-between',
   },
-  verticalTitleWrapper: {
-    position: 'absolute',
-    right: 15,
-    top: 0,
-    height: height,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 0,
-  },
-  verticalLetter: {
-    fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 50,
-    color: colors.text,
-    opacity: 0.04,
-    lineHeight: 60,
-  },
-  scrollContent: {
-    paddingBottom: 40,
-  },
-  header: {
-    paddingTop: 80,
-    paddingBottom: 40,
-    alignItems: 'center',
-    backgroundColor: colors.surfaceWarm,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  avatarWrapper: {
-    position: 'relative',
-    marginBottom: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  goldRing: {
-    position: 'absolute',
-    width: 114,
-    height: 114,
-    borderRadius: 57,
+  heroTopRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  brand: { fontFamily: 'Poppins_700Bold', fontSize: 18, color: colors.white, letterSpacing: 2 },
+  editTopBtn: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: 'rgba(255,255,255,0.16)',
     borderWidth: 1,
-    borderColor: colors.gold,
-    opacity: 0.3,
+    borderColor: 'rgba(255,255,255,0.22)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  avatar: {
-    backgroundColor: colors.indigo,
+  profileCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.18)',
+    borderRadius: 24,
+    padding: 16,
+    marginTop: 40,
   },
-  avatarLabel: {
-    fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 32,
-    color: colors.white,
+  avatarWrap: { position: 'relative', marginRight: 16 },
+  avatar: { backgroundColor: colors.primary },
+  avatarLabel: { fontFamily: 'PlayfairDisplay_700Bold', fontSize: 28, color: colors.white },
+  onlineDot: {
+    position: 'absolute',
+    right: 2,
+    bottom: 2,
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: '#34C759',
+    borderWidth: 2,
+    borderColor: '#17382A',
   },
-  name: {
-    fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 28,
-    color: colors.text,
-  },
-  email: {
-    fontFamily: 'Poppins_300Light',
-    fontSize: 12,
-    color: colors.textLight,
-    marginTop: 4,
-  },
+  profileInfo: { flex: 1 },
+  name: { fontFamily: 'Poppins_700Bold', fontSize: 24, color: colors.white },
+  email: { fontFamily: 'Poppins_400Regular', fontSize: 12, color: 'rgba(255,255,255,0.78)', marginTop: 2 },
   rankBadge: {
     marginTop: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    backgroundColor: colors.gold + '20',
-    borderWidth: 1,
-    borderColor: colors.gold,
-  },
-  rankText: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 9,
-    color: colors.gold,
-    letterSpacing: 2,
-  },
-  statsRow: {
+    alignSelf: 'flex-start',
     flexDirection: 'row',
-    justifyContent: 'space-around',
     alignItems: 'center',
-    paddingVertical: 25,
+    gap: 6,
     backgroundColor: colors.white,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
   },
-  statItem: {
+  rankText: { fontFamily: 'Poppins_700Bold', fontSize: 10, color: colors.primary, letterSpacing: 0.3 },
+  body: { paddingHorizontal: 20, marginTop: -10 },
+  statsRow: { flexDirection: 'row', gap: 10, marginBottom: 22 },
+  statCard: {
+    flex: 1,
+    backgroundColor: colors.white,
+    borderRadius: 20,
+    paddingVertical: 16,
+    paddingHorizontal: 10,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#ECEEF0',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.04,
+    shadowRadius: 10,
+    elevation: 2,
   },
-  statValue: {
-    fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 22,
-    color: colors.indigo,
-  },
-  statLabel: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 9,
-    color: colors.textLight,
-    letterSpacing: 1,
-    marginTop: 4,
-  },
-  statDivider: {
-    width: 1,
-    height: 30,
-    backgroundColor: colors.border,
-  },
-  menu: {
-    padding: 25,
-  },
+  statIconWrap: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+  statValue: { fontFamily: 'Poppins_700Bold', fontSize: 20, color: colors.text },
+  statLabel: { fontFamily: 'Poppins_400Regular', fontSize: 11, color: colors.textLight, marginTop: 2 },
   sectionTitle: {
     fontFamily: 'Poppins_700Bold',
-    fontSize: 10,
-    color: colors.gold,
-    letterSpacing: 2,
-    marginTop: 30,
+    fontSize: 13,
+    color: colors.text,
+    marginBottom: 10,
+    marginTop: 4,
+  },
+  menuCard: {
+    backgroundColor: colors.white,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: '#ECEEF0',
+    paddingHorizontal: 14,
     marginBottom: 20,
+    overflow: 'hidden',
   },
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 18,
+    paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    borderBottomColor: '#F0F1F3',
   },
-  menuText: {
-    flex: 1,
-    fontFamily: 'Poppins_400Regular',
-    fontSize: 16,
-    color: colors.text,
-    marginLeft: 15,
-  },
-  menuTextMuted: {
-    color: colors.textLight,
-  },
-  soonTag: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 8,
-    letterSpacing: 1,
-    color: colors.textLight,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 4,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-  },
+  menuItemLast: { borderBottomWidth: 0 },
+  menuIconWrap: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginRight: 14 },
+  menuTextWrap: { flex: 1 },
+  menuTitle: { fontFamily: 'Poppins_700Bold', fontSize: 14, color: colors.text },
+  menuTitleMuted: { color: colors.textMid },
+  menuSubtitle: { fontFamily: 'Poppins_400Regular', fontSize: 12, color: colors.textLight, marginTop: 2 },
+  trailingBadge: { backgroundColor: '#F3F4F6', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 },
+  trailingBadgeText: { fontFamily: 'Poppins_700Bold', fontSize: 10, color: colors.textLight },
   logoutBtn: {
-    marginTop: 60,
+    marginTop: 8,
+    minHeight: 52,
+    borderRadius: 16,
+    backgroundColor: '#FEF2F2',
+    borderWidth: 1,
+    borderColor: '#FECACA',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    opacity: 0.6,
+    gap: 10,
   },
-  logoutLine: {
-    width: 20,
-    height: 1,
-    backgroundColor: colors.primary,
-  },
-  logoutText: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 10,
-    color: colors.primary,
-    letterSpacing: 2,
-    marginHorizontal: 15,
+  logoutText: { fontFamily: 'Poppins_700Bold', fontSize: 14, color: '#DC2626' },
+  versionText: {
+    marginTop: 18,
+    textAlign: 'center',
+    fontFamily: 'Poppins_400Regular',
+    fontSize: 11,
+    color: colors.textLight,
   },
 });

@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: colors.gold,
+    backgroundColor: colors.primary,
     borderWidth: 3,
     borderColor: colors.background,
     alignItems: 'center',
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: 'Poppins_700Bold',
     fontSize: 10,
-    color: colors.gold,
+    color: colors.primary,
     letterSpacing: 2,
     marginBottom: 10,
     marginTop: 6,

@@ -1,23 +1,26 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
-import { colors } from '../config/colors';
-import { BookDetailScreen } from '../screens/books/BookDetailScreen';
 import { BooksScreen } from '../screens/books/BooksScreen';
+import { BookDetailScreen } from '../screens/books/BookDetailScreen';
+import { BackButton } from '../components/common/BackButton';
 
-const BookStack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator();
 
-export const BookStackNavigator = () => (
-  <BookStack.Navigator screenOptions={{ headerShown: false }}>
-    <BookStack.Screen name="BooksHome" component={BooksScreen} />
-    <BookStack.Screen
-      name="BookDetail"
-      component={BookDetailScreen}
-      options={{
-        headerShown: true,
-        title: '',
-        headerTransparent: true,
-        headerTintColor: colors.primary,
-      }}
-    />
-  </BookStack.Navigator>
-);
+export const BookStackNavigator = () => {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="BooksHome" component={BooksScreen} />
+      <Stack.Screen
+        name="BookDetail"
+        component={BookDetailScreen}
+        options={({ navigation }) => ({
+          headerShown: true,
+          title: '',
+          headerTransparent: true,
+          headerTintColor: '#fff',
+          headerLeft: () => <BackButton onPress={() => navigation.goBack()} />,
+        })}
+      />
+    </Stack.Navigator>
+  );
+};

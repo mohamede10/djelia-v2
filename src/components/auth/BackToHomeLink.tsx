@@ -21,8 +21,10 @@ export const BackToHomeLink = ({ onPress }: Props) => (
       accessibilityLabel="Revenir à la page d'accueil de Djelia"
       hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
     >
-      <MaterialCommunityIcons name="arrow-left" size={16} color={colors.primary} />
-      <Text style={styles.text}>Retour à l’accueil</Text>
+      <View style={styles.iconWrap}>
+        <MaterialCommunityIcons name="arrow-left" size={16} color={colors.white} />
+      </View>
+      {/* <Text style={styles.text}>Retour à l'accueil</Text> */}
     </TouchableOpacity>
   </View>
 );
@@ -35,12 +37,20 @@ const styles = StyleSheet.create({
   link: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 10,
     paddingVertical: 4,
+  },
+  iconWrap: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: colors.indigo,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   text: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
-    color: colors.primary,
+    color: colors.textMid,
   },
 });

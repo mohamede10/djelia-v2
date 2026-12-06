@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, StyleSheet, ScrollView, RefreshControl, TouchableOpacity, Dimensions, Animated } from 'react-native';
+import { View, StyleSheet, ScrollView, RefreshControl, TouchableOpacity, Dimensions, Animated, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { Text } from 'react-native-paper';import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
@@ -25,13 +25,14 @@ type Props = {
 };
 
 const CATEGORIES = [
-  { id: '1', name: 'Contes', icon: KoraIcon, color: colors.primary },
   { id: '2', name: 'Fables', icon: TamTamIcon, color: colors.accentRed },
   { id: '3', name: 'Proverbes', icon: HutIcon, color: colors.gold },
+  { id: '1', name: 'Contes', icon: KoraIcon, color: colors.primary },
   { id: '4', name: 'Coutumes', icon: AIOrganicIcon, color: colors.indigo },
 ];
 
 export const HomeScreen = ({ navigation }: Props) => {
+  const { width } = useWindowDimensions();
   const [stories, setStories] = useState<Story[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -180,7 +181,7 @@ export const HomeScreen = ({ navigation }: Props) => {
         {/* SECTION : LE RÉCIT DU JOUR (GALLERY STYLE) */}
         {featuredStory && (
           <View style={styles.heroSection}>
-            <View style={styles.heroCard}>
+            <View style={[styles.heroCard, { height: width < 500 ? 300 : width < 800 ? 380 : 480 }]}>
               <Image
                 source={{ uri: featuredStory.imageUrl }}
                 style={styles.heroImage}
@@ -197,7 +198,7 @@ export const HomeScreen = ({ navigation }: Props) => {
                 importantForAccessibility="no-hide-descendants"
               >
                 <Text style={styles.heroMeta}>{featuredStory.region.toUpperCase()}</Text>
-                <Text style={styles.heroTitle}>{featuredStory.title}</Text>
+                <Text style={[styles.heroTitle, width < 500 && { fontSize: 34, lineHeight: 38 }]} numberOfLines={3}>{featuredStory.title}</Text>
                 <View style={styles.heroAction}>
                   <Text style={styles.heroActionText}>DÉCOUVRIR LE RÉCIT</Text>
                   <MaterialCommunityIcons name="arrow-right" size={14} color={colors.gold} />
@@ -217,24 +218,15 @@ export const HomeScreen = ({ navigation }: Props) => {
           </View>
         )}
 
-        {/* SECTION : SAGESSE ANCESTRALE (STÈLE STYLE) */}
-        <View style={styles.quoteCard}>
-          <View style={styles.quoteDecor} />
-          <Text style={styles.quoteText}>« La parole est le vêtement de la pensée. »</Text>
-          <Text style={styles.quoteAuthor}>SAGESSE MANDINGUE</Text>
-        </View>
-
         {/* SECTION : TOTEMS THÉMATIQUES */}
         <View style={styles.themesSection}>
+          <Text style={styles.sectionTitle}> </Text>
           <Text style={styles.sectionTitle}>LES CHEMINS DU SAVOIR</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.themesScroll}>
-            {CATEGORIES.map((cat, index) => (
-              <TouchableOpacity 
-                key={cat.id} 
-                style={[
-                  styles.themeTotem, 
-                  { height: index % 2 === 0 ? 180 : 140, marginTop: index % 2 === 0 ? 0 : 20 }
-                ]}
+          <View style={styles.themesRow}>
+            {CATEGORIES.map((cat) => (
+              <TouchableOpacity
+                key={cat.id}
+                style={styles.themeTotem}
                 onPress={() => navigation.navigate('Search', { category: cat.name })}
                 accessibilityRole="button"
                 accessibilityLabel={`Explorer la catégorie ${cat.name}`}
@@ -243,14 +235,21 @@ export const HomeScreen = ({ navigation }: Props) => {
                   <View style={styles.shieldGlow} />
                   <BogolanPattern color={colors.white} opacity={0.15} />
                   <View style={styles.shieldContent}>
-                    <cat.icon size={38} color={colors.white} />
-                    <Text style={styles.shieldName}>{cat.name}</Text>
+                    <cat.icon size={28} color={colors.white} />
+                    <Text style={styles.shieldName} numberOfLines={1} adjustsFontSizeToFit>{cat.name}</Text>
                   </View>
                 </View>
               </TouchableOpacity>
             ))}
-          </ScrollView>
+          </View>
         </View>
+
+        {/* SECTION : SAGESSE ANCESTRALE (STÈLE STYLE) */}
+         {/*<View style={styles.quoteCard}>
+          <View style={styles.quoteDecor} />
+          SECTION : SAGESSE ANCESTRALE (STÈLE STYLE) <Text style={styles.quoteText}>« La parole est le vêtement de la pensée. »</Text>
+          <Text style={styles.quoteAuthor}>SAGESSE MANDINGUE</Text>
+        </View>*/}
 
         {/* SECTION : DERNIÈRES ACQUISITIONS */}
         <View style={styles.librarySection}>
@@ -450,57 +449,62 @@ const styles = StyleSheet.create({
     letterSpacing: 3,
   },
   themesSection: {
-    marginBottom: 40,
+    marginBottom: 36,
+    paddingHorizontal: 16,
   },
   sectionTitle: {
     fontFamily: 'PlayfairDisplay_700Bold',
     fontSize: 12,
     color: colors.textMid,
     letterSpacing: 2,
-    paddingHorizontal: 25,
-    marginBottom: 25,
+    paddingHorizontal: 9,
+    marginBottom: 20,
     textTransform: 'uppercase',
   },
-  themesScroll: {
-    paddingLeft: 25,
-    paddingRight: 10,
+  themesRow: {
+    flexDirection: 'row',
+    gap: 8,
   },
   themeTotem: {
-    marginRight: 20,
-    width: 110,
+    flex: 1,
+    minWidth: 0,
   },
   shieldCard: {
-    flex: 1,
-    width: 110,
-    borderTopRightRadius: 40,
-    borderBottomLeftRadius: 40,
+    minHeight: 118,
+    borderTopRightRadius: 28,
+    borderBottomLeftRadius: 28,
+    borderTopLeftRadius: 8,
+    borderBottomRightRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
+    paddingHorizontal: 4,
+    paddingVertical: 12,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.2,
-    shadowRadius: 15,
-    elevation: 8,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    elevation: 5,
   },
   shieldGlow: {
     position: 'absolute',
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    width: 70,
+    height: 70,
+    borderRadius: 35,
     backgroundColor: colors.white,
     opacity: 0.1,
   },
   shieldContent: {
     alignItems: 'center',
     zIndex: 2,
+    gap: 10,
   },
   shieldName: {
     fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 14,
+    fontSize: 12,
     color: colors.white,
-    marginTop: 15,
-    letterSpacing: 1,
+    letterSpacing: 0.3,
+    textAlign: 'center',
   },
   totemIndicator: {
     width: 15,

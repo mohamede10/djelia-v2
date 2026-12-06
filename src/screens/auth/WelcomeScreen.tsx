@@ -6,6 +6,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { Text } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 import {
@@ -55,6 +56,25 @@ type Pilier = {
   title: string;
   text: string;
 };
+
+const INSPIRATION_IMAGES = [
+  {
+    uri: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=1200&auto=format&fit=crop',
+    label: 'Traditions vivantes',
+  },
+  {
+    uri: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=1200&auto=format&fit=crop',
+    label: 'Terres & paysages',
+  },
+  {
+    uri: 'https://images.unsplash.com/photo-1590845947676-fa2576f401d2?q=80&w=1200&auto=format&fit=crop',
+    label: 'Art & culture',
+  },
+  {
+    uri: 'https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?q=80&w=1200&auto=format&fit=crop',
+    label: 'Patrimoine africain',
+  },
+];
 
 const PILIERS: Pilier[] = [
   {
@@ -116,11 +136,25 @@ export const WelcomeScreen = ({ navigation }: any) => {
                 size={16}
                 color={colors.primary}
               />
-              <Text style={styles.loginButtonText}>CONNEXION</Text>
+              <Text style={styles.loginButtonText}>Go</Text>
             </TouchableOpacity>
           </View>
 
           {/* Héros : mission de l'application */}
+          {/* Banni?re inspiration culture africaine */}
+          <View style={styles.heroImageWrap}>
+            <Image
+              source={{ uri: INSPIRATION_IMAGES[0].uri }}
+              style={[styles.heroImage, { height: isWide ? 340 : 240 }]}
+              contentFit="cover"
+              transition={300}
+            />
+            <View style={styles.heroImageOverlay}>
+              <Text style={styles.heroImageKicker}>INSPIRATION</Text>
+              <Text style={styles.heroImageTitle}>La richesse de la culture africaine</Text>
+            </View>
+          </View>
+
           <View style={styles.hero}>
             <Text style={styles.eyebrow}>MÉMOIRE VIVANTE · GUINÉE & MANDEN</Text>
 
@@ -135,31 +169,6 @@ export const WelcomeScreen = ({ navigation }: any) => {
               qui viennent.
             </Text>
 
-            <View style={styles.ctaRow}>
-              <TouchableOpacity
-                style={styles.primaryButton}
-                onPress={goToLogin}
-                accessibilityRole="button"
-                accessibilityLabel="Se connecter et entrer dans Djelia"
-              >
-                <Text style={styles.primaryButtonText}>SE CONNECTER</Text>
-                <MaterialCommunityIcons
-                  name="arrow-right"
-                  size={16}
-                  color={colors.white}
-                />
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.secondaryButton}
-                onPress={goToSignup}
-                accessibilityRole="button"
-                accessibilityLabel="Créer un compte Djelia"
-              >
-                <Text style={styles.secondaryButtonText}>CRÉER UN COMPTE</Text>
-              </TouchableOpacity>
-            </View>
-
             <View style={styles.heroBadge}>
               <MaterialCommunityIcons
                 name="shield-check-outline"
@@ -170,6 +179,27 @@ export const WelcomeScreen = ({ navigation }: any) => {
                 Gratuit · Sans publicité · Pensé pour la Guinée
               </Text>
             </View>
+          </View>
+
+          {/* Galerie inspiration */}
+          <View style={styles.gallerySection}>
+            <Text style={styles.sectionLabel}>INSPIRATION CULTURELLE</Text>
+            <Text style={styles.galleryTitle}>Un héritage visuel et vivant</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.galleryScroll}>
+              {INSPIRATION_IMAGES.map((img, index) => (
+                <View key={img.uri} style={[styles.galleryCard, { width: isWide ? 220 : 170 }]}>
+                  <Image
+                    source={{ uri: img.uri }}
+                    style={styles.galleryImage}
+                    contentFit="cover"
+                    transition={250}
+                  />
+                  <View style={styles.galleryOverlay}>
+                    <Text style={styles.galleryLabel}>{img.label}</Text>
+                  </View>
+                </View>
+              ))}
+            </ScrollView>
           </View>
 
           {/* Objectif de l'application */}
@@ -311,6 +341,77 @@ const styles = StyleSheet.create({
     fontSize: 11,
     letterSpacing: 1.5,
     color: colors.primary,
+  },
+  heroImageWrap: {
+    borderRadius: 24,
+    overflow: 'hidden',
+    marginBottom: 28,
+    backgroundColor: colors.indigo,
+  },
+  heroImage: {
+    width: '100%',
+    height: 240,
+  },
+  heroImageOverlay: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 20,
+    paddingVertical: 18,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+  },
+  heroImageKicker: {
+    fontFamily: 'Poppins_700Bold',
+    fontSize: 10,
+    letterSpacing: 2,
+    color: colors.gold,
+    marginBottom: 4,
+  },
+  heroImageTitle: {
+    fontFamily: 'PlayfairDisplay_700Bold',
+    fontSize: 24,
+    lineHeight: 30,
+    color: colors.white,
+  },
+  gallerySection: {
+    marginBottom: 40,
+  },
+  galleryTitle: {
+    fontFamily: 'PlayfairDisplay_700Bold',
+    fontSize: 24,
+    lineHeight: 32,
+    color: colors.text,
+    marginBottom: 16,
+    maxWidth: 520,
+  },
+  galleryScroll: {
+    paddingRight: 8,
+    gap: 14,
+  },
+  galleryCard: {
+    width: 170,
+    height: 220,
+    borderRadius: 20,
+    overflow: 'hidden',
+    backgroundColor: colors.surfaceWarm,
+  },
+  galleryImage: {
+    width: '100%',
+    height: '100%',
+  },
+  galleryOverlay: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    padding: 12,
+    backgroundColor: 'rgba(0,0,0,0.28)',
+  },
+  galleryLabel: {
+    fontFamily: 'Poppins_700Bold',
+    fontSize: 12,
+    color: colors.white,
   },
   hero: {
     marginBottom: 56,

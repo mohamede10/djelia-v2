@@ -3,16 +3,12 @@ import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Text } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 import * as Google from 'expo-auth-session/providers/google';
-import * as Facebook from 'expo-auth-session/providers/facebook';
-import { ResponseType } from 'expo-auth-session';
 import { colors } from '../../config/colors';
 import { isFirebaseConfigured } from '../../config/firebase';
 import {
   GOOGLE_ANDROID_CLIENT_ID,
   GOOGLE_IOS_CLIENT_ID,
   GOOGLE_WEB_CLIENT_ID,
-  FACEBOOK_APP_ID,
-  isFacebookOAuthConfigured,
   isGoogleOAuthConfigured,
 } from '../../config/oauth';
 import { useAppContext } from '../../store/AppProvider';
@@ -64,52 +60,6 @@ const GoogleButton = () => {
   );
 };
 
-const FacebookButton = () => {
-  const { loginWithFacebook, isLoading } = useAppContext();
-  const [error, setError] = useState('');
-  const [request, , promptAsync] = Facebook.useAuthRequest({
-    clientId: FACEBOOK_APP_ID,
-    scopes: ['public_profile', 'email'],
-    responseType: ResponseType.Token,
-  });
-
-  const handlePress = async () => {
-    setError('');
-    if (!request) {
-      setError('Connexion Facebook indisponible. Vérifiez la configuration OAuth.');
-      return;
-    }
-    try {
-      const result = await promptAsync();
-      if (result.type === 'success') {
-        const accessToken = result.params?.access_token;
-        if (!accessToken) {
-          setError('Facebook n’a pas renvoyé de jeton. Réessayez.');
-          return;
-        }
-        await loginWithFacebook(accessToken);
-      } else if (result.type === 'error') {
-        setError('La connexion Facebook a échoué. Réessayez.');
-      }
-    } catch (e: any) {
-      setError(e?.message || 'Impossible de se connecter avec Facebook.');
-    }
-  };
-
-  return (
-    <>
-      <SocialButton
-        icon="facebook"
-        label="Continuer avec Facebook"
-        onPress={handlePress}
-        disabled={isLoading}
-        accessibilityLabel="Se connecter avec Facebook"
-      />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-    </>
-  );
-};
-
 const SocialButton = ({
   icon,
   label,
@@ -117,7 +67,7 @@ const SocialButton = ({
   disabled,
   accessibilityLabel,
 }: {
-  icon: 'google' | 'facebook';
+  icon: 'google';
   label: string;
   onPress: () => void;
   disabled?: boolean;
@@ -152,22 +102,15 @@ export const SocialAuthButtons = () => {
           disabled={isLoading}
           accessibilityLabel="Se connecter avec Google en mode démo"
         />
-        <SocialButton
-          icon="facebook"
-          label="Continuer avec Facebook"
-          onPress={() => loginWithSocialDemo('Facebook')}
-          disabled={isLoading}
-          accessibilityLabel="Se connecter avec Facebook en mode démo"
-        />
       </View>
     );
   }
 
-  if (!isGoogleOAuthConfigured && !isFacebookOAuthConfigured) {
+  if (!isGoogleOAuthConfigured) {
     return (
       <View style={styles.container}>
         <Text style={styles.demoHint}>
-          OAuth non configuré. Renseignez les client IDs Google/Facebook dans `.env`.
+          Connexion Google non configurée. Ajoutez EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID dans `.env`, puis redémarrez Expo.
         </Text>
       </View>
     );
@@ -175,8 +118,7 @@ export const SocialAuthButtons = () => {
 
   return (
     <View style={styles.container}>
-      {isGoogleOAuthConfigured ? <GoogleButton /> : null}
-      {isFacebookOAuthConfigured ? <FacebookButton /> : null}
+      <GoogleButton />
     </View>
   );
 };

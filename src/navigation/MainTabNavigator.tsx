@@ -20,6 +20,7 @@ import { BookStackNavigator } from './BookStackNavigator';
 import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 
 import { colors } from '../config/colors';
+import { BackButton } from '../components/common/BackButton';
 
 const Tab = createBottomTabNavigator();
 const HomeStack = createNativeStackNavigator();
@@ -74,7 +75,7 @@ const HomeStackNavigator = () => (
     <HomeStack.Screen
       name="StoryDetail"
       component={StoryDetailScreen}
-      options={{ headerShown: true, title: '', headerTransparent: true, headerTintColor: colors.primary }}
+      options={({ navigation }: any) => ({ headerShown: true, title: '', headerTransparent: true, headerTintColor: '#fff', headerLeft: () => <BackButton onPress={() => navigation.goBack()} /> })}
     />
   </HomeStack.Navigator>
 );
@@ -85,7 +86,7 @@ const LearnStackNavigator = () => (
     <LearnStack.Screen
       name="LearnDetail"
       component={LearnDetailScreen}
-      options={{ headerShown: true, title: '', headerTransparent: true, headerTintColor: colors.primary }}
+      options={({ navigation }: any) => ({ headerShown: true, title: '', headerTransparent: true, headerTintColor: '#fff', headerLeft: () => <BackButton onPress={() => navigation.goBack()} /> })}
     />
   </LearnStack.Navigator>
 );
@@ -96,7 +97,7 @@ const MarketStackNavigator = () => (
     <MarketStack.Screen
       name="ProductDetail"
       component={ProductDetailScreen}
-      options={{ headerShown: true, title: '', headerTransparent: true, headerTintColor: colors.primary }}
+      options={({ navigation }: any) => ({ headerShown: true, title: '', headerTransparent: true, headerTintColor: '#fff', headerLeft: () => <BackButton onPress={() => navigation.goBack()} /> })}
     />
   </MarketStack.Navigator>
 );
@@ -107,7 +108,7 @@ const ProfileStackNavigator = () => (
     <ProfileStack.Screen
       name="EditProfile"
       component={EditProfileScreen}
-      options={{ headerShown: true, title: 'Profil', headerTintColor: colors.primary }}
+      options={({ navigation }: any) => ({ headerShown: true, title: 'Profil', headerTintColor: '#1B263B', headerTitleStyle: { fontFamily: 'Poppins_700Bold' }, headerLeft: () => <BackButton onPress={() => navigation.goBack()} /> })}
     />
     <ProfileStack.Screen
       name="Favorites"
@@ -137,7 +138,7 @@ export const MainTabNavigator = () => {
         component={HomeStackNavigator}
         options={{
           tabBarAccessibilityLabel: 'Bibliothèque de récits',
-          tabBarIcon: ({ focused }) => <TabIcon icon="book-open-variant" label="Biblio" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon="book-open-variant" label="Récits" focused={focused} />,
         }}
       />
       <Tab.Screen

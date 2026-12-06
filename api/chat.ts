@@ -37,9 +37,9 @@ const MAX_MESSAGE_CHARS = 2000;
 const MAX_USER_NAME_CHARS = 80;
 const RATE_LIMIT_MAX = 30;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const DEFAULT_MODEL = 'gemini-2.0-flash';
 /** Modèles essayés si le modèle principal est saturé (429/503) ou trop lent. */
-const FALLBACK_MODELS = ['gemini-flash-lite-latest', 'gemini-3.1-flash-lite'];
+const FALLBACK_MODELS = ['gemini-2.0-flash-lite', 'gemini-1.5-flash'];
 const ATTEMPT_TIMEOUT_MS = 12_000;
 const FIRESTORE_TIMEOUT_MS = 1_500;
 const WEB_SEARCH_TIMEOUT_MS = 4_000;
