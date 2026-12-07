@@ -212,3 +212,25 @@ export const clearCachedCatalogue = async (): Promise<void> => {
     // Rien à faire.
   }
 };
+
+// --- Cache générique des contenus éditables (livres, langues, textes...) ---
+
+const CONTENT_CACHE_PREFIX = 'djelia_content_cache_v1_';
+
+export const readContentCache = async <T,>(key: string): Promise<T | null> => {
+  try {
+    const raw = await AsyncStorage.getItem(`${CONTENT_CACHE_PREFIX}${key}`);
+    if (!raw) return null;
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+};
+
+export const writeContentCache = async (key: string, value: unknown): Promise<void> => {
+  try {
+    await AsyncStorage.setItem(`${CONTENT_CACHE_PREFIX}${key}`, JSON.stringify(value));
+  } catch {
+    // Cache indisponible : on continue avec Firestore ou les valeurs par défaut.
+  }
+};

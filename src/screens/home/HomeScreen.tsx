@@ -14,6 +14,8 @@ import { colors } from '../../config/colors';
 import { BogolanPattern, KoraIcon, TamTamIcon, HutIcon, AIOrganicIcon } from '../../components/common/AfricanPattern';
 import { SkeletonHero, SkeletonCard } from '../../components/common/Skeleton';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
+import { DEFAULT_APP_CONTENT, type HomeContent } from '../../data/contentDefaults';
+import { getAppContent } from '../../services/contentService';
 
 const { height } = Dimensions.get('window');
 
@@ -39,6 +41,7 @@ export const HomeScreen = ({ navigation }: Props) => {
   const [degraded, setDegraded] = useState(false);
   const [catalogueSource, setCatalogueSource] = useState<'firestore' | 'cache' | 'local'>('local');
   const [savedAt, setSavedAt] = useState<number | undefined>(undefined);
+  const [content, setContent] = useState<HomeContent>(DEFAULT_APP_CONTENT.home);
   const scrollY = useRef(new Animated.Value(0)).current;
   const isOnline = useOnlineStatus();
   const wasOffline = useRef(false);
@@ -60,6 +63,12 @@ export const HomeScreen = ({ navigation }: Props) => {
 
   useEffect(() => {
     let cancelled = false;
+
+    getAppContent('home')
+      .then((homeContent) => {
+        if (!cancelled) setContent(homeContent);
+      })
+      .catch(() => undefined);
 
     // Affichage instantané du catalogue déjà enregistré (offline-first), puis
     // rafraîchissement depuis Firestore en arrière-plan. On ne signale pas
@@ -200,7 +209,7 @@ export const HomeScreen = ({ navigation }: Props) => {
                 <Text style={styles.heroMeta}>{featuredStory.region.toUpperCase()}</Text>
                 <Text style={[styles.heroTitle, width < 500 && { fontSize: 34, lineHeight: 38 }]} numberOfLines={3}>{featuredStory.title}</Text>
                 <View style={styles.heroAction}>
-                  <Text style={styles.heroActionText}>DÉCOUVRIR LE RÉCIT</Text>
+                  <Text style={styles.heroActionText}>{content.discoverLabel}</Text>
                   <MaterialCommunityIcons name="arrow-right" size={14} color={colors.gold} />
                 </View>
               </View>
@@ -220,8 +229,7 @@ export const HomeScreen = ({ navigation }: Props) => {
 
         {/* SECTION : TOTEMS THÉMATIQUES */}
         <View style={styles.themesSection}>
-          <Text style={styles.sectionTitle}> </Text>
-          <Text style={styles.sectionTitle}>LES CHEMINS DU SAVOIR</Text>
+          <Text style={styles.sectionTitle}>{content.themesTitle}</Text>
           <View style={styles.themesRow}>
             {CATEGORIES.map((cat) => (
               <TouchableOpacity
@@ -253,7 +261,7 @@ export const HomeScreen = ({ navigation }: Props) => {
 
         {/* SECTION : DERNIÈRES ACQUISITIONS */}
         <View style={styles.librarySection}>
-          <Text style={styles.sectionTitle}>ARCHIVES RÉCENTES</Text>
+          <Text style={styles.sectionTitle}>{content.archivesTitle}</Text>
           {previewStories.map(item => (
             <StoryCard 
               key={item.id}
@@ -270,7 +278,7 @@ export const HomeScreen = ({ navigation }: Props) => {
               accessibilityRole="button"
               accessibilityLabel="Explorer toute la bibliothèque"
             >
-              <Text style={styles.exploreButtonText}>EXPLORER TOUTE LA BIBLIOTHÈQUE</Text>
+              <Text style={styles.exploreButtonText}>{content.exploreLabel}</Text>
               <MaterialCommunityIcons name="arrow-right" size={16} color={colors.white} />
             </TouchableOpacity>
           )}

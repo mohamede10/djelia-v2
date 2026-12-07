@@ -75,5 +75,18 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+
+    // --- COLLECTION BOOKS (Bibliothèque) ---
+    match /books/{bookId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // --- COLLECTION APPCONTENT (Textes, bannières, onboarding, DjeliBot) ---
+    // Documents : appContent/{banners|home|welcome|onboarding|djeliBot}
+    match /appContent/{contentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
   }
 }

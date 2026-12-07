@@ -1,7 +1,6 @@
 import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIcons';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Dimensions,
   FlatList,
   ImageBackground,
   StatusBar,
@@ -13,122 +12,12 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../../config/colors';
+import { DEFAULT_APP_CONTENT, type Book } from '../../data/contentDefaults';
+import { getAppContent, getBooks } from '../../services/contentService';
 
-export type Book = {
-  id: string;
-  title: string;
-  author: string;
-  publisher: string;
-  audioUrl?: any;
-  pdfUrl?: string;
-  category: 'roman' | 'conte' | 'poésie' | 'histoire' | 'jeunesse';
-  language: string;
-  duration?: string;
-  pages?: number;
-  isPremium: boolean;
-  description: string;
-  coverColor: string;
-  coverAccent: string;
-  coverIcon: string;
-};
-
-const MOCK_BOOKS: Book[] = [
-  {
-    id: '1',
-    title: 'Les Soleils des Indépendances',
-    author: 'Ahmadou Kourouma',
-    publisher: 'Éditions Ganndal',
-    category: 'roman',
-    language: 'Français',
-    duration: '4h 10min',
-    pages: 195,
-    isPremium: false,
-    description: "Un chef-d'œuvre de la littérature africaine francophone qui raconte la désillusion post-coloniale.",
-    coverColor: '#1B263B',
-    coverAccent: '#F9D616',
-    coverIcon: 'weather-sunny',
-  },
-  {
-    id: '2',
-    title: "Soundiata Keïta : L'Éveil du Lion",
-    author: 'Griots du Manden',
-    publisher: 'Éditions Guinée Livres',
-    audioUrl: require('../../../assets/audio/soundiatastory.mp3'),
-    category: 'conte',
-    language: 'Français / Mandingue',
-    duration: '14 min',
-    pages: 320,
-    isPremium: false,
-    description: "L'épopée de Soundiata Keïta racontée par un griot, entre mythe et histoire.",
-    coverColor: '#006838',
-    coverAccent: '#FFFFFF',
-    coverIcon: 'microphone-variant',
-  },
-  {
-    id: '3',
-    title: 'Contes de la Savane',
-    author: 'Collectif Griots Guinée',
-    publisher: 'Éditions Ganndal',
-    category: 'jeunesse',
-    language: 'Français / Pular',
-    duration: '1h 30min',
-    pages: 88,
-    isPremium: true,
-    description: 'Une collection de contes traditionnels pour les enfants, narrés en français et en Pular.',
-    coverColor: '#CE2029',
-    coverAccent: '#F9D616',
-    coverIcon: 'tree',
-  },
-  {
-    id: '4',
-    title: 'Poèmes du Fouta',
-    author: 'Ibrahima Diallo',
-    publisher: 'Éditions Sahel',
-    category: 'poésie',
-    language: 'Pular / Français',
-    duration: '55min',
-    pages: 112,
-    isPremium: false,
-    description: 'Des poèmes qui célèbrent la beauté du Fouta Djallon, ses montagnes, ses femmes et ses traditions.',
-    coverColor: '#4A1942',
-    coverAccent: '#F9D616',
-    coverIcon: 'feather',
-  },
-  {
-    id: '5',
-    title: 'Histoire de la Guinée',
-    author: "Lancinè Sylla",
-    publisher: 'Éditions Ganndal',
-    category: 'histoire',
-    language: 'Français',
-    pages: 280,
-    isPremium: true,
-    description: "Une histoire complète de la Guinée depuis ses origines jusqu'à l'indépendance.",
-    coverColor: '#8B4513',
-    coverAccent: '#F9D616',
-    coverIcon: 'map-marker-radius',
-  },
-  {
-    id: '6',
-    title: 'Sagesses Peules',
-    author: 'Amadou Hampâté Bâ',
-    publisher: 'Éditions Sahel',
-    category: 'conte',
-    language: 'Pular / Français',
-    duration: '3h 20min',
-    pages: 200,
-    isPremium: false,
-    description: 'Les grandes sagesses et proverbes du peuple Peul transmis de génération en génération.',
-    coverColor: '#2C4A2E',
-    coverAccent: '#F9D616',
-    coverIcon: 'star-crescent',
-  },
-];
+export type { Book };
 
 const CATEGORIES = ['Tous', 'Roman', 'Conte', 'Poésie', 'Histoire', 'Jeunesse'];
-const HEADER_BG = {
-  uri: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=80&w=1600&auto=format&fit=crop',
-};
 
 export const BookCover = ({
   book,
@@ -255,6 +144,9 @@ const cardStyles = StyleSheet.create({
 
 export const BooksScreen = ({ navigation }: any) => {
   const { width } = useWindowDimensions();
+  const [books, setBooks] = useState<Book[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [headerBg, setHeaderBg] = useState(DEFAULT_APP_CONTENT.banners.books);
   const [activeCategory, setActiveCategory] = useState('Tous');
   const [sortByTitle, setSortByTitle] = useState(false);
   const carouselRef = useRef<FlatList<Book>>(null);
@@ -265,8 +157,30 @@ export const BooksScreen = ({ navigation }: any) => {
   const cardWidth = width >= 900 ? (width - horizontalPadding * 2 - gap * 3) / 4 : (width - horizontalPadding * 2 - gap) / 2;
   const featuredWidth = Math.min(width - 40, 420);
 
-  const featured = MOCK_BOOKS[0];
-  const carouselData = MOCK_BOOKS.slice(0, 4);
+  useEffect(() => {
+    let active = true;
+    getBooks()
+      .then((data) => {
+        if (active) setBooks(data);
+      })
+      .catch(() => {
+        if (active) setBooks([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    getAppContent('banners')
+      .then((banners) => {
+        if (active) setHeaderBg(banners.books || DEFAULT_APP_CONTENT.banners.books);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const featured = books[0];
+  const carouselData = books.slice(0, 4);
 
   useEffect(() => {
     if (carouselData.length <= 1) return;
@@ -280,20 +194,20 @@ export const BooksScreen = ({ navigation }: any) => {
     return () => clearInterval(timer);
   }, [carouselData.length, featuredWidth]);
 
-  const filtered = MOCK_BOOKS.filter((b) => {
+  const filtered = books.filter((b) => {
     const matchCategory = activeCategory === 'Tous' || b.category.toLowerCase() === activeCategory.toLowerCase();
     return matchCategory;
   });
 
-  const showFeatured = activeCategory === 'Tous';
-  const gridData = showFeatured ? filtered.filter((b) => b.id !== featured.id) : filtered;
+  const showFeatured = activeCategory === 'Tous' && !!featured;
+  const gridData = showFeatured && featured ? filtered.filter((b) => b.id !== featured.id) : filtered;
   const displayedBooks = sortByTitle ? [...gridData].sort((a, b) => a.title.localeCompare(b.title, 'fr')) : gridData;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <StatusBar barStyle="light-content" backgroundColor={colors.primaryDark} />
 
-      <ImageBackground source={HEADER_BG} style={styles.heroHeader} imageStyle={styles.heroHeaderImage}>
+      <ImageBackground source={{ uri: headerBg }} style={styles.heroHeader} imageStyle={styles.heroHeaderImage}>
         <View style={styles.heroHeaderOverlay}>
           <View>
             <Text style={styles.headerSub}>DJELIA</Text>
@@ -321,7 +235,7 @@ export const BooksScreen = ({ navigation }: any) => {
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <>
-            {showFeatured && (
+            {showFeatured && featured && (
               <View style={styles.carouselSection}>
                 <View style={styles.sectionHeaderPad}>
                   <Text style={styles.sectionTitle}>À la une</Text>
@@ -411,7 +325,7 @@ export const BooksScreen = ({ navigation }: any) => {
         ListEmptyComponent={
           <View style={styles.empty}>
             <MaterialCommunityIcons name="book-off-outline" size={48} color={colors.border} />
-            <Text style={styles.emptyText}>Aucun livre trouvé</Text>
+            <Text style={styles.emptyText}>{loading ? 'Chargement des livres...' : 'Aucun livre trouvé'}</Text>
           </View>
         }
         renderItem={({ item }) => (
@@ -421,7 +335,7 @@ export const BooksScreen = ({ navigation }: any) => {
 
       <View style={styles.partnerBar}>
         <MaterialCommunityIcons name="handshake-outline" size={14} color={colors.gold} />
-        <Text style={styles.partnerText}>En partenariat avec les maisons d'édition guinéennes</Text>
+        <Text style={styles.partnerText}>En partenariat avec les maisons d’édition guinéennes</Text>
       </View>
     </SafeAreaView>
   );

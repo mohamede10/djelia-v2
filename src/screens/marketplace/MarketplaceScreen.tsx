@@ -1,40 +1,35 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, StyleSheet, FlatList, Image, TouchableOpacity, Dimensions } from 'react-native';
 import { Text } from 'react-native-paper';
 import { ScreenHeader } from '../../components/common/ScreenHeader';
 import { colors } from '../../config/colors';
 import { BogolanPattern } from '../../components/common/AfricanPattern';
+import type { Product } from '../../data/contentDefaults';
+import { getProducts } from '../../services/contentService';
 
 const { height } = Dimensions.get('window');
 
-const PRODUCTS = [
-  {
-    id: '1',
-    name: 'Masque Nimba Sacré',
-    artisan: 'Maître Camara',
-    price: '250 000 FG',
-    category: 'SCULPTURE',
-    image: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800', // Savannah (tested)
-  },
-  {
-    id: '2',
-    name: 'Pagne Lépi Authentique',
-    artisan: 'Tisseuses de Labé',
-    price: '150 000 FG',
-    category: 'TEXTILE',
-    image: 'https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=800', // Sunset (tested)
-  },
-  {
-    id: '3',
-    name: 'Kora Traditionnelle',
-    artisan: 'Atelier Keïta',
-    price: '1 200 000 FG',
-    category: 'INSTRUMENT',
-    image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800', // Landscape (tested)
-  }
-];
-
 export const MarketplaceScreen = ({ navigation }: any) => {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    getProducts()
+      .then((data) => {
+        if (active) setProducts(data);
+      })
+      .catch(() => {
+        if (active) setProducts([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <View style={styles.container}>
       <BogolanPattern opacity={0.03} />
@@ -51,9 +46,14 @@ export const MarketplaceScreen = ({ navigation }: any) => {
       </View>
       
       <FlatList
-        data={PRODUCTS}
+        data={products}
         keyExtractor={item => item.id}
         contentContainerStyle={styles.list}
+        ListEmptyComponent={
+          !loading ? (
+            <Text style={styles.emptyText}>Aucun produit disponible pour le moment.</Text>
+          ) : null
+        }
         renderItem={({ item, index }) => (
           <TouchableOpacity 
             style={[styles.card, index % 2 === 0 ? styles.cardLeft : styles.cardRight]} 
@@ -68,7 +68,7 @@ export const MarketplaceScreen = ({ navigation }: any) => {
             <View style={styles.content}>
               <Text style={styles.category}>{item.category}</Text>
               <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.artisan}>PAR {item.artisan.toUpperCase()}</Text>
+              <Text style={styles.artisan}>PAR {(item.artisan || '').toUpperCase()}</Text>
               <Text style={styles.price}>{item.price}</Text>
             </View>
           </TouchableOpacity>
@@ -166,5 +166,12 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins_700Bold',
     fontSize: 16,
     color: colors.indigo,
+  },
+  emptyText: {
+    fontFamily: 'Poppins_400Regular',
+    fontSize: 14,
+    color: colors.textLight,
+    textAlign: 'center',
+    marginTop: 40,
   },
 });

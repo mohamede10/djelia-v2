@@ -5,28 +5,32 @@ import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIc
 import { colors } from '../../config/colors';
 import { useAppContext } from '../../store/AppProvider';
 import { getStories } from '../../services/dataService';
-
-const HEADER_BG = {
-  uri: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop',
-};
+import { getAppContent } from '../../services/contentService';
+import { isDjeliaAdmin } from '../../services/adminAccess';
+import { DEFAULT_APP_CONTENT } from '../../data/contentDefaults';
 
 export const ProfileScreen = ({ navigation }: any) => {
   const { user, favorites, logout } = useAppContext();
   const [storyCount, setStoryCount] = useState(0);
+  const [headerBg, setHeaderBg] = useState(DEFAULT_APP_CONTENT.banners.profile);
 
   useEffect(() => {
     getStories()
       .then((stories) => setStoryCount(stories.length))
       .catch(() => setStoryCount(0));
+    getAppContent('banners')
+      .then((banners) => setHeaderBg(banners.profile || DEFAULT_APP_CONTENT.banners.profile))
+      .catch(() => undefined);
   }, []);
 
+  const isAdmin = isDjeliaAdmin(user);
   const languagesCount = user?.preferredLanguages?.length || 0;
   const initials = user?.name?.substring(0, 2).toUpperCase() || 'DJ';
 
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        <ImageBackground source={HEADER_BG} style={styles.hero} imageStyle={styles.heroImage}>
+        <ImageBackground source={{ uri: headerBg }} style={styles.hero} imageStyle={styles.heroImage}>
           <View style={styles.heroOverlay}>
             <View style={styles.heroTopRow}>
               <Text style={styles.brand}>DJELIA</Text>
@@ -54,7 +58,7 @@ export const ProfileScreen = ({ navigation }: any) => {
                 <Text style={styles.email} numberOfLines={1}>{user?.email || 'Membre de la communauté'}</Text>
                 <View style={styles.rankBadge}>
                   <MaterialCommunityIcons name="shield-star-outline" size={13} color={colors.primary} />
-                  <Text style={styles.rankText}>Gardien du savoir</Text>
+                  <Text style={styles.rankText}>{isAdmin ? 'Administrateur' : 'Gardien du savoir'}</Text>
                 </View>
               </View>
             </View>
@@ -85,7 +89,19 @@ export const ProfileScreen = ({ navigation }: any) => {
               title="Modifier mon identité"
               subtitle="Nom, photo et langues préférées"
               onPress={() => navigation.navigate('EditProfile')}
+              last={!isAdmin}
             />
+            {isAdmin && (
+              <MenuItem
+                icon="shield-crown-outline"
+                iconBg="#FFF7ED"
+                iconColor="#C2410C"
+                title="Administration"
+                subtitle="Gérer tous les contenus de Djelia"
+                onPress={() => navigation.navigate('AdminHome')}
+                last
+              />
+            )}
           </View>
 
           <Text style={styles.sectionTitle}>Paramètres</Text>
@@ -116,7 +132,7 @@ export const ProfileScreen = ({ navigation }: any) => {
             <Text style={styles.logoutText}>Se déconnecter</Text>
           </TouchableOpacity>
 
-          <Text style={styles.versionText}>Djelia • Culture & transmission</Text>
+          <Text style={styles.versionText}>Djelia · Culture & transmission</Text>
         </View>
       </ScrollView>
     </View>

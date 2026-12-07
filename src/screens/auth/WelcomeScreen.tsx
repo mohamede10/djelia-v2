@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -18,6 +18,8 @@ import {
   TamTamIcon,
 } from '../../components/common/AfricanPattern';
 import { colors } from '../../config/colors';
+import { DEFAULT_APP_CONTENT, type WelcomeContent } from '../../data/contentDefaults';
+import { getAppContent } from '../../services/contentService';
 
 /**
  * Page d'accueil publique de Djelia.
@@ -27,84 +29,32 @@ import { colors } from '../../config/colors';
  * « Se connecter » / « Créer un compte ».
  */
 
-type Objectif = {
-  icon: React.ComponentType<{ size?: number; color?: string }>;
-  title: string;
-  text: string;
-};
-
-const OBJECTIFS: Objectif[] = [
-  {
-    icon: KoraIcon,
-    title: 'Préserver',
-    text: 'Recueillir les contes, fables, proverbes et coutumes qui font la mémoire de la Guinée et du Manden.',
-  },
-  {
-    icon: TamTamIcon,
-    title: 'Rendre accessible',
-    text: 'Offrir cette mémoire à tous, où que l’on soit, dans une interface simple et bilingue.',
-  },
-  {
-    icon: HutIcon,
-    title: 'Transmettre',
-    text: 'Donner aux nouvelles générations les clés pour comprendre, parler et faire vivre cet héritage.',
-  },
-];
-
-type Pilier = {
-  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
-  title: string;
-  text: string;
-};
-
-const INSPIRATION_IMAGES = [
-  {
-    uri: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=1200&auto=format&fit=crop',
-    label: 'Traditions vivantes',
-  },
-  {
-    uri: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=1200&auto=format&fit=crop',
-    label: 'Terres & paysages',
-  },
-  {
-    uri: 'https://images.unsplash.com/photo-1590845947676-fa2576f401d2?q=80&w=1200&auto=format&fit=crop',
-    label: 'Art & culture',
-  },
-  {
-    uri: 'https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?q=80&w=1200&auto=format&fit=crop',
-    label: 'Patrimoine africain',
-  },
-];
-
-const PILIERS: Pilier[] = [
-  {
-    icon: 'book-open-page-variant-outline',
-    title: '50 récits',
-    text: 'Contes, fables, proverbes et coutumes, classés par région et par ethnie.',
-  },
-  {
-    icon: 'head-heart-outline',
-    title: 'DjeliBot',
-    text: 'Un griot numérique qui répond à tes questions, catalogue et sources externes à l’appui.',
-  },
-  {
-    icon: 'translate',
-    title: 'Langues',
-    text: 'Une initiation au mandingue, au pular et au soussou, à ton rythme.',
-  },
-  {
-    icon: 'bookmark-multiple-outline',
-    title: 'Favoris',
-    text: 'Retrouve les récits que tu aimes et construis ta propre bibliothèque.',
-  },
+const OBJECTIF_ICONS = [KoraIcon, TamTamIcon, HutIcon];
+const PILIER_ICONS: React.ComponentProps<typeof MaterialCommunityIcons>['name'][] = [
+  'book-open-page-variant-outline',
+  'head-heart-outline',
+  'translate',
+  'bookmark-multiple-outline',
 ];
 
 export const WelcomeScreen = ({ navigation }: any) => {
   const { width } = useWindowDimensions();
   const isWide = width >= 720;
+  const [content, setContent] = useState<WelcomeContent>(DEFAULT_APP_CONTENT.welcome);
+
+  useEffect(() => {
+    let active = true;
+    getAppContent('welcome')
+      .then((value) => {
+        if (active) setContent(value);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const goToLogin = () => navigation.navigate('Login');
-  const goToSignup = () => navigation.navigate('Signup');
 
   return (
     <View style={styles.container}>
@@ -121,7 +71,7 @@ export const WelcomeScreen = ({ navigation }: any) => {
               <DjeliaLogo size={34} />
               <View>
                 <Text style={styles.brandName}>DJELIA</Text>
-                <Text style={styles.brandTagline}>L’ESPRIT DE LA MÉMOIRE</Text>
+                <Text style={styles.brandTagline}>{content.brandTagline}</Text>
               </View>
             </View>
 
@@ -141,33 +91,28 @@ export const WelcomeScreen = ({ navigation }: any) => {
           </View>
 
           {/* Héros : mission de l'application */}
-          {/* Banni?re inspiration culture africaine */}
+          {/* Bannière inspiration culture africaine */}
           <View style={styles.heroImageWrap}>
             <Image
-              source={{ uri: INSPIRATION_IMAGES[0].uri }}
+              source={{ uri: content.heroImage }}
               style={[styles.heroImage, { height: isWide ? 340 : 240 }]}
               contentFit="cover"
               transition={300}
             />
             <View style={styles.heroImageOverlay}>
-              <Text style={styles.heroImageKicker}>INSPIRATION</Text>
-              <Text style={styles.heroImageTitle}>La richesse de la culture africaine</Text>
+              <Text style={styles.heroImageKicker}>{content.heroImageKicker}</Text>
+              <Text style={styles.heroImageTitle}>{content.heroImageTitle}</Text>
             </View>
           </View>
 
           <View style={styles.hero}>
-            <Text style={styles.eyebrow}>MÉMOIRE VIVANTE · GUINÉE & MANDEN</Text>
+            <Text style={styles.eyebrow}>{content.eyebrow}</Text>
 
             <Text style={[styles.title, isWide && styles.titleWide]}>
-              La mémoire de l’Afrique, transmise autrement.
+              {content.title}
             </Text>
 
-            <Text style={styles.lead}>
-              Djelia est une bibliothèque vivante consacrée à la culture
-              guinéenne et manden. Elle rassemble les récits des anciens, les
-              fait dialoguer avec le numérique et les transmet aux générations
-              qui viennent.
-            </Text>
+            <Text style={styles.lead}>{content.lead}</Text>
 
             <View style={styles.heroBadge}>
               <MaterialCommunityIcons
@@ -175,19 +120,17 @@ export const WelcomeScreen = ({ navigation }: any) => {
                 size={14}
                 color={colors.primary}
               />
-              <Text style={styles.heroBadgeText}>
-                Gratuit · Sans publicité · Pensé pour la Guinée
-              </Text>
+              <Text style={styles.heroBadgeText}>{content.heroBadge}</Text>
             </View>
           </View>
 
           {/* Galerie inspiration */}
           <View style={styles.gallerySection}>
-            <Text style={styles.sectionLabel}>INSPIRATION CULTURELLE</Text>
-            <Text style={styles.galleryTitle}>Un héritage visuel et vivant</Text>
+            <Text style={styles.sectionLabel}>{content.galleryLabel}</Text>
+            <Text style={styles.galleryTitle}>{content.galleryTitle}</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.galleryScroll}>
-              {INSPIRATION_IMAGES.map((img, index) => (
-                <View key={img.uri} style={[styles.galleryCard, { width: isWide ? 220 : 170 }]}>
+              {content.gallery.map((img, index) => (
+                <View key={`${img.uri}-${index}`} style={[styles.galleryCard, { width: isWide ? 220 : 170 }]}>
                   <Image
                     source={{ uri: img.uri }}
                     style={styles.galleryImage}
@@ -204,43 +147,38 @@ export const WelcomeScreen = ({ navigation }: any) => {
 
           {/* Objectif de l'application */}
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>NOTRE OBJECTIF</Text>
-            <Text style={styles.sectionTitle}>
-              Préserver, rendre accessible, transmettre.
-            </Text>
-            <Text style={styles.paragraph}>
-              Beaucoup de récits se transmettent encore de bouche à oreille, et
-              risquent de se perdre. Djelia leur donne un refuge durable : un
-              catalogue consultable partout, des récits à lire et à écouter, et
-              un griot numérique capable de répondre aux questions des
-              curieux — sans jamais inventer ce que les sources ne disent pas.
-            </Text>
+            <Text style={styles.sectionLabel}>{content.objectifLabel}</Text>
+            <Text style={styles.sectionTitle}>{content.objectifTitle}</Text>
+            <Text style={styles.paragraph}>{content.objectifText}</Text>
           </View>
 
           <View style={styles.objectifs}>
-            {OBJECTIFS.map((objectif) => (
-              <View key={objectif.title} style={styles.objectifCard}>
-                <View style={styles.objectifIcon}>
-                  <objectif.icon size={26} color={colors.primary} />
+            {content.objectifs.map((objectif, index) => {
+              const Icon = OBJECTIF_ICONS[index % OBJECTIF_ICONS.length] || KoraIcon;
+              return (
+                <View key={`${objectif.title}-${index}`} style={styles.objectifCard}>
+                  <View style={styles.objectifIcon}>
+                    <Icon size={26} color={colors.primary} />
+                  </View>
+                  <Text style={styles.objectifTitle}>{objectif.title}</Text>
+                  <Text style={styles.objectifText}>{objectif.text}</Text>
                 </View>
-                <Text style={styles.objectifTitle}>{objectif.title}</Text>
-                <Text style={styles.objectifText}>{objectif.text}</Text>
-              </View>
-            ))}
+              );
+            })}
           </View>
 
           {/* Ce que l'on trouve dans l'application */}
           <View style={styles.section}>
-            <Text style={styles.sectionLabel}>DANS L’APPLICATION</Text>
-            <Text style={styles.sectionTitle}>Quatre chemins vers le savoir.</Text>
+            <Text style={styles.sectionLabel}>{content.appLabel}</Text>
+            <Text style={styles.sectionTitle}>{content.appTitle}</Text>
           </View>
 
           <View style={styles.piliers}>
-            {PILIERS.map((pilier) => (
-              <View key={pilier.title} style={styles.pilierCard}>
+            {content.piliers.map((pilier, index) => (
+              <View key={`${pilier.title}-${index}`} style={styles.pilierCard}>
                 <View style={styles.pilierHeader}>
                   <MaterialCommunityIcons
-                    name={pilier.icon}
+                    name={PILIER_ICONS[index % PILIER_ICONS.length]}
                     size={20}
                     color={colors.indigo}
                   />
@@ -254,11 +192,8 @@ export const WelcomeScreen = ({ navigation }: any) => {
           {/* Appel à l'action final */}
           <View style={styles.bottomCta}>
             <AIOrganicIcon size={40} color={colors.gold} />
-            <Text style={styles.bottomTitle}>Entre dans le cercle</Text>
-            <Text style={styles.bottomText}>
-              Crée ton compte pour retrouver tes favoris, discuter avec DjeliBot
-              et poursuivre ton apprentissage des langues.
-            </Text>
+            <Text style={styles.bottomTitle}>{content.bottomTitle}</Text>
+            <Text style={styles.bottomText}>{content.bottomText}</Text>
             <TouchableOpacity
               style={styles.primaryButton}
               onPress={goToLogin}
@@ -274,9 +209,7 @@ export const WelcomeScreen = ({ navigation }: any) => {
             </TouchableOpacity>
           </View>
 
-          <Text style={styles.footer}>
-            Gardons vivante la mémoire de l’Afrique
-          </Text>
+          <Text style={styles.footer}>{content.footer}</Text>
         </View>
       </ScrollView>
     </View>

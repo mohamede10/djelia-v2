@@ -49,7 +49,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         try {
           if (fbUser) {
             const storedProfile = await fetchUserProfile(fbUser.uid);
-            const profile: UserProfile = storedProfile || {
+            let profile: UserProfile = storedProfile || {
               id: fbUser.uid,
               name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Initié Djelia',
               email: fbUser.email || '',
@@ -57,6 +57,27 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
               preferredLanguages: ['Mandingue', 'Pular', 'Soussou'],
               role: 'user',
             };
+
+            // Promotion admin pour le compte d'administration Djelia.
+            const adminEmails = ['admin@djelia.com'];
+            const emailLower = (profile.email || '').toLowerCase();
+            if (adminEmails.includes(emailLower) && profile.role !== 'admin') {
+              profile = { ...profile, role: 'admin' };
+              try {
+                // On réécrit le profil complet : les règles Firestore exigent un
+                // document valide (nom + email) pour autoriser la mise à jour.
+                await updateUserProfileData(profile.id, {
+                  name: profile.name,
+                  email: profile.email,
+                  photoUrl: profile.photoUrl,
+                  preferredLanguages: profile.preferredLanguages,
+                  role: 'admin',
+                });
+              } catch (e) {
+                console.warn('Auto-promotion admin impossible:', e);
+              }
+            }
+
             setUser(profile);
 
             // Charger les favoris depuis Firestore
@@ -105,10 +126,29 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
+  const promoteAdminIfNeeded = async (profile: UserProfile): Promise<UserProfile> => {
+    const adminEmails = ['admin@djelia.com'];
+    const emailLower = (profile.email || '').toLowerCase();
+    if (adminEmails.includes(emailLower) && profile.role !== 'admin') {
+      const next = { ...profile, role: 'admin' as const };
+      try {
+        await updateUserProfileData(next.id, {
+          name: next.name,
+          email: next.email,
+          photoUrl: next.photoUrl,
+          preferredLanguages: next.preferredLanguages,
+          role: 'admin',
+        });
+      } catch {}
+      return next;
+    }
+    return profile;
+  };
+
   const login = async (email: string, pass: string) => {
     setIsLoading(true);
     try {
-      const profile = await loginUser(email, pass);
+      const profile = await promoteAdminIfNeeded(await loginUser(email, pass));
       setUser(profile);
       if (!isFirebaseConfigured) {
         await writeLocalUser(profile);

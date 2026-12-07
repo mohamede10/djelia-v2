@@ -1,46 +1,23 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { View, StyleSheet, FlatList, Dimensions, Animated, TouchableOpacity } from 'react-native';
 import { Text } from 'react-native-paper';
 import { colors } from '../../config/colors';
 import { BogolanPattern, KoraIcon, TamTamIcon, HutIcon } from '../../components/common/AfricanPattern';
 import { markOnboardingAsSeen } from '../../services/storageService';
+import { DEFAULT_APP_CONTENT, type OnboardingSlide } from '../../data/contentDefaults';
+import { getAppContent } from '../../services/contentService';
 
 const { width } = Dimensions.get('window');
 
-const slides = [
-  {
-    id: '1',
-    title: 'ÉCOUTER',
-    subtitle: 'Gardiens de la Parole',
-    description: 'Plongez dans les récits qui ont forgé notre identité. La voix des anciens n’est jamais perdue, elle attend d’être entendue.',
-    Icon: KoraIcon,
-    accent: colors.gold,
-    watermark: 'SAGESSE',
-    bg: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1000', // Hands on instrument
-  },
-  { 
-    id: '2',
-    title: 'INTERROGER',
-    subtitle: 'Mémoire Augmentée',
-    description: 'Le DjeliBot fusionne des siècles de tradition avec la puissance du numérique pour répondre à vos quêtes de savoir.',
-    Icon: TamTamIcon,
-    accent: colors.gold,
-    watermark: 'ESPRIT',
-    bg: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000', // Confirmed Portrait
-  },
-  {
-    id: '3',
-    title: 'TRANSMETTRE',
-    subtitle: 'Héritage Éternel',
-    description: 'Maîtrisez nos langues et nos arts. Devenez, à votre tour, le maillon qui unit hier à demain.',
-    Icon: HutIcon,
-    accent: colors.gold,
-    watermark: 'RACINES',
-    bg: 'https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=1000', // Confirmed Sunset
-  },
-];
+const SLIDE_ICONS = [KoraIcon, TamTamIcon, HutIcon];
 
-const BackgroundManager = ({ scrollX }: { scrollX: Animated.Value }) => {
+const BackgroundManager = ({
+  scrollX,
+  slides,
+}: {
+  scrollX: Animated.Value;
+  slides: OnboardingSlide[];
+}) => {
   return (
     <View style={StyleSheet.absoluteFill}>
       {slides.map((slide, i) => {
@@ -65,8 +42,21 @@ const BackgroundManager = ({ scrollX }: { scrollX: Animated.Value }) => {
 
 export const OnboardingScreen = ({ navigation }: any) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [slides, setSlides] = useState<OnboardingSlide[]>(DEFAULT_APP_CONTENT.onboarding.slides);
   const scrollX = useRef(new Animated.Value(0)).current;
-  const flatListRef = useRef<FlatList>(null);
+  const flatListRef = useRef<FlatList<OnboardingSlide>>(null);
+
+  useEffect(() => {
+    let active = true;
+    getAppContent('onboarding')
+      .then((value) => {
+        if (active && value.slides.length > 0) setSlides(value.slides);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const finish = async () => {
     await markOnboardingAsSeen();
@@ -85,7 +75,7 @@ export const OnboardingScreen = ({ navigation }: any) => {
 
   return (
     <View style={styles.container}>
-      <BackgroundManager scrollX={scrollX} />
+      <BackgroundManager scrollX={scrollX} slides={slides} />
       <BogolanPattern opacity={0.1} color={colors.white} />
 
       <TouchableOpacity style={styles.skipBtn} onPress={finish}>
@@ -102,6 +92,7 @@ export const OnboardingScreen = ({ navigation }: any) => {
         onMomentumScrollEnd={(e) => setCurrentIndex(Math.round(e.nativeEvent.contentOffset.x / width))}
         renderItem={({ item, index }) => {
           const inputRange = [(index - 1) * width, index * width, (index + 1) * width];
+          const Icon = SLIDE_ICONS[index % SLIDE_ICONS.length] || KoraIcon;
           
           const opacity = scrollX.interpolate({
             inputRange,
@@ -116,7 +107,7 @@ export const OnboardingScreen = ({ navigation }: any) => {
           return (
             <View style={styles.slide}>
               <Animated.View style={[styles.iconWrapper, { opacity }]}>
-                <item.Icon size={100} color={colors.gold} />
+                <Icon size={100} color={colors.gold} />
                 <View style={[styles.accentLine, { backgroundColor: colors.gold }]} />
               </Animated.View>
               

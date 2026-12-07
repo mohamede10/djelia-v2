@@ -14,6 +14,12 @@ import { EditProfileScreen } from '../screens/profile/EditProfileScreen';
 import { FavoritesScreen } from '../screens/profile/FavoritesScreen';
 import { ProfileScreen } from '../screens/profile/ProfileScreen';
 import { SearchScreen } from '../screens/search/SearchScreen';
+import { AdminStoriesScreen } from '../screens/admin/AdminStoriesScreen';
+import { AdminStoryFormScreen } from '../screens/admin/AdminStoryFormScreen';
+import { AdminHomeScreen } from '../screens/admin/AdminHomeScreen';
+import { AdminCollectionScreen } from '../screens/admin/AdminCollectionScreen';
+import { AdminItemFormScreen } from '../screens/admin/AdminItemFormScreen';
+import { AdminContentScreen } from '../screens/admin/AdminContentScreen';
 
 import { BookStackNavigator } from './BookStackNavigator';
 
@@ -113,6 +119,36 @@ const ProfileStackNavigator = () => (
     <ProfileStack.Screen
       name="Favorites"
       component={FavoritesScreen}
+      options={{ headerShown: false }}
+    />
+    <ProfileStack.Screen
+      name="AdminStories"
+      component={AdminStoriesScreen}
+      options={{ headerShown: false }}
+    />
+    <ProfileStack.Screen
+      name="AdminStoryForm"
+      component={AdminStoryFormScreen}
+      options={{ headerShown: false }}
+    />
+    <ProfileStack.Screen
+      name="AdminHome"
+      component={AdminHomeScreen}
+      options={{ headerShown: false }}
+    />
+    <ProfileStack.Screen
+      name="AdminCollection"
+      component={AdminCollectionScreen}
+      options={{ headerShown: false }}
+    />
+    <ProfileStack.Screen
+      name="AdminItemForm"
+      component={AdminItemFormScreen}
+      options={{ headerShown: false }}
+    />
+    <ProfileStack.Screen
+      name="AdminContent"
+      component={AdminContentScreen}
       options={{ headerShown: false }}
     />
   </ProfileStack.Navigator>

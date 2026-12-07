@@ -1,43 +1,41 @@
-import React from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Text } from 'react-native-paper';
 import * as Speech from 'expo-speech';
 import { colors } from '../../config/colors';
 import { BogolanPattern } from '../../components/common/AfricanPattern';
-
-const DIALECT_DATA: any = {
-  'Mandingue (Malinké)': {
-    words: [
-      { fr: 'Bonjour', local: 'I ni tié', phonetic: '[ee-nee-tyay]' },
-      { fr: 'Merci', local: 'I ni cè', phonetic: '[ee-nee-tshay]' },
-      { fr: 'S\'il vous plaît', local: 'Hakè to', phonetic: '[ha-kay toh]' },
-      { fr: 'Comment ça va ?', local: 'I ka kènè ?', phonetic: '[ee kah kay-nay]' },
-      { fr: 'Au revoir', local: 'K\'an bèn', phonetic: '[kan-ben]' },
-    ]
-  },
-  'Pular': {
-    words: [
-      { fr: 'Bonjour', local: 'Tjarama', phonetic: '[tsha-rah-mah]' },
-      { fr: 'Merci', local: 'Djarama', phonetic: '[djah-rah-mah]' },
-      { fr: 'Comment ça va ?', local: 'A hiba e djam ?', phonetic: '[ah hee-bah ay djahm]' },
-      { fr: 'Très bien', local: 'Djam tan', phonetic: '[djahm tahn]' },
-      { fr: 'Au revoir', local: 'En nalla djam', phonetic: '[en nah-lah djahm]' },
-    ]
-  },
-  'Soussou': {
-    words: [
-      { fr: 'Bonjour', local: 'Tana mou ma', phonetic: '[tah-nah moo mah]' },
-      { fr: 'Merci', local: 'Inouwali', phonetic: '[ee-noo-wah-lee]' },
-      { fr: 'Comment ça va ?', local: 'I kènè ?', phonetic: '[ee kay-nay]' },
-      { fr: 'Ça va bien', local: 'A kènè', phonetic: '[ah kay-nay]' },
-      { fr: 'Au revoir', local: 'Sigué djam', phonetic: '[see-gay djahm]' },
-    ]
-  }
-};
+import type { LanguageLesson, LessonWord } from '../../data/contentDefaults';
+import { getLanguages } from '../../services/contentService';
 
 export const LearnDetailScreen = ({ route, navigation }: any) => {
-  const { language } = route.params;
-  const data = DIALECT_DATA[language] || { words: [] };
+  const { language, languageId } = route.params || {};
+  const [current, setCurrent] = useState<LanguageLesson | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    getLanguages()
+      .then((languages) => {
+        if (!active) return;
+        const found =
+          languages.find((item) => item.id === languageId) ||
+          languages.find((item) => item.name === language) ||
+          null;
+        setCurrent(found);
+      })
+      .catch(() => {
+        if (active) setCurrent(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [language, languageId]);
+
+  const displayName = current?.name || language || 'Langue';
+  const words: LessonWord[] = current?.words || [];
 
   const speak = (text: string) => {
     // La synthèse vocale française donne une approximation utile de la prononciation.
@@ -52,33 +50,42 @@ export const LearnDetailScreen = ({ route, navigation }: any) => {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
         <View style={styles.header}>
           <Text style={styles.label}>INITIATION AU</Text>
-          <Text style={styles.title}>{language}</Text>
+          <Text style={styles.title}>{displayName}</Text>
           <View style={styles.divider} />
         </View>
 
-        <View style={styles.list}>
-          {data.words.map((item: any, index: number) => (
-            <View key={index} style={styles.wordCard}>
-              <View style={styles.wordInfo}>
-                <Text style={styles.frText}>{item.fr}</Text>
-                <Text style={styles.localText}>{item.local}</Text>
-                <Text style={styles.phoneticText}>{item.phonetic}</Text>
+        {loading ? (
+          <View style={styles.loadingWrap}>
+            <ActivityIndicator color={colors.primary} />
+          </View>
+        ) : (
+          <View style={styles.list}>
+            {words.length === 0 && (
+              <Text style={styles.emptyText}>Aucun mot n’est encore disponible pour cette langue.</Text>
+            )}
+            {words.map((item, index) => (
+              <View key={index} style={styles.wordCard}>
+                <View style={styles.wordInfo}>
+                  <Text style={styles.frText}>{item.fr}</Text>
+                  <Text style={styles.localText}>{item.local}</Text>
+                  <Text style={styles.phoneticText}>{item.phonetic}</Text>
+                </View>
+                <TouchableOpacity
+                  style={styles.audioBtn}
+                  onPress={() => speak(item.local)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Écouter la prononciation de ${item.local}`}
+                >
+                  <Text style={styles.audioEmoji}>🔊</Text>
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                style={styles.audioBtn}
-                onPress={() => speak(item.local)}
-                accessibilityRole="button"
-                accessibilityLabel={`Écouter la prononciation de ${item.local}`}
-              >
-                <Text style={styles.audioEmoji}>🔊</Text>
-              </TouchableOpacity>
-            </View>
-          ))}
-        </View>
+            ))}
+          </View>
+        )}
 
         <TouchableOpacity 
           style={styles.aiButton}
-          onPress={() => navigation.navigate('DjeliBot', { initialMessage: `Peux-tu m'en dire plus sur la langue ${language} ?` })}
+          onPress={() => navigation.navigate('DjeliBot', { initialMessage: `Peux-tu m'en dire plus sur la langue ${displayName} ?` })}
         >
           <Text style={styles.aiEmoji}>🥁</Text>
           <Text style={styles.aiButtonText}>DEMANDER AU DJELIBOT</Text>
@@ -128,6 +135,17 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: 15,
+  },
+  loadingWrap: {
+    paddingVertical: 40,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontFamily: 'Poppins_400Regular',
+    fontSize: 14,
+    color: colors.textLight,
+    textAlign: 'center',
+    paddingVertical: 20,
   },
   wordCard: {
     flexDirection: 'row',

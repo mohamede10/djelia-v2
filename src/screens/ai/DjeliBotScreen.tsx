@@ -22,12 +22,14 @@ import { BogolanPattern, DjeliaLogo } from '../../components/common/AfricanPatte
 import { useAppContext } from '../../store/AppProvider';
 import { askDjeliBot, type DjeliBotSource } from '../../services/aiService';
 import { getLocalGriotReply } from '../../services/djeliBotLocal';
-
-const { height } = Dimensions.get('window');
+import { DEFAULT_APP_CONTENT, type DjeliBotContent } from '../../data/contentDefaults';
+import { getAppContent } from '../../services/contentService';
 
 const WELCOME_ID = 'welcome';
 const MAX_HISTORY = 12;
-const HEADER_BG = { uri: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop' };
+
+const buildGreeting = (template: string, name?: string) =>
+  template.replace(/\{name\}/g, name || 'cher ami');
 
 type Message = {
   id: string;
@@ -46,10 +48,12 @@ export const DjeliBotScreen = ({ route }: any) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: WELCOME_ID,
-      text: `N'ba di ${user?.name || 'cher ami'} ! Entre dans le cercle de la parole. Je suis DjeliBot, le souffle de tes ancêtres. Mon savoir est vaste comme le fleuve Niger et profond comme les racines d'un baobab millénaire. Que souhaites-tu explorer dans notre précieux héritage aujourd'hui ?`,
+      text: buildGreeting(DEFAULT_APP_CONTENT.djeliBot.greeting, user?.name),
       sender: 'bot',
     },
   ]);
+  const [content, setContent] = useState<DjeliBotContent>(DEFAULT_APP_CONTENT.djeliBot);
+  const [headerBg, setHeaderBg] = useState(DEFAULT_APP_CONTENT.banners.djeliBot);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [promptHistory, setPromptHistory] = useState<string[]>([]);
@@ -65,6 +69,29 @@ export const DjeliBotScreen = ({ route }: any) => {
     });
     return () => sub?.remove?.();
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    getAppContent('djeliBot')
+      .then((value) => {
+        if (!active) return;
+        setContent(value);
+        setMessages((previous) =>
+          previous.length === 1 && previous[0].id === WELCOME_ID
+            ? [{ ...previous[0], text: buildGreeting(value.greeting, user?.name) }]
+            : previous
+        );
+      })
+      .catch(() => undefined);
+    getAppContent('banners')
+      .then((banners) => {
+        if (active) setHeaderBg(banners.djeliBot || DEFAULT_APP_CONTENT.banners.djeliBot);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [user?.name]);
 
   useEffect(() => {
     Animated.timing(fadeAnim, { toValue: 1, duration: 700, useNativeDriver: true }).start();
@@ -180,7 +207,7 @@ export const DjeliBotScreen = ({ route }: any) => {
       <ScreenHeader
         title="DjeliBot"
         subtitle="L'Esprit du Savoir"
-        backgroundImage={HEADER_BG}
+        backgroundImage={{ uri: headerBg }}
         rightElement={
           !isWide ? (
             <TouchableOpacity
@@ -277,7 +304,7 @@ export const DjeliBotScreen = ({ route }: any) => {
           <View style={styles.inputAreaWrapper}>
             {messages.length === 1 && !isTyping && (
               <View style={styles.suggestionsRow}>
-                {['Qui es-tu ?', 'Soundiata Keïta', 'Le masque Nimba'].map((suggestion) => (
+                {content.suggestions.map((suggestion) => (
                   <TouchableOpacity key={suggestion} style={styles.suggestionChip} onPress={() => send(suggestion)}>
                     <Text style={styles.suggestionText}>{suggestion}</Text>
                   </TouchableOpacity>

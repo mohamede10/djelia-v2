@@ -5,53 +5,55 @@ import MaterialCommunityIcons from '@expo/vector-icons/build/MaterialCommunityIc
 import { ScreenHeader } from '../../components/common/ScreenHeader';
 import { colors } from '../../config/colors';
 import { KoraIcon, TamTamIcon, HutIcon, BogolanPattern } from '../../components/common/AfricanPattern';
+import { DEFAULT_APP_CONTENT, type LanguageLesson } from '../../data/contentDefaults';
+import { getAppContent, getLanguages } from '../../services/contentService';
 
-const HEADER_BG = {
-  uri: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=1600&auto=format&fit=crop',
+const LANGUAGE_ICONS = {
+  kora: KoraIcon,
+  tamtam: TamTamIcon,
+  hut: HutIcon,
 };
-
-const LANGUAGES = [
-  {
-    id: '1',
-    name: 'Mandingue (Malinké)',
-    description: "La langue de l'Empire du Mali, riche et mélodieuse. Le souffle du Manden.",
-    icon: KoraIcon,
-    color: colors.primary,
-  },
-  {
-    id: '2',
-    name: 'Pular',
-    description: 'La langue du Fouta Djallon, poétique et pastorale. Le rythme des bergers.',
-    icon: TamTamIcon,
-    color: colors.accentRed,
-  },
-  {
-    id: '3',
-    name: 'Soussou',
-    description: "Le rythme de la côte, direct et vibrant. L'âme de la Basse Guinée.",
-    icon: HutIcon,
-    color: '#D97706',
-  },
-];
 
 export const LearnScreen = ({ navigation }: any) => {
   const { width } = useWindowDimensions();
-  const carouselRef = useRef<FlatList<any>>(null);
+  const carouselRef = useRef<FlatList<LanguageLesson>>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [languages, setLanguages] = useState<LanguageLesson[]>([]);
+  const [headerBg, setHeaderBg] = useState(DEFAULT_APP_CONTENT.banners.learn);
 
   const cardWidth = Math.min(width - 56, 340);
   const snapInterval = cardWidth + 16;
 
   useEffect(() => {
+    let active = true;
+    getLanguages()
+      .then((data) => {
+        if (active) setLanguages(data);
+      })
+      .catch(() => {
+        if (active) setLanguages([]);
+      });
+    getAppContent('banners')
+      .then((banners) => {
+        if (active) setHeaderBg(banners.learn || DEFAULT_APP_CONTENT.banners.learn);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (languages.length <= 1) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => {
-        const next = (prev + 1) % LANGUAGES.length;
+        const next = (prev + 1) % languages.length;
         carouselRef.current?.scrollToOffset({ offset: next * snapInterval, animated: true });
         return next;
       });
     }, 3500);
     return () => clearInterval(timer);
-  }, [snapInterval]);
+  }, [languages.length, snapInterval]);
 
   return (
     <View style={styles.container}>
@@ -60,7 +62,7 @@ export const LearnScreen = ({ navigation }: any) => {
       <ScreenHeader
         title="Langues"
         subtitle="Académie de la Parole"
-        backgroundImage={HEADER_BG}
+        backgroundImage={{ uri: headerBg }}
       />
 
       <View style={styles.heroNote}>
@@ -72,32 +74,40 @@ export const LearnScreen = ({ navigation }: any) => {
 
       <FlatList
         ref={carouselRef}
-        data={LANGUAGES}
+        data={languages}
         keyExtractor={(item) => item.id}
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.list}
         snapToInterval={snapInterval}
         decelerationRate="fast"
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <MaterialCommunityIcons name="translate-off" size={40} color={colors.border} />
+            <Text style={styles.emptyText}>Aucune langue disponible</Text>
+          </View>
+        }
         onMomentumScrollEnd={(e) => {
           const idx = Math.round(e.nativeEvent.contentOffset.x / snapInterval);
-          setActiveIndex(Math.max(0, Math.min(idx, LANGUAGES.length - 1)));
+          setActiveIndex(Math.max(0, Math.min(idx, languages.length - 1)));
         }}
-        renderItem={({ item }) => (
+        renderItem={({ item }) => {
+          const Icon = LANGUAGE_ICONS[item.icon] || KoraIcon;
+          return (
           <TouchableOpacity
             style={[styles.card, { width: cardWidth }]}
             activeOpacity={0.9}
-            onPress={() => navigation.navigate('LearnDetail', { language: item.name })}
+            onPress={() => navigation.navigate('LearnDetail', { language: item.name, languageId: item.id })}
           >
             <ImageBackground
-              source={HEADER_BG}
+              source={{ uri: headerBg }}
               style={styles.cardBg}
               imageStyle={styles.cardBgImage}
             >
               <View style={styles.cardOverlay}>
                 <View style={styles.headerRow}>
                   <View style={[styles.iconBox, { borderColor: item.color + '55', backgroundColor: item.color + '12' }]}>
-                    <item.icon size={24} color={item.color} />
+                    <Icon size={24} color={item.color} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.langName}>{item.name}</Text>
@@ -107,7 +117,7 @@ export const LearnScreen = ({ navigation }: any) => {
                 </View>
                 <Text style={styles.langDesc}>{item.description}</Text>
                 <View style={styles.footerRow}>
-                  <Text style={[styles.actionText, { color: item.color }]}>S'INITIER</Text>
+                  <Text style={[styles.actionText, { color: item.color }]}>S’INITIER</Text>
                   <View style={[styles.arrowPill, { backgroundColor: item.color + '18' }]}>
                     <MaterialCommunityIcons name="arrow-right" size={16} color={item.color} />
                   </View>
@@ -115,11 +125,12 @@ export const LearnScreen = ({ navigation }: any) => {
               </View>
             </ImageBackground>
           </TouchableOpacity>
-        )}
+          );
+        }}
       />
 
       <View style={styles.dotsRow}>
-        {LANGUAGES.map((_, i) => (
+        {languages.map((_, i) => (
           <View key={i} style={[styles.pagerDot, i === activeIndex && styles.pagerDotActive]} />
         ))}
       </View>
@@ -251,5 +262,18 @@ const styles = StyleSheet.create({
   pagerDotActive: {
     width: 22,
     backgroundColor: colors.primary,
+  },
+  empty: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 40,
+    paddingHorizontal: 20,
+    gap: 8,
+  },
+  emptyText: {
+    fontFamily: 'Poppins_700Bold',
+    fontSize: 14,
+    color: colors.textMid,
   },
 });

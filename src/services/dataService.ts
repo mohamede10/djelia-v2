@@ -7,9 +7,11 @@ import {
   where, 
   setDoc, 
   deleteDoc, 
-  serverTimestamp 
+  serverTimestamp,
+  addDoc,
 } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from '../config/firebase';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { db, storage, isFirebaseConfigured } from '../config/firebase';
 import {
   readCachedCatalogue,
   readLocalFavorites,
@@ -369,4 +371,71 @@ export const seedInitialStoriesToFirestore = async (): Promise<void> => {
   } catch (e) {
     console.error("Error seeding stories to Firestore:", e);
   }
+};
+
+
+export type StoryInput = {
+  title: string;
+  category: string;
+  region: string;
+  ethnicGroup: string;
+  content: string;
+  imageUrl?: string;
+  audioUrl?: string;
+  likes?: number;
+  views?: number;
+};
+
+const sanitizeStoryInput = (input: StoryInput) => ({
+  title: input.title.trim(),
+  category: input.category.trim(),
+  region: input.region.trim(),
+  ethnicGroup: input.ethnicGroup.trim(),
+  content: input.content.trim(),
+  imageUrl: (input.imageUrl || '').trim(),
+  audioUrl: (input.audioUrl || '').trim() || null,
+  likes: Number(input.likes || 0) || 0,
+  views: Number(input.views || 0) || 0,
+});
+
+export const saveStory = async (id: string | null, input: StoryInput): Promise<string> => {
+  if (!isFirebaseConfigured) {
+    throw new Error("Firebase n'est pas configuré. Configurez Firebase pour gérer les contenus.");
+  }
+  const data = sanitizeStoryInput(input);
+  if (!data.title) throw new Error('Le titre est obligatoire.');
+  if (!data.content) throw new Error('Le contenu est obligatoire.');
+  if (!data.category) throw new Error('La catégorie est obligatoire.');
+
+  if (id) {
+    await setDoc(doc(db, 'stories', id), { ...data, updatedAt: serverTimestamp() }, { merge: true });
+    invalidateCatalogue();
+    return id;
+  }
+
+  const created = await addDoc(collection(db, 'stories'), { ...data, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+  invalidateCatalogue();
+  return created.id;
+};
+
+export const deleteStoryRecord = async (id: string): Promise<void> => {
+  if (!isFirebaseConfigured) {
+    throw new Error("Firebase n'est pas configuré.");
+  }
+  await deleteDoc(doc(db, 'stories', id));
+  invalidateCatalogue();
+};
+
+export const uploadStoryMedia = async (uri: string, folder: 'images' | 'audio'): Promise<string> => {
+  if (!isFirebaseConfigured) {
+    throw new Error("Firebase n'est pas configuré pour l'upload.");
+  }
+  const response = await fetch(uri);
+  const blob = await response.blob();
+  const extGuess = (uri.split('?')[0].split('.').pop() || (folder === 'images' ? 'jpg' : 'mp3')).toLowerCase();
+  const safeExt = extGuess.replace(/[^a-z0-9]/g, '') || (folder === 'images' ? 'jpg' : 'mp3');
+  const name = `stories/${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExt}`;
+  const storageRef = ref(storage, name);
+  await uploadBytes(storageRef, blob);
+  return getDownloadURL(storageRef);
 };

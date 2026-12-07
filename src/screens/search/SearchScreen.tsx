@@ -24,11 +24,10 @@ import {
 } from '../../services/dataService';
 import { colors } from '../../config/colors';
 import { BogolanPattern } from '../../components/common/AfricanPattern';
+import { DEFAULT_APP_CONTENT } from '../../data/contentDefaults';
+import { getAppContent } from '../../services/contentService';
 
 const PAGE_SIZE = 20;
-const HEADER_BG = {
-  uri: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=1600&auto=format&fit=crop',
-};
 
 type DropdownProps = {
   label: string;
@@ -108,6 +107,19 @@ export const SearchScreen = ({ navigation, route }: any) => {
   const [refreshToken, setRefreshToken] = useState(0);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const manualRefreshRef = useRef(false);
+  const [headerBg, setHeaderBg] = useState(DEFAULT_APP_CONTENT.banners.search);
+
+  useEffect(() => {
+    let active = true;
+    getAppContent('banners')
+      .then((banners) => {
+        if (active) setHeaderBg(banners.search || DEFAULT_APP_CONTENT.banners.search);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (route.params?.category) {
@@ -192,7 +204,7 @@ export const SearchScreen = ({ navigation, route }: any) => {
         title="Quête"
         subtitle="Explorez les secrets de l'histoire"
         onBack={() => navigation.goBack()}
-        backgroundImage={HEADER_BG}
+        backgroundImage={{ uri: headerBg }}
       />
 
       <View style={styles.searchSection}>
